@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương án In Chế Biến - KiotViet FNB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 900: '#1e3a8a' } },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'zoom-in': 'zoomIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Segoe UI', sans-serif; background-color: #fff7ed; } /* Orange Tint Background */
+        
+        .slide { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.4s ease-in-out; z-index: 10; flex-direction: column; }
+        .slide.active { display: flex; opacity: 1; }
+        
+        /* GLASS EFFECT */
+        .glass {
+            background: rgba(255, 255, 255, 0.65); 
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        #global-logo { position: fixed; top: 24px; left: 32px; height: 36px; z-index: 9999; transition: opacity 0.3s ease; }
+        .animate-zoom-in { opacity: 0; }
+        .slide.active .animate-zoom-in { animation-play-state: running; }
+        
+        /* Table Styling */
+        .glass-table th { background-color: rgba(251, 146, 60, 0.2); color: #1e3a8a; }
+        .glass-table td, .glass-table th { border: 1px solid rgba(255,255,255,0.5); padding: 12px; }
+        .glass-table tr:nth-child(even) { background-color: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body class="text-gray-800 relative select-none cursor-none">
+
+    <img id="global-logo" src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet Logo">
+
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-orange-400 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-20 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div id="slide-container" class="relative z-10 w-full h-full flex items-center justify-center">
+
+        <div class="slide flex items-center justify-center p-8">
+            <div class="bg-white/80 backdrop-blur-xl p-12 rounded-3xl shadow-2xl border border-white/50 max-w-5xl w-full text-center animate-zoom-in">
+                <h1 class="text-6xl font-extrabold text-blue-900 mb-6 leading-tight">PHƯƠNG ÁN IN CHẾ BIẾN & TEM NHÃN</h1>
+                <div class="h-2 w-32 bg-orange-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-2xl text-gray-600 font-medium">Giải pháp tối ưu cho ngành F&B (Nhà hàng, Café, Giải trí)</p>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">01</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Giới Thiệu Chung</h2>
+                </div>
+                <div class="flex-1 animate-zoom-in" style="animation-delay: 0.1s;">
+                    <p class="text-2xl text-gray-700 font-medium">Tầm quan trọng của hệ thống in trong vận hành F&B</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">"Xương Sống" Của Vận Hành</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-5xl">
+                <div class="bg-white/80 p-8 rounded-2xl shadow-lg border border-white/50 flex items-center gap-6 animate-zoom-in delay-100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 shrink-0 text-3xl">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Tốc Độ Phục Vụ</h3>
+                        <p class="text-gray-600 mt-2">Gửi yêu cầu chế biến tức thì, giảm thời gian chờ đợi của khách.</p>
+                    </div>
+                </div>
+                <div class="bg-white/80 p-8 rounded-2xl shadow-lg border border-white/50 flex items-center gap-6 animate-zoom-in delay-200">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 shrink-0 text-3xl">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Sự Chính Xác</h3>
+                        <p class="text-gray-600 mt-2">Tránh sai sót món, ghi chú rõ ràng (ít đường, không đá...).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">Lợi Ích Tính Năng In Chế Biến</h2>
+            <div class="grid grid-cols-2 gap-6 w-full max-w-6xl">
+                <div class="bg-white/60 p-6 rounded-xl shadow border border-white/50 flex gap-4 animate-zoom-in delay-100">
+                    <i class="fa-solid fa-shapes text-3xl text-blue-500"></i>
+                    <div>
+                        <h3 class="font-bold text-lg text-blue-900">Linh hoạt tối đa</h3>
+                        <p class="text-sm text-gray-600">5 phương án phù hợp mọi mô hình.</p>
+                    </div>
+                </div>
+                <div class="bg-white/60 p-6 rounded-xl shadow border border-white/50 flex gap-4 animate-zoom-in delay-200">
+                    <i class="fa-solid fa-bolt text-3xl text-yellow-500"></i>
+                    <div>
+                        <h3 class="font-bold text-lg text-blue-900">Tối ưu tốc độ</h3>
+                        <p class="text-sm text-gray-600">Gửi lệnh ngay lập tức xuống bếp/bar.</p>
+                    </div>
+                </div>
+                <div class="bg-white/60 p-6 rounded-xl shadow border border-white/50 flex gap-4 animate-zoom-in delay-300">
+                    <i class="fa-solid fa-wifi text-3xl text-red-500"></i>
+                    <div>
+                        <h3 class="font-bold text-lg text-blue-900">Hoạt động Offline</h3>
+                        <p class="text-sm text-gray-600">Hỗ trợ in ngay cả khi mất Internet.</p>
+                    </div>
+                </div>
+                <div class="bg-white/60 p-6 rounded-xl shadow border border-white/50 flex gap-4 animate-zoom-in delay-400">
+                    <i class="fa-solid fa-briefcase text-3xl text-green-500"></i>
+                    <div>
+                        <h3 class="font-bold text-lg text-blue-900">Chuyên nghiệp hóa</h3>
+                        <p class="text-sm text-gray-600">Quy trình vận hành trơn tru, hiện đại.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">02</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Phương Án 1</h2>
+                    <p class="text-xl text-orange-600 font-bold mt-2">Chỉ sử dụng Máy Tính (PC)</p>
+                </div>
+                <div class="flex-1 animate-zoom-in delay-100">
+                     <p class="text-2xl text-gray-700 font-medium">Giải pháp tiết kiệm & ổn định cho mô hình nhỏ/Take-away.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 text-center animate-zoom-in">Đặc Điểm: Chỉ Dùng Máy Tính</h2>
+            <div class="w-full max-w-4xl space-y-4">
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-blue-500 shadow-md animate-zoom-in delay-100">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-shop mr-2 text-blue-500"></i> Áp dụng</h3>
+                    <p class="text-gray-600">Café, Trà sữa, Tiệm bánh Take-away, Khách order tại quầy.</p>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-gray-500 shadow-md animate-zoom-in delay-200">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-desktop mr-2 text-gray-500"></i> Mô tả</h3>
+                    <p class="text-gray-600">Thao tác Order & In trên cùng 1 máy tính. Máy in cắm dây trực tiếp (USB/LAN).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdQCPvf4gO1lnTOpx6bTmkPRq8TiqChWjcANVkAzc_942JoQ0cnDpaVkovbp9oQHPUtrStqMgg2w1ht2PeoNy_LZL2bTxBO0qdzb4TEZeL91o_OrE_WeR4wvXblZ3rBHHosJ69fJ2jv7O6LJE57lD65ibNUEsI?key=kyqv5w43o69ogX2RsipIdA" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 animate-zoom-in">Ưu & Nhược Điểm (PA1)</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-6xl h-3/5">
+                <div class="bg-green-50/80 p-8 rounded-2xl border border-green-200 shadow-lg animate-zoom-in delay-100">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4"><i class="fa-solid fa-thumbs-up"></i> Ưu điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Đơn giản, Rất ổn định.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Chi phí đầu tư thấp nhất.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Hoạt động tốt khi mất mạng.</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50/80 p-8 rounded-2xl border border-red-200 shadow-lg animate-zoom-in delay-200">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4"><i class="fa-solid fa-thumbs-down"></i> Nhược điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Quy trình cứng nhắc (chỉ tại quầy).</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Dễ gây ùn tắc giờ cao điểm.</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Không hỗ trợ order tại bàn.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">03</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Phương Án 2</h2>
+                    <p class="text-xl text-orange-600 font-bold mt-2">Chỉ sử dụng Máy POS</p>
+                </div>
+                <div class="flex-1 animate-zoom-in delay-100">
+                     <p class="text-2xl text-gray-700 font-medium">Giải pháp chuyên dụng, gọn nhẹ và hiện đại cho quầy thu ngân.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 text-center animate-zoom-in">Đặc Điểm: Chỉ Dùng POS</h2>
+            <div class="w-full max-w-4xl space-y-4">
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-orange-400 shadow-md animate-zoom-in delay-100">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-store mr-2 text-orange-400"></i> Áp dụng</h3>
+                    <p class="text-gray-600">Mô hình vừa & nhỏ, ưu tiên sự gọn gàng, thẩm mỹ cao.</p>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-gray-500 shadow-md animate-zoom-in delay-200">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-tablet-screen-button mr-2 text-gray-500"></i> Mô tả</h3>
+                    <p class="text-gray-600">Thay PC bằng máy POS Android cảm ứng. Kết nối máy in qua USB hoặc LAN.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfS7ZeYBjFIsn-c6k8yYKXgp4p21WjDtI99BRSOid2OZ-M15J5CSECJj0Wt-t-Tb3xMD2uS6PiN9BgkesKJSvBB8qTOLpICwpJxaHXeSLB7QTzZenfTGO-Jici7snZE91OMp51uWEAEI6uqaWr9EgCsns6QSxE?key=kyqv5w43o69ogX2RsipIdA" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 animate-zoom-in">Ưu & Nhược Điểm (PA2)</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-6xl h-3/5">
+                <div class="bg-green-50/80 p-8 rounded-2xl border border-green-200 shadow-lg animate-zoom-in delay-100">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4"><i class="fa-solid fa-thumbs-up"></i> Ưu điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Gọn nhẹ, Chuyên nghiệp.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Độ ổn định rất cao.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Hoạt động tốt khi mất mạng.</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50/80 p-8 rounded-2xl border border-red-200 shadow-lg animate-zoom-in delay-200">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4"><i class="fa-solid fa-thumbs-down"></i> Nhược điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Chi phí đầu tư POS cao hơn PC cũ.</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Vẫn phải order tại quầy cố định.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">04</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Phương Án 3</h2>
+                    <p class="text-xl text-orange-600 font-bold mt-2">Máy Tính Làm Trung Tâm</p>
+                </div>
+                <div class="flex-1 animate-zoom-in delay-100">
+                     <p class="text-2xl text-gray-700 font-medium">Tối ưu cho nhà hàng có nhân viên phục vụ tại bàn (Order bằng điện thoại).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 text-center animate-zoom-in">Đặc Điểm: PC Trung Tâm</h2>
+            <div class="w-full max-w-4xl space-y-4">
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-purple-500 shadow-md animate-zoom-in delay-100">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-utensils mr-2 text-purple-500"></i> Áp dụng</h3>
+                    <p class="text-gray-600">Nhà hàng, Quán ăn lớn, Café sân vườn cần nhân viên di chuyển.</p>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-gray-500 shadow-md animate-zoom-in delay-200">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-network-wired mr-2 text-gray-500"></i> Cơ chế</h3>
+                    <p class="text-gray-600">Nhân viên dùng App điện thoại order -> Gửi lệnh về PC (cài KiotViet Kết Nối) -> PC điều khiển máy in.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdQlC78Ly9Dgq0mv_b5DfMXN2C0ed9kgTQ-NK5BHr2IMr9CzDH7av4JqJnLnSKaJMLZSjGyRC45Ggd0jIA5DDkovXW5-amQ08bi_7xT0HffeQ6Lsw_qYX3AzZjSEcOrOkMtaHXVbvz6mpMuP-1zF840o4rHECY?key=kyqv5w43o69ogX2RsipIdA" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 animate-zoom-in">Ưu & Nhược Điểm (PA3)</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-6xl h-3/5">
+                <div class="bg-green-50/80 p-8 rounded-2xl border border-green-200 shadow-lg animate-zoom-in delay-100">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4"><i class="fa-solid fa-thumbs-up"></i> Ưu điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Linh hoạt (Order tại bàn).</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Quản lý in tập trung.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Hỗ trợ Offline (qua KiotViet Proxy).</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50/80 p-8 rounded-2xl border border-red-200 shadow-lg animate-zoom-in delay-200">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4"><i class="fa-solid fa-thumbs-down"></i> Nhược điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Phụ thuộc hoàn toàn vào PC chủ.</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> PC phải luôn bật "KiotViet Kết Nối".</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">05</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Phương Án 4</h2>
+                    <p class="text-xl text-orange-600 font-bold mt-2">Máy POS Làm Trung Tâm</p>
+                </div>
+                <div class="flex-1 animate-zoom-in delay-100">
+                     <p class="text-2xl text-gray-700 font-medium">Giải pháp "Flagship" toàn diện cho chuỗi và nhà hàng chuyên nghiệp.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 text-center animate-zoom-in">Đặc Điểm: POS Trung Tâm</h2>
+            <div class="w-full max-w-4xl space-y-4">
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-orange-500 shadow-md animate-zoom-in delay-100">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-building mr-2 text-orange-500"></i> Áp dụng</h3>
+                    <p class="text-gray-600">Chuỗi cửa hàng, Nhà hàng chuyên nghiệp cần độ ổn định tuyệt đối.</p>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-gray-500 shadow-md animate-zoom-in delay-200">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-server mr-2 text-gray-500"></i> Cơ chế</h3>
+                    <p class="text-gray-600">Máy POS đóng vai trò như "Máy chủ Mini". Nhận lệnh từ điện thoại nhân viên và điều phối in.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXcKKiXmVQKYTvNXtx7ci4XzGD5Qg8wR5gGq_FmLg77xtpaTtuVS_-53qP5qBsIdbqN8miECBpqU-xkSRjfFZw8xBPFPyWuhwNeUsG9NH3UuNZ-1tlsC-T8EgURW4vKPFIDnOanOoB4f9pdAkpVbyCtQAuriokg?key=kyqv5w43o69ogX2RsipIdA" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 animate-zoom-in">Ưu & Nhược Điểm (PA4)</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-6xl h-3/5">
+                <div class="bg-green-50/80 p-8 rounded-2xl border border-green-200 shadow-lg animate-zoom-in delay-100">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4"><i class="fa-solid fa-thumbs-up"></i> Ưu điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Ổn định vượt trội.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Gọn nhẹ, dễ vận hành.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Bản thân POS vẫn in được khi mất mạng.</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50/80 p-8 rounded-2xl border border-red-200 shadow-lg animate-zoom-in delay-200">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4"><i class="fa-solid fa-thumbs-down"></i> Nhược điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Chi phí đầu tư thiết bị.</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> ĐT nhân viên không gửi lệnh được khi mất mạng.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">06</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Phương Án 5</h2>
+                    <p class="text-xl text-orange-600 font-bold mt-2">Chỉ sử dụng Điện Thoại</p>
+                </div>
+                <div class="flex-1 animate-zoom-in delay-100">
+                     <p class="text-2xl text-gray-700 font-medium">Giải pháp siêu tinh gọn, độc lập, không cần máy chủ.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 text-center animate-zoom-in">Đặc Điểm: Mobile Only</h2>
+            <div class="w-full max-w-4xl space-y-4">
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-cyan-500 shadow-md animate-zoom-in delay-100">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-truck-fast mr-2 text-cyan-500"></i> Áp dụng</h3>
+                    <p class="text-gray-600">Food Truck, Hội chợ, Gian hàng sự kiện, Quán siêu nhỏ.</p>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl border-l-8 border-gray-500 shadow-md animate-zoom-in delay-200">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-mobile-screen mr-2 text-gray-500"></i> Cơ chế</h3>
+                    <p class="text-gray-600">Điện thoại gửi lệnh trực tiếp đến IP tĩnh của máy in (qua WiFi/LAN) không cần qua thiết bị trung gian.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeCXX5CqrCGQL93eByzRXcbcT2Q7BkV0rFcl9WbJ4Wa5ZZJ4FIQ9n0Mcwk6v1RWI1zWl1gf4_bngIKjcDNdJSXVOr4g5kKZFGwL0_lqqbhtuHhGES_Rgf2iua15KwAyl8RgvI7LRbPt-7o-MWE4BMn9mDnJHQ?key=kyqv5w43o69ogX2RsipIdA" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 animate-zoom-in">Ưu & Nhược Điểm (PA5)</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-6xl h-3/5">
+                <div class="bg-green-50/80 p-8 rounded-2xl border border-green-200 shadow-lg animate-zoom-in delay-100">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4"><i class="fa-solid fa-thumbs-up"></i> Ưu điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Chi phí thấp nhất (0đ thiết bị trung tâm).</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Độc lập hoàn toàn.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Hoạt động tốt khi mất mạng.</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50/80 p-8 rounded-2xl border border-red-200 shadow-lg animate-zoom-in delay-200">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4"><i class="fa-solid fa-thumbs-down"></i> Nhược điểm</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Cấu hình IP phức tạp.</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Yêu cầu hạ tầng mạng rất ổn định.</li>
+                        <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> Khó xử lý khi gặp sự cố in.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-orange-500 pr-12 animate-zoom-in">
+                    <h2 class="text-8xl font-black text-orange-200/50 absolute -top-20 right-10 z-0">07</h2>
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight relative z-10">Tổng Kết</h2>
+                </div>
+                <div class="flex-1 animate-zoom-in delay-100">
+                     <p class="text-2xl text-gray-700 font-medium">Bảng so sánh giúp bạn lựa chọn phương án tối ưu nhất.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide glass flex flex-col items-center justify-center p-8">
+            <h2 class="text-4xl font-bold text-blue-900 mb-8 animate-zoom-in">Bảng Tóm Tắt Lựa Chọn</h2>
+            <div class="w-full max-w-6xl overflow-hidden rounded-xl shadow-2xl animate-zoom-in delay-100">
+                <table class="glass-table w-full text-lg border-collapse">
+                    <thead>
+                        <tr>
+                            <th class="text-left font-bold text-xl">Phương án</th>
+                            <th class="font-bold text-xl">Phục vụ tại bàn</th>
+                            <th class="font-bold text-xl">In khi mất Internet (Từ ĐT)</th>
+                            <th class="font-bold text-xl">Độ khó cài đặt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">1. Chỉ dùng PC</td>
+                            <td class="text-center text-red-500"><i class="fa-solid fa-xmark"></i></td>
+                            <td class="text-center text-gray-400">N/A</td>
+                            <td class="text-center text-green-600">Dễ</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">2. Chỉ dùng POS</td>
+                            <td class="text-center text-red-500"><i class="fa-solid fa-xmark"></i></td>
+                            <td class="text-center text-gray-400">N/A</td>
+                            <td class="text-center text-green-600 font-bold">Rất dễ</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">3. PC Trung Tâm</td>
+                            <td class="text-center text-green-500"><i class="fa-solid fa-check"></i></td>
+                            <td class="text-center text-green-500"><i class="fa-solid fa-check"></i> (Proxy)</td>
+                            <td class="text-center text-yellow-600">Trung bình</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">4. POS Trung Tâm</td>
+                            <td class="text-center text-green-500"><i class="fa-solid fa-check"></i></td>
+                            <td class="text-center text-red-500"><i class="fa-solid fa-xmark"></i></td>
+                            <td class="text-center text-green-600">Dễ</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">5. Chỉ Điện Thoại</td>
+                            <td class="text-center text-green-500"><i class="fa-solid fa-check"></i></td>
+                            <td class="text-center text-green-500"><i class="fa-solid fa-check"></i></td>
+                            <td class="text-center text-red-600 font-bold">Khó</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="slide flex items-center justify-center p-8">
+            <div class="bg-white/80 backdrop-blur-xl p-16 rounded-full shadow-2xl border border-white/50 text-center animate-zoom-in">
+                <div class="text-6xl text-orange-500 mb-6"><i class="fa-solid fa-heart"></i></div>
+                <h1 class="text-5xl font-extrabold text-blue-900 leading-tight">Cảm Ơn Bạn Đã Theo Dõi!</h1>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const logo = document.getElementById('global-logo');
+
+        function updateUI(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                    // Reset Animations
+                    const animated = slide.querySelectorAll('.animate-zoom-in');
+                    animated.forEach(el => {
+                        el.style.animation = 'none';
+                        el.offsetHeight; /* trigger reflow */
+                        el.style.animation = '';
+                    });
+                    
+                    // Handle Logo Visibility for Infographics
+                    const isInfographic = slide.getAttribute('data-type') === 'infographic';
+                    if (isInfographic) logo.style.opacity = '0';
+                    else logo.style.opacity = '1';
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateUI(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateUI(currentSlide);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'Home') {
+                currentSlide = 0;
+                updateUI(currentSlide);
+            } else if (e.key === 'End') {
+                currentSlide = totalSlides - 1;
+                updateUI(currentSlide);
+            } else if (e.key.toLowerCase() === 'f') {
+                toggleFullScreen();
+            }
+        });
+
+        // Initialize
+        if (totalSlides > 0) updateUI(currentSlide);
+    </script>
+</body>
+</html>

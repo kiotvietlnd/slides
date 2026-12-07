@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa học Đào tạo Sản phẩm Cơ bản KiotViet Retail</title>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS & FontAwesome 6 Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    fontFamily: {
+                        sans: ['Inter', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: { 
+                        kvprimary: '#1d4ed8',
+                        kvsecondary: '#0891b2',
+                        kvdark: '#0f172a'
+                    }
+                } 
+            } 
+        }
+    </script>
+    
+    <style>
+        html, body { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            overflow: hidden; 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+            background-color: #f8fafc; 
+        }
+        
+        h1, h2, h3, h4 {
+            line-height: 1.36 !important;
+            letter-spacing: -0.01em;
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.995); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide { 
+            display: none !important; 
+            width: 100%; 
+            height: 100%; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            flex-direction: column; 
+            background: transparent; 
+        }
+        .slide.active { 
+            display: flex !important; 
+            z-index: 20; 
+            animation: slideFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        }
+        
+        /* Hiệu ứng nền Tech Grid */
+        .tech-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #ecfeff 80%, #bae6fd 100%);
+        }
+        .tech-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(29, 78, 216, 0.08) 1.5px, transparent 1.5px);
+            background-size: 34px 34px;
+            opacity: 0.85;
+        }
+        .glow-spot-1 {
+            position: absolute;
+            top: -15%;
+            left: -10%;
+            width: 750px;
+            height: 750px;
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.14) 0%, rgba(29, 78, 216, 0) 70%);
+            border-radius: 50%;
+        }
+        .glow-spot-2 {
+            position: absolute;
+            bottom: -15%;
+            right: -10%;
+            width: 850px;
+            height: 850px;
+            background: radial-gradient(circle, rgba(8, 145, 178, 0.14) 0%, rgba(8, 145, 178, 0) 70%);
+            border-radius: 50%;
+        }
+
+        #global-logo { position: fixed; top: 18px; left: 24px; height: 32px; z-index: 9999; }
+        
+        /* Glassmorphism Card System */
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px); 
+            border: 1px solid rgba(226, 232, 240, 0.85); 
+            box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.06); 
+            border-radius: 1.15rem; 
+            transition: all 0.2s ease;
+        }
+        .glass-card:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 16px 36px -8px rgba(29, 78, 216, 0.1); 
+            border-color: rgba(191, 219, 254, 0.9); 
+        }
+
+        .gradient-text { 
+            color: transparent; 
+            background-clip: text; 
+            -webkit-background-clip: text; 
+            background-image: linear-gradient(to right, #1d4ed8, #0891b2); 
+        }
+
+        .top-progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(226, 232, 240, 0.6);
+            z-index: 10000;
+        }
+        .top-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #1d4ed8, #0891b2);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9990;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            opacity: 0.35;
+        }
+        .nav-btn:hover {
+            opacity: 1;
+            background: #1d4ed8;
+            color: #ffffff;
+            border-color: #1d4ed8;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-prev { left: 16px; }
+        .nav-next { right: 16px; }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 16px;
+            right: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            z-index: 9990;
+        }
+
+        .fullscreen-toggle {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e2e8f0;
+            color: #1d4ed8;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9999;
+            transition: all 0.2s;
+        }
+        .fullscreen-toggle:hover {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+        .alert-pulse { animation: pulseAlert 2s infinite; }
+    </style>
+</head>
+<body class="text-gray-800 relative select-none font-sans">
+    
+    <!-- Top Progress Bar -->
+    <div class="top-progress-container">
+        <div id="progress-bar" class="top-progress-bar"></div>
+    </div>
+
+    <!-- Header Logo -->
+    <img id="global-logo" src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet Logo">
+    
+    <!-- Fullscreen Button -->
+    <button class="fullscreen-toggle" onclick="toggleFullScreen()" title="Toàn màn hình (F)">
+        <i class="fa-solid fa-expand"></i>
+    </button>
+
+    <!-- Nút điều hướng -->
+    <button class="nav-btn nav-prev" onclick="prevSlide()" title="Slide trước (Mũi tên trái)"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="nav-btn nav-next" onclick="nextSlide()" title="Slide tiếp (Mũi tên phải/Space)"><i class="fa-solid fa-chevron-right"></i></button>
+    <div id="slide-counter" class="slide-counter">1 / 30</div>
+
+    <!-- Nền động đa tầng -->
+    <div class="tech-bg">
+        <div class="tech-grid"></div>
+        <div class="glow-spot-1"></div>
+        <div class="glow-spot-2"></div>
+    </div>
+
+    <!-- KHUNG CHỨA TOÀN BỘ 30 SLIDES -->
+    <div id="slide-container" class="relative z-10 w-full h-full">
+
+        <!-- ================= SLIDE 1: BÌA ================= -->
+        <div class="slide active flex items-center justify-center p-8">
+            <div class="glass-card px-12 py-16 max-w-5xl w-full text-center relative overflow-hidden">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-1 bg-gradient-to-r from-kvprimary to-kvsecondary rounded-b-full"></div>
+                <h1 class="text-3xl md:text-5xl font-black gradient-text mb-6 tracking-tight uppercase max-w-4xl mx-auto py-1">
+                    ĐÀO TẠO SẢN PHẨM KIOTVIET RETAIL
+                </h1>
+                <p class="text-base md:text-xl text-gray-600 font-medium max-w-3xl mx-auto leading-relaxed">
+                    Tổng quan sản phẩm, quy trình tư vấn cho mọi mô hình cửa hàng bán lẻ.
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 2: TƯƠNG TÁC GÕ SỐ 4 ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-14 py-16 max-w-3xl w-full text-center">
+                <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fa-solid fa-keyboard text-4xl"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 leading-relaxed">Bạn hãy gõ số 4 vào khung chat</h2>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 3: MỤC TIÊU KHÓA HỌC ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-20 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Mục tiêu khóa học</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl w-full space-y-4 text-left">
+                <div class="glass-card p-5 !rounded-2xl flex items-center gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50/90 text-blue-600 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                        1
+                    </div>
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold text-blue-950">Làm quen với KiotViet Retail</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Tìm hiểu kiến thức tổng quan về các giải pháp.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 !rounded-2xl flex items-center gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50/90 text-blue-600 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                        2
+                    </div>
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold text-blue-950">Học kỹ năng demo & hỏi đáp</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Nắm vững kỹ năng demo sản phẩm và trả lời câu hỏi thường gặp.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 !rounded-2xl flex items-center gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50/90 text-blue-600 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                        3
+                    </div>
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold text-blue-950">Hoàn thành Bài test đánh giá</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Tham gia bài test để đánh giá kiến thức.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 !rounded-2xl flex items-center gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50/90 text-blue-600 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                        4
+                    </div>
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold text-blue-950">Làm quen phương pháp học</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Sử dụng các tài nguyên đào tạo để liên tục cập nhật.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 4: AGENDA TỔNG QUAN ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-18 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Nội dung chương trình đào tạo</h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl w-full space-y-4 text-left">
+                <div class="glass-card p-6 flex items-center gap-6 hover:scale-[1.01] transition-transform">
+                    <span class="w-12 h-12 rounded-2xl bg-blue-100/80 text-blue-700 flex items-center justify-center font-black text-lg shrink-0 shadow-sm">01</span>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-blue-950">Phần 1: Tổng quan về KiotViet Retail</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Nền tảng cốt lõi, giải pháp toàn diện và chân dung khách hàng mục tiêu</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 flex items-center gap-6 hover:scale-[1.01] transition-transform">
+                    <span class="w-12 h-12 rounded-2xl bg-blue-100/80 text-blue-700 flex items-center justify-center font-black text-lg shrink-0 shadow-sm">02</span>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-blue-950">Phần 2: Kế hoạch đào tạo SPCB tuần 01</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Lộ trình 3 buổi, luồng demo 6 bước, nhu cầu phổ biến và thiết bị bán hàng</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 flex items-center gap-6 hover:scale-[1.01] transition-transform">
+                    <span class="w-12 h-12 rounded-2xl bg-blue-100/80 text-blue-700 flex items-center justify-center font-black text-lg shrink-0 shadow-sm">03</span>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-blue-950">Phần 3: Hướng dẫn công cụ và một số lưu ý liên quan</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-0.5">Hệ sinh thái công cụ hỗ trợ và quy định thực hành trên gian hàng chuẩn</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 5: TIÊU ĐỀ PHẦN 1 ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-16 py-20 max-w-4xl w-full text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-kvprimary to-kvsecondary"></div>
+                <span class="text-lg font-bold text-blue-600 block mb-1">Phần 1</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-relaxed py-1">
+                    Tổng quan về KiotViet Retail
+                </h1>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-5 rounded-full"></div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 6: VIDEO 01 (NÚT YOUTUBE ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Tổng quan giải pháp KiotViet Retail - Phần 1</h2>
+                <a href="https://www.youtube.com/watch?v=SftmDRWOE7s" target="_blank" class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-md transition-all hover:scale-105 active:scale-95 shrink-0" title="Mở tab mới trên YouTube (Khuyên dùng khi dạy qua Google Meet)">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                </a>
+            </div>
+            <div class="relative w-full max-w-6xl h-[76vh] rounded-2xl overflow-hidden glass-card p-1.5 shadow-2xl flex items-center justify-center bg-black/5">
+                <div id="video-cover-1" class="absolute inset-0 z-10 bg-cover bg-center flex flex-col items-center justify-center cursor-pointer group" style="background-image: url('https://img.youtube.com/vi/SftmDRWOE7s/maxresdefault.jpg');" onclick="playVideo('iframe-1', 'video-cover-1', 'https://www.youtube-nocookie.com/embed/SftmDRWOE7s?autoplay=1&rel=0&modestbranding=1&playsinline=1')">
+                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-all"></div>
+                    <div class="relative z-20 w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                    </div>
+                    <span class="relative z-20 mt-3 text-white text-xs font-semibold bg-black/60 px-3.5 py-1 rounded-full backdrop-blur-sm">Click để phát video tại slide</span>
+                </div>
+                <iframe id="iframe-1" class="w-full h-full rounded-xl border-0" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 7: TƯƠNG TÁC NỖI ĐAU ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-14 py-16 max-w-4xl w-full text-center">
+                <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fa-solid fa-comments text-3xl"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950 leading-relaxed">
+                    Bạn hãy chia sẻ vào khung chat: <br>
+                    <span class="text-blue-700 mt-2 block font-extrabold">Theo bạn, KiotViet giúp khách hàng giải quyết những nỗi đau nào?</span>
+                </h2>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 8: VIDEO 02 (NÚT YOUTUBE ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Tổng quan giải pháp KiotViet Retail - Phần 2</h2>
+                <a href="https://www.youtube.com/watch?v=8RFXph3opaI" target="_blank" class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-md transition-all hover:scale-105 active:scale-95 shrink-0" title="Mở tab mới trên YouTube (Khuyên dùng khi dạy qua Google Meet)">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                </a>
+            </div>
+            <div class="relative w-full max-w-6xl h-[76vh] rounded-2xl overflow-hidden glass-card p-1.5 shadow-2xl flex items-center justify-center bg-black/5">
+                <div id="video-cover-2" class="absolute inset-0 z-10 bg-cover bg-center flex flex-col items-center justify-center cursor-pointer group" style="background-image: url('https://img.youtube.com/vi/8RFXph3opaI/hqdefault.jpg');" onclick="playVideo('iframe-2', 'video-cover-2', 'https://www.youtube-nocookie.com/embed/8RFXph3opaI?autoplay=1&rel=0&modestbranding=1&playsinline=1')">
+                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-all"></div>
+                    <div class="relative z-20 w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                    </div>
+                    <span class="relative z-20 mt-3 text-white text-xs font-semibold bg-black/60 px-3.5 py-1 rounded-full backdrop-blur-sm">Click để phát video tại slide</span>
+                </div>
+                <iframe id="iframe-2" class="w-full h-full rounded-xl border-0" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 9: BỐN NHẬN ĐỊNH CỐT LÕI ================= -->
+        <div class="slide flex flex-col items-center justify-center p-6 pt-16 h-full relative">
+            <div class="w-full text-center mb-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-circle-info text-blue-600"></i>Bốn nhận định cốt lõi về KiotViet Retail
+                </h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-4 gap-4 text-left">
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <h4 class="text-sm md:text-base font-bold text-blue-950 mb-1.5">1. Giải pháp toàn diện</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Quản lý bán hàng (Vận hành, Quản lý, Doanh thu) + Tuân thủ pháp lý (Thuế HKD, Hóa đơn điện tử).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-mobile-screen text-lg"></i>
+                        </div>
+                        <h4 class="text-sm md:text-base font-bold text-blue-950 mb-1.5">2. Đa nền tảng linh hoạt</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Vận hành đồng bộ tức thì trên Máy tính (Windows/Mac), Điện thoại (Android/iOS) & Máy POS.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-network-wired text-lg"></i>
+                        </div>
+                        <h4 class="text-sm md:text-base font-bold text-blue-950 mb-1.5">3. Kết nối mở rộng</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Tương thích thiết bị phần cứng & hệ sinh thái đối tác (Ngân hàng, Sàn TMĐT, Giao vận, Zalo ZNS).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        </div>
+                        <h4 class="text-sm md:text-base font-bold text-blue-950 mb-1.5">4. Trải nghiệm tối ưu</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Giao diện đơn giản, thuần Việt, làm quen nhanh, phù hợp cho mọi quy mô từ 1 shop đến chuỗi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 10: INFOGRAPHIC RETAIL (BỎ KHUNG TRẮNG, NÚT ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <span class="bg-[#d97706] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">HỆ SINH THÁI NGÀNH</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Giải pháp chuyên sâu ngành Bán lẻ - KiotViet Retail</h2>
+            </div>
+            <div class="relative w-full max-w-6xl h-[77vh] flex items-center justify-center">
+                <img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/09092629/RETAIL-0.jpg" 
+                     alt="Infographic KiotViet Retail" 
+                     class="w-full h-full object-contain rounded-2xl shadow-xl cursor-zoom-in hover:scale-[1.005] transition-transform" 
+                     onclick="openImageModal(this.src, 'Giải pháp chuyên sâu ngành Bán lẻ - KiotViet Retail')">
+                <div class="absolute bottom-3 right-4 flex items-center gap-2 z-20">
+                    <button onclick="openImageModal('https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/09092629/RETAIL-0.jpg', 'Giải pháp chuyên sâu ngành Bán lẻ - KiotViet Retail')" 
+                            class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-blue-700 hover:text-blue-900 shadow-md border border-slate-200 flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95" 
+                            title="Phóng to xem chi tiết">
+                        <i class="fa-solid fa-expand text-sm"></i>
+                    </button>
+                    <a href="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/09092629/RETAIL-0.jpg" 
+                       target="_blank" 
+                       class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex items-center justify-center transition-all hover:scale-105 active:scale-95" 
+                       title="Mở ảnh gốc HD">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 11: INFOGRAPHIC FNB (BỎ KHUNG TRẮNG, NÚT ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <span class="bg-[#d97706] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">HỆ SINH THÁI NGÀNH</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Giải pháp chuyên sâu ngành F&B - KiotViet FnB</h2>
+            </div>
+            <div class="relative w-full max-w-6xl h-[77vh] flex items-center justify-center">
+                <img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/09092646/FNB-0.jpg" 
+                     alt="Infographic KiotViet FnB" 
+                     class="w-full h-full object-contain rounded-2xl shadow-xl cursor-zoom-in hover:scale-[1.005] transition-transform" 
+                     onclick="openImageModal(this.src, 'Giải pháp chuyên sâu ngành F&B - KiotViet FnB')">
+                <div class="absolute bottom-3 right-4 flex items-center gap-2 z-20">
+                    <button onclick="openImageModal('https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/09092646/FNB-0.jpg', 'Giải pháp chuyên sâu ngành F&B - KiotViet FnB')" 
+                            class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-blue-700 hover:text-blue-900 shadow-md border border-slate-200 flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95" 
+                            title="Phóng to xem chi tiết">
+                        <i class="fa-solid fa-expand text-sm"></i>
+                    </button>
+                    <a href="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/09092646/FNB-0.jpg" 
+                       target="_blank" 
+                       class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex items-center justify-center transition-all hover:scale-105 active:scale-95" 
+                       title="Mở ảnh gốc HD">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 12: INFOGRAPHIC SALON (BỎ KHUNG TRẮNG, NÚT ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <span class="bg-[#d97706] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">HỆ SINH THÁI NGÀNH</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Giải pháp chuyên sâu ngành Spa/Salon - KiotViet Salon</h2>
+            </div>
+            <div class="relative w-full max-w-6xl h-[77vh] flex items-center justify-center">
+                <img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/12100714/TONG-QUAN-SALON.jpg" 
+                     alt="Infographic KiotViet Salon" 
+                     class="w-full h-full object-contain rounded-2xl shadow-xl cursor-zoom-in hover:scale-[1.005] transition-transform" 
+                     onclick="openImageModal(this.src, 'Giải pháp chuyên sâu ngành Spa/Salon - KiotViet Salon')">
+                <div class="absolute bottom-3 right-4 flex items-center gap-2 z-20">
+                    <button onclick="openImageModal('https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/12100714/TONG-QUAN-SALON.jpg', 'Giải pháp chuyên sâu ngành Spa/Salon - KiotViet Salon')" 
+                            class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-blue-700 hover:text-blue-900 shadow-md border border-slate-200 flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95" 
+                            title="Phóng to xem chi tiết">
+                        <i class="fa-solid fa-expand text-sm"></i>
+                    </button>
+                    <a href="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/12100714/TONG-QUAN-SALON.jpg" 
+                       target="_blank" 
+                       class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex items-center justify-center transition-all hover:scale-105 active:scale-95" 
+                       title="Mở ảnh gốc HD">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 13: INFOGRAPHIC HOTEL (BỎ KHUNG TRẮNG, NÚT ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <span class="bg-[#d97706] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">HỆ SINH THÁI NGÀNH</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Giải pháp chuyên sâu ngành Khách sạn - KiotViet Hotel</h2>
+            </div>
+            <div class="relative w-full max-w-6xl h-[77vh] flex items-center justify-center">
+                <img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/15033517/TONG-QUAN-HOTEL.jpg" 
+                     alt="Infographic KiotViet Hotel" 
+                     class="w-full h-full object-contain rounded-2xl shadow-xl cursor-zoom-in hover:scale-[1.005] transition-transform" 
+                     onclick="openImageModal(this.src, 'Giải pháp chuyên sâu ngành Khách sạn - KiotViet Hotel')">
+                <div class="absolute bottom-3 right-4 flex items-center gap-2 z-20">
+                    <button onclick="openImageModal('https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/15033517/TONG-QUAN-HOTEL.jpg', 'Giải pháp chuyên sâu ngành Khách sạn - KiotViet Hotel')" 
+                            class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-blue-700 hover:text-blue-900 shadow-md border border-slate-200 flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95" 
+                            title="Phóng to xem chi tiết">
+                        <i class="fa-solid fa-expand text-sm"></i>
+                    </button>
+                    <a href="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2026/06/15033517/TONG-QUAN-HOTEL.jpg" 
+                       target="_blank" 
+                       class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex items-center justify-center transition-all hover:scale-105 active:scale-95" 
+                       title="Mở ảnh gốc HD">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 14: ĐA NỀN TẢNG ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-20 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Hoạt động trên đa nền tảng</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="glass-card p-8 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-desktop text-4xl text-blue-600"></i>
+                    <h3 class="text-lg font-bold text-blue-950">Máy tính</h3>
+                    <p class="text-xs text-gray-500 font-medium">Windows / Mac OS</p>
+                </div>
+                <div class="glass-card p-8 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-mobile-screen-button text-4xl text-blue-600"></i>
+                    <h3 class="text-lg font-bold text-blue-950">Điện thoại</h3>
+                    <p class="text-xs text-gray-500 font-medium">Android / iOS</p>
+                </div>
+                <div class="glass-card p-8 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-cash-register text-4xl text-blue-600"></i>
+                    <h3 class="text-lg font-bold text-blue-950">Máy POS cảm ứng</h3>
+                    <p class="text-xs text-gray-500 font-medium">Android</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 15: MẠNG LƯỚI ĐỐI TÁC ================= -->
+        <div class="slide flex flex-col items-center justify-center p-6 pt-16 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Mạng lưới đối tác liên kết</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+                <div class="glass-card p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0 shadow-inner">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm md:text-base text-blue-950">Thanh toán</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Vietinbank, Vietcombank, MB Bank...</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0 shadow-inner">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm md:text-base text-blue-950">Sàn TMĐT</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Shopee, Tiktok Shop, Lazada...</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0 shadow-inner">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm md:text-base text-blue-950">Giao vận</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">SPX, GHN, GHTK...</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0 shadow-inner">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm md:text-base text-blue-950">CSKH</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Zalo ZNS</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0 shadow-inner">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm md:text-base text-blue-950">Mạng xã hội</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Fanpage Facebook, Instagram</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0 shadow-inner">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm md:text-base text-blue-950">Hóa đơn điện tử</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Misa, VNPT, Viettel, FPT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 16: HỆ SINH THÁI PHẦN CỨNG ================= -->
+        <div class="slide flex flex-col items-center justify-center p-6 pt-16 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Hệ sinh thái phần cứng KiotViet</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+                <div class="glass-card p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy in hóa đơn</span>
+                </div>
+
+                <div class="glass-card p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fa-solid fa-tag"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy in tem nhãn</span>
+                </div>
+
+                <div class="glass-card p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy quét mã vạch</span>
+                </div>
+
+                <div class="glass-card p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fa-solid fa-inbox"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Ngăn kéo đựng tiền</span>
+                </div>
+
+                <div class="glass-card p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Màn hiển thị QR</span>
+                </div>
+
+                <div class="glass-card p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy bán hàng POS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 17: TƯƠNG TÁC GÓI CHUYÊN NGHIỆP ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-14 py-16 max-w-4xl w-full text-center">
+                <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fa-solid fa-tags text-3xl"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950 leading-relaxed">
+                    Bạn hãy chia sẻ vào khung chat: <br>
+                    <span class="text-blue-700 mt-2 block font-extrabold">Lý do phổ biến khiến khách hàng chọn gói Chuyên nghiệp là gì?</span>
+                </h2>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 18: VIDEO 03 (NÚT YOUTUBE ICON-ONLY) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-4 pt-14 h-full relative">
+            <div class="w-full text-center mb-2 flex items-center justify-center gap-3">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Nền tảng tính năng và trải nghiệm KiotViet Retail</h2>
+                <a href="https://www.youtube.com/watch?v=TyCBFfHzMJc" target="_blank" class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-md transition-all hover:scale-105 active:scale-95 shrink-0" title="Mở tab mới trên YouTube (Khuyên dùng khi dạy qua Google Meet)">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                </a>
+            </div>
+            <div class="relative w-full max-w-6xl h-[76vh] rounded-2xl overflow-hidden glass-card p-1.5 shadow-2xl flex items-center justify-center bg-black/5">
+                <div id="video-cover-3" class="absolute inset-0 z-10 bg-cover bg-center flex flex-col items-center justify-center cursor-pointer group" style="background-image: url('https://img.youtube.com/vi/TyCBFfHzMJc/maxresdefault.jpg');" onclick="playVideo('iframe-3', 'video-cover-3', 'https://www.youtube-nocookie.com/embed/TyCBFfHzMJc?autoplay=1&rel=0&modestbranding=1&playsinline=1')">
+                    <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-all"></div>
+                    <div class="relative z-20 w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                    </div>
+                    <span class="relative z-20 mt-3 text-white text-xs font-semibold bg-black/60 px-3.5 py-1 rounded-full backdrop-blur-sm">Click để phát video tại slide</span>
+                </div>
+                <iframe id="iframe-3" class="w-full h-full rounded-xl border-0" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 19: TÌNH HUỐNG GIẢ ĐỊNH AN NHIÊN ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-20 h-full relative">
+            <div class="w-full text-center mb-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Tình huống giả định: Tạp hóa "An Nhiên"</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl w-full space-y-3.5 text-left">
+                <div class="glass-card p-5">
+                    <h3 class="font-bold text-base text-blue-950 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-store text-blue-600"></i>Thông tin
+                    </h3>
+                    <p class="text-xs md:text-sm text-gray-600">> 1.000 mặt hàng, chủ tự quản lý, khách hàng là dân cư xung quanh.</p>
+                </div>
+                <div class="glass-card p-5">
+                    <h3 class="font-bold text-base text-blue-950 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>Vấn đề
+                    </h3>
+                    <p class="text-xs md:text-sm text-gray-600">Không nhớ giá, thất thoát, không nắm được tồn kho, quản lý công nợ thủ công.</p>
+                </div>
+                <div class="glass-card p-5">
+                    <h3 class="font-bold text-base text-blue-950 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-blue-600"></i>Nhu cầu
+                    </h3>
+                    <p class="text-xs md:text-sm text-gray-600">Phần mềm dễ dùng, tính tiền nhanh, quản lý tồn kho chính xác, báo cáo đơn giản, quản lý công nợ chặt chẽ.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 20: TƯƠNG TÁC TÍNH NĂNG CỐT LÕI ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-14 py-16 max-w-4xl w-full text-center">
+                <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fa-solid fa-lightbulb text-3xl"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950 leading-relaxed">
+                    Bạn hãy chia sẻ vào khung chat: <br>
+                    <span class="text-blue-700 mt-2 block font-extrabold">Tính năng nào là cốt lõi mà hầu như ngành bán lẻ nào cũng cần?</span>
+                </h2>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 21: 12 NGÀNH HÀNG ================= -->
+        <div class="slide flex flex-col items-center justify-center p-6 pt-16 h-full relative">
+            <div class="w-full text-center mb-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-table-cells-large text-blue-600"></i>Các ngành hàng KiotViet Retail phục vụ
+                </h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-6xl w-full grid grid-cols-2 md:grid-cols-4 gap-3.5 text-center">
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-shirt text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Thời trang</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Tạp hóa & Siêu thị</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-mobile-screen text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Điện thoại & Điện máy</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-gem text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Mỹ phẩm</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-helmet-safety text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Vật liệu xây dựng</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-seedling text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Nông sản & Thực phẩm</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-pills text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Nhà thuốc</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-motorcycle text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Xe & Máy móc</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-baby-carriage text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Mẹ & Bé</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-couch text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Nội thất & Gia dụng</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-book text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Sách & Văn phòng phẩm</span>
+                </div>
+                <div class="glass-card p-4 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-gift text-2xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Hoa & Quà tặng</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 22: TIÊU ĐỀ PHẦN 2 ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-16 py-20 max-w-4xl w-full text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-kvprimary to-kvsecondary"></div>
+                <span class="text-lg font-bold text-blue-600 block mb-1">Phần 2</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-relaxed py-1">
+                    Kế hoạch đào tạo SPCB tuần 01
+                </h1>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-5 rounded-full"></div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 23: KẾ HOẠCH ĐÀO TẠO TUẦN 01 ================= -->
+        <div class="slide flex flex-col items-center justify-center p-6 pt-16 h-full relative">
+            <div class="w-full text-center mb-5">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Kế hoạch đào tạo sản phẩm cơ bản tuần 01</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-1.5 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                <!-- BUỔI 1 -->
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-base text-blue-900 flex items-center gap-1.5"><i class="fa-solid fa-calendar-day text-blue-600"></i>Buổi 1</h3>
+                            <span class="text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-0.5 rounded-full">Tổng quan & Demo</span>
+                        </div>
+                        <div class="space-y-2 text-xs md:text-sm text-gray-700">
+                            <div class="bg-blue-50/50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Sáng 08:30 - 10:30:</span>
+                                <p class="text-gray-600 mt-0.5">Đào tạo qua Google Meets - Tổng quan khóa học & nhận định cốt lõi.</p>
+                            </div>
+                            <div class="bg-blue-50/50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Sáng 10:30 - 12:00:</span>
+                                <p class="text-gray-600 mt-0.5">Tự học LMS - Luồng demo 06 bước cơ bản (Web và Mobile App).</p>
+                            </div>
+                            <div class="bg-slate-50 p-1.5 rounded text-gray-500 text-xs text-center font-medium">
+                                12:00 - 13:30 : Nghỉ trưa
+                            </div>
+                            <div class="bg-blue-50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Chiều 13:30 - 16:00:</span>
+                                <p class="text-blue-800 font-semibold mt-0.5">Làm bài tập thực hành + Tự ôn tập tại team.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUỔI 2 -->
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-base text-blue-900 flex items-center gap-1.5"><i class="fa-solid fa-calendar-day text-blue-600"></i>Buổi 2</h3>
+                            <span class="text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-0.5 rounded-full">Nhu cầu & Hỏi đáp</span>
+                        </div>
+                        <div class="space-y-2 text-xs md:text-sm text-gray-700">
+                            <div class="bg-blue-50/50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Sáng 08:30 - 10:30:</span>
+                                <p class="text-gray-600 mt-0.5">Đào tạo qua Google Meets - Sửa bài tập & Hướng dẫn demo nâng cao.</p>
+                            </div>
+                            <div class="bg-blue-50/50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Sáng 10:30 - 12:00:</span>
+                                <p class="text-gray-600 mt-0.5">Tự học LMS - Tư vấn 1 số nhu cầu phổ biến thường gặp.</p>
+                            </div>
+                            <div class="bg-slate-50 p-1.5 rounded text-gray-500 text-xs text-center font-medium">
+                                12:00 - 13:30 : Nghỉ trưa
+                            </div>
+                            <div class="bg-blue-50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Chiều 13:30 - 16:00:</span>
+                                <p class="text-blue-800 font-semibold mt-0.5">Làm bài tập thực hành + Tự ôn tập tại team.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUỔI 3 -->
+                <div class="glass-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-base text-blue-900 flex items-center gap-1.5"><i class="fa-solid fa-calendar-day text-blue-600"></i>Buổi 3</h3>
+                            <span class="text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-0.5 rounded-full">Phần cứng & Thực hành</span>
+                        </div>
+                        <div class="space-y-2 text-xs md:text-sm text-gray-700">
+                            <div class="bg-blue-50/50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Sáng 08:30 - 10:30:</span>
+                                <p class="text-gray-600 mt-0.5">Đào tạo qua Google Meets - Thực hành demo chuyên sâu từng học viên.</p>
+                            </div>
+                            <div class="bg-blue-50/50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Sáng 10:30 - 12:00:</span>
+                                <p class="text-gray-600 mt-0.5">Tự học LMS - Tìm hiểu 06 thiết bị phần cứng cơ bản.</p>
+                            </div>
+                            <div class="bg-slate-50 p-1.5 rounded text-gray-500 text-xs text-center font-medium">
+                                12:00 - 13:30 : Nghỉ trưa
+                            </div>
+                            <div class="bg-blue-50 p-2.5 rounded-lg">
+                                <span class="font-bold text-blue-900 block text-xs md:text-sm">Chiều 13:30 - 16:00:</span>
+                                <p class="text-blue-800 font-semibold mt-0.5">Làm bài tập thực hành + Tự ôn tập tại team.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 24: [BUỔI 1] DEMO 06 BƯỚC ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-20 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Demo trên Máy tính & Điện thoại - 06 bước cơ bản</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl w-full grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                <div class="glass-card p-6 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-plus-circle text-3xl text-blue-600"></i>
+                    <span class="text-base font-bold text-blue-950">1. Thêm sản phẩm</span>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-dolly text-3xl text-blue-600"></i>
+                    <span class="text-base font-bold text-blue-950">2. Nhập hàng</span>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-cash-register text-3xl text-blue-600"></i>
+                    <span class="text-base font-bold text-blue-950">3. Bán hàng</span>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-rotate-left text-3xl text-blue-600"></i>
+                    <span class="text-base font-bold text-blue-950">4. Trả hàng</span>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-wallet text-3xl text-blue-600"></i>
+                    <span class="text-base font-bold text-blue-950">5. Công nợ</span>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-chart-pie text-3xl text-blue-600"></i>
+                    <span class="text-base font-bold text-blue-950">6. Báo cáo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 25: [BUỔI 2] 11 NHU CẦU PHỔ BIẾN (GỌN GÀNG, PHÂN NHÓM) ================= -->
+        <div class="slide flex flex-col items-center justify-center p-6 pt-16 h-full relative">
+            <div class="w-full text-center mb-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-list-check text-blue-600"></i>Tư vấn một số nhu cầu phổ biến thường gặp
+                </h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+                <!-- NHÓM 1: BÁN HÀNG & THU NGÂN -->
+                <div class="glass-card p-5 flex flex-col">
+                    <div class="flex items-center gap-3 pb-3 mb-3 border-b border-slate-200">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                            <i class="fa-solid fa-cash-register"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-blue-950">Bán hàng & Thu ngân</h3>
+                            <span class="text-[11px] text-gray-500 font-medium">Nghiệp vụ quầy trực tiếp</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="p-2.5 bg-blue-50/50 rounded-xl flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0">01</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Tra cứu sản phẩm nhanh</span>
+                        </div>
+                        <div class="p-2.5 bg-blue-50/50 rounded-xl flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0">02</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Bán hàng tại quầy</span>
+                        </div>
+                        <div class="p-2.5 bg-blue-50/50 rounded-xl flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0">03</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Nghiệp vụ Đổi / Trả hàng</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NHÓM 2: QUẢN LÝ KHO & HÀNG HÓA -->
+                <div class="glass-card p-5 flex flex-col">
+                    <div class="flex items-center gap-3 pb-3 mb-3 border-b border-slate-200">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-blue-950">Quản lý Kho & Hàng hóa</h3>
+                            <span class="text-[11px] text-gray-500 font-medium">Danh mục, nhập kho & giá</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="p-2 bg-slate-50 hover:bg-cyan-50/40 rounded-xl flex items-center gap-3 transition-colors">
+                            <span class="w-6 h-6 rounded-lg bg-cyan-600 text-white flex items-center justify-center text-xs font-bold shrink-0">04</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Quản lý Hàng hóa & Tồn kho</span>
+                        </div>
+                        <div class="p-2 bg-slate-50 hover:bg-cyan-50/40 rounded-xl flex items-center gap-3 transition-colors">
+                            <span class="w-6 h-6 rounded-lg bg-cyan-600 text-white flex items-center justify-center text-xs font-bold shrink-0">05</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Thiết lập Hàng Dịch vụ</span>
+                        </div>
+                        <div class="p-2 bg-slate-50 hover:bg-cyan-50/40 rounded-xl flex items-center gap-3 transition-colors">
+                            <span class="w-6 h-6 rounded-lg bg-cyan-600 text-white flex items-center justify-center text-xs font-bold shrink-0">06</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Chính sách Bảng giá linh hoạt</span>
+                        </div>
+                        <div class="p-2 bg-slate-50 hover:bg-cyan-50/40 rounded-xl flex items-center gap-3 transition-colors">
+                            <span class="w-6 h-6 rounded-lg bg-cyan-600 text-white flex items-center justify-center text-xs font-bold shrink-0">07</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Kiểm kê kho định kỳ</span>
+                        </div>
+                        <div class="p-2 bg-slate-50 hover:bg-cyan-50/40 rounded-xl flex items-center gap-3 transition-colors">
+                            <span class="w-6 h-6 rounded-lg bg-cyan-600 text-white flex items-center justify-center text-xs font-bold shrink-0">08</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Nhập hàng từ Nhà cung cấp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NHÓM 3: KHÁCH HÀNG, QUỸ & NHÂN SỰ -->
+                <div class="glass-card p-5 flex flex-col">
+                    <div class="flex items-center gap-3 pb-3 mb-3 border-b border-slate-200">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-blue-950">Khách hàng, Quỹ & Nhân sự</h3>
+                            <span class="text-[11px] text-gray-500 font-medium">Quan hệ & kiểm soát vận hành</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="p-2.5 bg-indigo-50/50 rounded-xl flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">09</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Quản lý Khách hàng (CRM)</span>
+                        </div>
+                        <div class="p-2.5 bg-indigo-50/50 rounded-xl flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">10</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Quản lý Dòng tiền & Sổ quỹ</span>
+                        </div>
+                        <div class="p-2.5 bg-indigo-50/50 rounded-xl flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">11</span>
+                            <span class="text-xs md:text-sm font-semibold text-gray-800">Phân quyền vai trò Nhân viên</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 26: [BUỔI 3] 06 THIẾT BỊ PHẦN CỨNG ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-20 h-full relative">
+            <div class="w-full text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Hệ sinh thái phần cứng KiotViet</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl w-full grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                <div class="glass-card p-5 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-tablet-screen-button text-3xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy bán hàng POS</span>
+                </div>
+                <div class="glass-card p-5 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-receipt text-3xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy in hóa đơn</span>
+                </div>
+                <div class="glass-card p-5 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-tag text-3xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy in tem nhãn</span>
+                </div>
+                <div class="glass-card p-5 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-barcode text-3xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Máy quét mã vạch</span>
+                </div>
+                <div class="glass-card p-5 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-qrcode text-3xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Màn hiển thị QR</span>
+                </div>
+                <div class="glass-card p-5 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-inbox text-3xl text-blue-600"></i>
+                    <span class="font-bold text-sm md:text-base text-blue-950">Ngăn kéo đựng tiền</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 27: TIÊU ĐỀ PHẦN 3 ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card px-16 py-20 max-w-4xl w-full text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-kvprimary to-kvsecondary"></div>
+                <span class="text-lg font-bold text-blue-600 block mb-1">Phần 3</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-relaxed py-1">
+                    Hướng dẫn công cụ và một số lưu ý liên quan
+                </h1>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-5 rounded-full"></div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 28: CÁC CÔNG CỤ ĐÀO TẠO ================= -->
+        <div class="slide flex flex-col items-center justify-center p-8 pt-20 h-full relative">
+            <div class="w-full text-center mb-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950">Các công cụ đào tạo trong khóa học</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-kvprimary to-kvsecondary mx-auto mt-2 rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl w-full grid grid-cols-2 md:grid-cols-3 gap-4 text-left">
+                <div class="glass-card p-4 flex items-center gap-3">
+                    <i class="fa-solid fa-video text-2xl text-blue-600 w-7 text-center"></i>
+                    <div>
+                        <h3 class="font-bold text-sm md:text-base text-blue-950">Google Meets</h3>
+                        <p class="text-xs text-gray-600">Đào tạo trực tuyến</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 flex items-center gap-3">
+                    <i class="fa-solid fa-graduation-cap text-2xl text-blue-600 w-7 text-center"></i>
+                    <div>
+                        <h3 class="font-bold text-sm md:text-base text-blue-950">LMS KiotViet</h3>
+                        <a href="https://daotao.kiotviet.com" target="_blank" class="text-xs text-blue-600 font-bold hover:underline">daotao.kiotviet.com</a>
+                    </div>
+                </div>
+                <div class="glass-card p-4 flex items-center gap-3">
+                    <i class="fa-brands fa-github text-2xl text-blue-600 w-7 text-center"></i>
+                    <div>
+                        <h3 class="font-bold text-sm md:text-base text-blue-950">GitHub Elearning</h3>
+                        <a href="https://kiotvietlnd.github.io/elearning/" target="_blank" class="text-xs text-blue-600 font-bold hover:underline">kiotvietlnd.github.io</a>
+                    </div>
+                </div>
+                <div class="glass-card p-4 flex items-center gap-3">
+                    <i class="fa-brands fa-youtube text-2xl text-red-600 w-7 text-center"></i>
+                    <div>
+                        <h3 class="font-bold text-sm md:text-base text-blue-950">Playlist Review KH</h3>
+                        <a href="https://www.youtube.com/playlist?list=PLjB-7CLwd9mFRlvz4U4FW8HJfMLpBgaMa" target="_blank" class="text-xs text-red-600 font-bold hover:underline">Xem trên YouTube</a>
+                    </div>
+                </div>
+                <div class="glass-card p-4 flex items-center gap-3 col-span-2 md:col-span-2">
+                    <i class="fa-solid fa-globe text-2xl text-blue-600 w-7 text-center"></i>
+                    <div>
+                        <h3 class="font-bold text-sm md:text-base text-blue-950">Catalog Khách hàng KiotViet Web</h3>
+                        <a href="https://kiotvietlnd.github.io/tools/kvweb-catalog" target="_blank" class="text-xs text-blue-700 font-bold hover:underline">kiotvietlnd.github.io/tools/kvweb-catalog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 29: LƯU Ý BẮT BUỘC TÀI KHOẢN ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card p-10 max-w-4xl w-full border border-red-200 bg-red-50/40 text-left shadow-xl alert-pulse">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-red-600 mb-4 flex items-center gap-3">
+                    <i class="fa-solid fa-triangle-exclamation"></i>Lưu ý bắt buộc về Tài khoản thực hành
+                </h2>
+                <p class="text-base text-gray-800 mb-2">
+                    Liên kết đăng ký: <a href="https://www.kiotviet.vn/?refcode=3670" target="_blank" class="text-blue-700 font-bold hover:underline">https://www.kiotviet.vn/?refcode=3670</a>
+                </p>
+                <p class="text-base text-gray-800 font-semibold leading-relaxed">
+                    Yêu cầu: Học viên chỉ tạo 01 tài khoản ngành Bán lẻ duy nhất qua đường link trên để làm tất cả bài tập thực hành trong suốt khóa học.
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 30: KẾT THÚC CẢM ƠN ================= -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="glass-card p-16 max-w-4xl w-full text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-kvprimary to-kvsecondary"></div>
+                <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                    <i class="fa-solid fa-heart text-3xl"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-relaxed">
+                    Cảm ơn các bạn vì đã tham dự buổi học
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL LIGHTBOX XEM ẢNH INFOGRAPHIC TOÀN MÀN HÌNH -->
+    <div id="image-modal" class="fixed inset-0 z-[100000] bg-black/90 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
+        <button onclick="closeImageModal()" class="absolute top-4 right-6 text-white text-2xl hover:text-red-400 bg-white/10 hover:bg-white/20 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10" title="Đóng (Esc)">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="text-white text-sm md:text-base font-bold mb-3 tracking-wide" id="modal-caption"></div>
+        <div class="max-w-7xl max-h-[86vh] overflow-auto rounded-xl p-2 bg-white/5 border border-white/10 shadow-2xl flex items-center justify-center">
+            <img id="modal-img" src="" alt="Infographic HD" class="max-h-[82vh] w-auto mx-auto object-contain rounded-lg">
+        </div>
+    </div>
+
+    <!-- SCRIPT ĐIỀU KHIỂN SLIDE, PROGRESS BAR, VIDEO & MODAL -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progress-bar');
+        const slideCounter = document.getElementById('slide-counter');
+        
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        // DỪNG TẤT CẢ VIDEO ĐANG CHẠY KHI ĐỔI SLIDE ĐỂ TRÁNH GIẬT/LAG/ĐƠ TRÌNH DUYỆT
+        function stopAllVideos() {
+            const iframes = document.querySelectorAll('iframe');
+            iframes.forEach(iframe => {
+                if (iframe.src && iframe.src !== '') {
+                    iframe.src = ''; // Giải phóng hoàn toàn RAM/GPU decode
+                }
+            });
+            const covers = document.querySelectorAll('[id^="video-cover-"]');
+            covers.forEach(cover => {
+                cover.style.display = 'flex';
+            });
+        }
+
+        function updateUI(newIndex) {
+            let targetIndex = newIndex;
+            if (targetIndex >= totalSlides) targetIndex = 0;
+            else if (targetIndex < 0) targetIndex = totalSlides - 1;
+
+            // Dừng mọi video nền khi sang slide khác
+            stopAllVideos();
+
+            slides[currentSlide].classList.remove('active');
+            slides[targetIndex].classList.add('active');
+            currentSlide = targetIndex;
+
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            if (progressBar) progressBar.style.width = progressPercent + '%';
+            if (slideCounter) slideCounter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() { updateUI(currentSlide + 1); }
+        function prevSlide() { updateUI(currentSlide - 1); }
+
+        function playVideo(iframeId, coverId, videoSrc) {
+            const iframe = document.getElementById(iframeId);
+            const cover = document.getElementById(coverId);
+            if (iframe && cover) {
+                iframe.src = videoSrc;
+                cover.style.display = 'none';
+            }
+        }
+
+        function openImageModal(imgSrc, captionText) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalCaption = document.getElementById('modal-caption');
+            if (modal && modalImg) {
+                modalImg.src = imgSrc;
+                modalCaption.innerText = captionText || 'Infographic';
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Lỗi Fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('image-modal');
+            const isModalOpen = modal && !modal.classList.contains('hidden');
+
+            if (e.key === 'Escape' && isModalOpen) {
+                closeImageModal();
+                return;
+            }
+
+            if (!isModalOpen) {
+                if (e.key === ' ' || e.key === 'ArrowRight') { 
+                    e.preventDefault(); 
+                    nextSlide(); 
+                } else if (e.key === 'ArrowLeft') { 
+                    e.preventDefault(); 
+                    prevSlide(); 
+                } else if (e.key.toLowerCase() === 'f') {
+                    toggleFullScreen();
+                }
+            }
+        });
+
+        // Click ra nền ngoài modal để đóng
+        document.getElementById('image-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'image-modal') {
+                closeImageModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI(0);
+        });
+    </script>
+</body>
+</html>

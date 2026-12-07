@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu Kế hoạch Khóa học KiotViet Channel Manager - KiotViet L&amp;D</title>
+    <link rel="icon" type="image/png" href="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2023/10/31095822/64x64.png" sizes="64x64">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; }
+        /* THEME HOTEL: KV GREEN & KV NAVY-BLUE BRAND GUIDELINE */
+        :root {
+            --kv-primary-blue: #0070F4;
+            --kv-accent-blue: #3AE3FF;
+            --kv-primary-green: #00B63E;
+            --kv-accent-green: #5BE92A;
+            --kv-navy: #002957;
+            --kv-dark-blue: #00418C;
+            --kv-ocean-blue: #005AC0;
+            --kv-coral: #FF5564;
+            --kv-orange: #FFAB3A;
+
+            /* THEME HOTEL: KV GREEN */
+            --theme-primary: #00B63E;
+            --theme-dark: #008A2E;
+            --theme-accent: #5BE92A;
+            --theme-light: #E5FFE9;
+            --theme-border: #6EE7B7;
+
+            --gradient-dark: linear-gradient(135deg, #002957 0%, #00418C 52%, #005AC0 100%);
+            --shadow: 0 10px 30px -6px rgba(0, 41, 87, 0.12);
+        }
+
+        /* HIỂN THỊ NATIVE 125% TRỰC TIẾP TRÊN TRÌNH DUYỆT (1rem = 20px tại 1536x864, 25px tại 1920x1080) */
+        html { font-size: clamp(14px, min(1.302vw, 2.315vh), 25px); }
+
+        html, body {
+            margin: 0; padding: 0; width: 100vw; height: 100vh;
+            overflow: hidden; background: #E6EEF8;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--kv-navy);
+            user-select: text;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, p, span, div, table, td, th, a { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .balance-text { text-wrap: balance; }
+        .display-font, .scene-dark h1 { letter-spacing: -0.02em; line-height: 1.24 !important; }
+
+        #progressBar {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, var(--kv-primary-blue), var(--kv-primary-green), var(--kv-orange));
+            transition: width 0.35s ease;
+            z-index: 1000; width: 0%;
+        }
+
+        #video-stage {
+            position: fixed; inset: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 12% 15%, rgba(0, 112, 244, 0.07) 0%, transparent 45%),
+                        radial-gradient(circle at 88% 85%, rgba(0, 182, 62, 0.07) 0%, transparent 45%),
+                        linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            overflow: hidden;
+        }
+
+        .tech-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(0, 41, 87, 0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 41, 87, 0.04) 1px, transparent 1px);
+            background-size: 2.2rem 2.2rem; pointer-events: none; z-index: 1;
+        }
+
+        @keyframes wipeDownActive { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes wipeUpPrevious { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
+
+        .scene {
+            position: absolute; inset: 0;
+            padding: 1.15rem 2.2rem 5.4rem 2.2rem;
+            display: none !important;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 2; overflow: hidden; pointer-events: none;
+        }
+        .scene.active { display: flex !important; z-index: 10; pointer-events: auto; animation: wipeDownActive 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .scene.previous { display: flex !important; z-index: 5; pointer-events: none; animation: wipeUpPrevious 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .scene.no-wipe { animation: none !important; }
+        .scene.scene-dark { background: var(--gradient-dark); color: #FFFFFF; }
+
+        .scene-logo {
+            position: absolute; top: 0.9rem; left: 1.75rem; z-index: 40; pointer-events: none;
+            background: rgba(255, 255, 255, 0.94); padding: 0.3rem 0.78rem; border-radius: 999px;
+            box-shadow: 0 2px 10px rgba(0, 41, 87, 0.08);
+        }
+        .scene-logo img { height: 1.35rem; width: auto; display: block; }
+        .scene.scene-dark .scene-logo { background: #FFFFFF; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+
+        .slide-inner {
+            position: relative; z-index: 10; width: 100%; max-width: 72rem; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; gap: 0.72rem; margin: 0 auto;
+        }
+        .scene.scene-dark .slide-inner { justify-content: center !important; align-items: center !important; gap: 1.25rem !important; }
+
+        .slide-head { display: flex; flex-direction: column; gap: 0.25rem; border-left: 4px solid var(--theme-primary); padding-left: 0.85rem; }
+        .slide-head h2 { font-size: 1.48rem; font-weight: 900; color: var(--kv-navy); line-height: 1.2; margin: 0; }
+        .slide-head p { font-size: 0.8rem; font-weight: 600; color: #475569; margin: 0; }
+        .scene-dark .slide-head { border-left-color: var(--kv-accent-green); align-self: flex-start; }
+        .scene-dark .slide-head h2 { color: #FFFFFF; }
+        .scene-dark .slide-head p { color: #DBEAFE; }
+
+        /* Viền box đậm rõ nét toàn bộ Deck */
+        .kv-card {
+            background: rgba(255, 255, 255, 0.98); border: 2px solid #94A3B8; border-radius: 1rem;
+            box-shadow: var(--shadow);
+        }
+        .chapter-box {
+            background: rgba(255, 255, 255, 0.98); border: 2px solid #64748B; border-radius: 1rem;
+            box-shadow: var(--shadow);
+        }
+        .lesson-subbox {
+            background: #F8FAFC; border: 1.5px solid #94A3B8; border-radius: 0.65rem;
+            padding: 0.62rem 0.75rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.10); border: 1.5px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(12px); border-radius: 1.25rem;
+        }
+        .section-badge {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.28rem 0.8rem; border-radius: 999px; font-size: 0.68rem;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+            background: rgba(0, 182, 62, 0.2); color: #DCFCE7; border: 1px solid rgba(91, 233, 42, 0.45);
+        }
+
+        /* Animations */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes moveX { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(3.8rem); opacity: 0; } }
+
+        .scene.active .up { opacity: 0; animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: var(--d, .1s); }
+        .scene.active .pop { opacity: 0; animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: var(--d, .1s); }
+        .float { animation: floatY 3.6s ease-in-out infinite; animation-delay: var(--f, 0s); }
+
+        .track {
+            position: relative; height: 4px; width: 4rem; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22); overflow: hidden; flex-shrink: 0;
+        }
+        .track i {
+            position: absolute; top: -2px; left: 0; width: 8px; height: 8px; border-radius: 50%;
+            background: #5BE92A; box-shadow: 0 0 8px #5BE92A; animation: moveX 1.5s linear infinite;
+        }
+
+        /* Hyperlink matrix styling */
+        .doc-item {
+            background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 0.65rem;
+            padding: 0.38rem 0.55rem; display: flex; flex-direction: column; gap: 0.28rem;
+        }
+        .doc-item-title {
+            font-size: 0.72rem; font-weight: 800; color: #0F172A; line-height: 1.25;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .doc-item-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; }
+        .link-chip {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.22rem;
+            padding: 0.2rem 0.28rem; border-radius: 0.42rem; font-size: 0.62rem; font-weight: 800;
+            text-decoration: none !important; transition: transform 0.15s ease, filter 0.15s ease;
+            white-space: nowrap; cursor: pointer;
+        }
+        .link-chip:hover { transform: translateY(-1px); filter: brightness(0.94); }
+        .chip-vid { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+        .chip-web { background: #0EA5E9; color: #FFFFFF; border: 1px solid #0284C7; }
+        .chip-ws  { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+        .chip-pdf { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+
+        /* Setup screen & End screen */
+        .scene-standby { background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); }
+        .setup-card {
+            width: 100%; max-width: 66rem; background: #FFFFFF; border: 2px solid #94A3B8;
+            border-radius: 1.35rem; padding: 1.4rem 1.7rem; box-shadow: var(--shadow);
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+        .mode-radio-group { display: flex; gap: 0.5rem; background: #F1F5F9; padding: 0.28rem; border-radius: 0.8rem; }
+        .mode-radio-label {
+            display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem;
+            border-radius: 0.6rem; font-size: 0.72rem; font-weight: 800; cursor: pointer; color: #475569;
+        }
+        .mode-radio-label.active-mode { background: #0070F4; color: #FFFFFF; }
+        .studio-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            padding: 0.5rem 1rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 800; cursor: pointer; border: 0;
+        }
+        .studio-btn-start { background: linear-gradient(135deg, #00B63E, #008A2E); color: #fff; }
+        .studio-btn-primary { background: #0070F4; color: #fff; }
+        .studio-btn-outline { background: #EEF5FF; color: #005AC0; border: 1px solid #BFD7FD; }
+        .step-box { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 0.9rem; padding: 0.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem; }
+        .dropzone-area { border: 1.5px dashed #93C5FD; border-radius: 0.75rem; padding: 0.6rem; text-align: center; cursor: pointer; background: #EFF6FF; }
+        .shortcut-panel { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 0.85rem; padding: 0.65rem 0.9rem; }
+        .shortcut-item { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; color: #334155; }
+        .kbd-light { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 0.4rem; padding: 0.15rem 0.45rem; font-weight: 900; color: #002957; box-shadow: 0 1px 0 #CBD5E1; }
+
+        .support-card-blue, .youtube-card-red {
+            background: #FFFFFF; border-radius: 1rem; border: 2px solid #CBD5E1;
+            box-shadow: 0 12px 26px rgba(0, 20, 60, 0.25); transition: transform 0.2s ease;
+        }
+        .support-card-blue:hover, .youtube-card-red:hover { transform: translateY(-2px); }
+
+        #presenter-hud {
+            position: fixed; bottom: 0.75rem; left: 50%; transform: translateX(-50%);
+            width: 94%; max-width: 71rem; z-index: 120; pointer-events: auto;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        #presenter-hud.hud-hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
+        #subtitle-box {
+            background: rgba(0, 25, 58, 0.9); backdrop-filter: blur(12px); color: #F8FAFC;
+            border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.85rem;
+            padding: 0.55rem 1.2rem; font-size: 0.8rem; font-weight: 600; text-align: center;
+            box-shadow: 0 10px 28px rgba(0, 15, 45, 0.32); line-height: 1.45;
+        }
+
+        .print-subtitle { display: none; }
+        @media print {
+            @page { size: 16in 9in; margin: 0; }
+            html { font-size: 16px !important; }
+            body, html { width: 100%; height: auto; overflow: visible !important; background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            #video-stage { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; }
+            .scene[data-scene="0"], #presenter-hud, #progressBar { display: none !important; }
+            .scene {
+                position: relative !important; display: flex !important; width: 16in !important; height: 9in !important;
+                page-break-after: always !important; break-after: page !important;
+                padding: 1.2rem 2.2rem 4.8rem 2.2rem !important; opacity: 1 !important; clip-path: none !important; animation: none !important;
+            }
+            .scene * { animation: none !important; opacity: 1 !important; transform: none !important; }
+            .print-subtitle {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                position: absolute !important; bottom: 0.85rem !important; left: 50% !important; transform: translateX(-50%) !important;
+                width: 92% !important; background: var(--kv-ocean-blue) !important; color: #fff !important;
+                padding: 0.6rem 1.5rem !important; border-radius: 0.9rem !important; font-size: 0.92rem !important; font-weight: 700 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<div id="video-stage">
+    <div class="tech-grid"></div>
+    <audio id="custom-audio-player" preload="auto"></audio>
+
+    <!-- SLIDE 0: CẤU HÌNH PRESENTER MC (NHẤN PHÍM 0 ĐỂ MỞ) -->
+    <section class="scene scene-standby no-wipe" data-scene="0" data-caption="" data-vo="">
+        <div class="setup-card" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between gap-4 pb-3 border-b border-slate-200">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl text-white flex items-center justify-center text-xl font-black shadow-lg" style="background: linear-gradient(135deg, var(--kv-primary-green), var(--kv-primary-blue));">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h1 class="text-xl font-black tracking-tight" style="color: var(--kv-navy);">Pro Presenter MC – Thiết lập Trình chiếu</h1>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider" style="background: var(--theme-light); color: var(--theme-dark); border: 1.5px solid var(--theme-border);">
+                                THEME HOTEL: KV GREEN
+                            </span>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-600 mt-0.5">Giới thiệu Kế hoạch Khóa học KiotViet Channel Manager</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="mode-radio-group">
+                        <label id="label-mode-1" class="mode-radio-label active-mode" onclick="selectAudioMode(false)">
+                            <input type="radio" name="audioMode" id="radio-mode-1" value="silent" checked onchange="selectAudioMode(false)">
+                            <span>1 – Không thuyết minh</span>
+                        </label>
+                        <label id="label-mode-2" class="mode-radio-label" onclick="selectAudioMode(true)">
+                            <input type="radio" name="audioMode" id="radio-mode-2" value="voice" onchange="selectAudioMode(true)">
+                            <span>2 – Thuyết minh</span>
+                        </label>
+                    </div>
+                    <button onclick="goToScene(1)" class="studio-btn studio-btn-start">
+                        <i class="fa-solid fa-play"></i> Về Slide 1
+                    </button>
+                </div>
+            </div>
+
+            <div class="steps-wrapper">
+                <div class="text-xs font-black uppercase tracking-wider mb-2.5 flex items-center gap-2" style="color: var(--kv-ocean-blue);">
+                    <i class="fa-solid fa-list-ol" style="color: var(--kv-primary-blue);"></i> QUY TRÌNH 4 BƯỚC CHUẨN BỊ VOICEOVER (LEDA)
+                </div>
+                <div class="grid grid-cols-4 gap-3.5">
+                    <div class="step-box">
+                        <div class="space-y-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-[11px] uppercase inline-block">BƯỚC 1</span>
+                            <h3 class="text-sm font-extrabold" style="color: var(--kv-navy);">Copy toàn bộ phụ đề</h3>
+                            <p class="text-xs font-semibold text-slate-600">Bao gồm toàn bộ 11 slide giới thiệu kế hoạch.</p>
+                        </div>
+                        <button onclick="copyAllSubtitlesWithPrefix()" id="btn-copy-sub" class="studio-btn studio-btn-primary w-full">
+                            <i class="fa-solid fa-clipboard-check"></i> Copy toàn bộ phụ đề
+                        </button>
+                    </div>
+                    <div class="step-box">
+                        <div class="space-y-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-[11px] uppercase inline-block">BƯỚC 2</span>
+                            <h3 class="text-sm font-extrabold" style="color: var(--kv-navy);">Mở Google AI Studio</h3>
+                            <p class="text-xs font-semibold text-slate-600">Giọng <strong>Leda</strong> • Chuyên viên L&amp;D KiotViet.</p>
+                        </div>
+                        <button onclick="copyLedaPrompt()" id="btn-copy-prompt" class="studio-btn studio-btn-outline w-full">
+                            <i class="fa-solid fa-quote-left"></i> Copy Prompt giọng Leda
+                        </button>
+                    </div>
+                    <div class="step-box">
+                        <div class="space-y-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-extrabold text-[11px] uppercase inline-block">BƯỚC 3</span>
+                            <h3 class="text-sm font-extrabold" style="color: var(--kv-navy);">Lưu file mc.wav</h3>
+                            <p class="text-xs font-semibold text-slate-600">Tự động nhận diện mc.wav nếu đặt cùng thư mục.</p>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="space-y-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-[11px] uppercase inline-block">BƯỚC 4</span>
+                            <h3 class="text-sm font-extrabold" style="color: var(--kv-navy);">Nạp Audio thủ công</h3>
+                            <input type="file" id="audio-file-input" accept=".mp3,.wav,audio/*" class="hidden" onchange="handleAudioFileSelect(event)">
+                            <div id="audio-dropzone" class="dropzone-area" onclick="document.getElementById('audio-file-input').click()">
+                                <i id="audio-status-icon" class="fa-solid fa-cloud-arrow-up text-lg mb-0.5 text-blue-600"></i>
+                                <div id="audio-status-title" class="text-xs font-extrabold">Chọn / kéo thả Audio</div>
+                                <div id="audio-status-desc" class="text-[10.5px] font-semibold text-blue-700">Mặc định mở thẳng Slide 1</div>
+                                <div id="audio-loaded-Badge" class="hidden text-[10px] font-bold text-emerald-700 mt-1"><span id="audio-filename"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shortcut-panel">
+                <div class="grid grid-cols-6 gap-2 text-xs font-bold">
+                    <div class="shortcut-item" onclick="toggleFullScreen()"><span class="kbd-light">F</span><span>Toàn màn hình</span></div>
+                    <div class="shortcut-item" onclick="activateModeByKey(false)"><span class="kbd-light">1</span><span>Không tiếng</span></div>
+                    <div class="shortcut-item" onclick="activateModeByKey(true)"><span class="kbd-light">2</span><span>Thuyết minh</span></div>
+                    <div class="shortcut-item" onclick="togglePauseResumeAudio()"><span class="kbd-light">3</span><span>Tạm dừng / Phát</span></div>
+                    <div class="shortcut-item" onclick="goToScene(1)"><span class="kbd-light">0</span><span>Về Slide 1</span></div>
+                    <div class="shortcut-item" onclick="window.print()"><span class="kbd-light">P</span><span>Xuất PDF 16:9</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 1: TRANG BÌA HERO SPLIT (.scene-dark) -->
+    <section class="scene scene-content scene-dark active no-wipe" data-scene="1"
+        data-caption="Giới thiệu Kế hoạch Khóa học KiotViet Channel Manager dành cho Chuyên viên DVKH mới (từ 1 tháng tuổi): Bối cảnh, Mục tiêu, Nội dung từng chương, Phương pháp học &amp; Hệ thống Tài liệu kèm Hyperlink."
+        data-vo="KiotViet xin chào các bạn. Đây là bản giới thiệu Kế hoạch Khóa học KiotViet Hotel Channel Manager. Chương trình giúp Chuyên viên Dịch vụ Khách hàng từ một tháng kinh nghiệm nắm trọn quy trình kết nối, vận hành và xử lý sự cố đồng bộ khách sạn qua sáu chương, mười tám bài học.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner justify-center items-center">
+            <div class="grid grid-cols-12 gap-7 items-center w-full">
+                <div class="col-span-7 flex flex-col items-start gap-3.5">
+                    <span class="section-badge pop" style="--d:.1s">
+                        <i class="fa-solid fa-layer-group"></i> KiotViet L&amp;D • Kế hoạch Khóa học 2026
+                    </span>
+                    <h1 class="display-font text-4xl font-black text-white leading-tight up" style="--d:.2s">
+                        KẾ HOẠCH KHÓA HỌC<br>
+                        <span style="color: var(--kv-accent-green);">KIOTVIET CHANNEL MANAGER</span>
+                    </h1>
+                    <p class="text-base font-medium text-blue-100 leading-relaxed max-w-2xl up" style="--d:.32s">
+                        Lộ trình học tập trực quan, dễ hiểu giúp Chuyên viên DVKH mới làm chủ quy trình kết nối, vận hành và xử lý sự cố đồng bộ khách sạn qua 6 chương, 18 bài học thực chiến.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1 up" style="--d:.44s">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-extrabold text-white"><i class="fa-solid fa-book-open text-emerald-300 mr-1.5"></i> 6 Chương • 18 Bài học</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-extrabold text-white"><i class="fa-solid fa-clipboard-check text-sky-300 mr-1.5"></i> Checklist 54 Tiêu chí</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-extrabold text-white"><i class="fa-solid fa-graduation-cap text-amber-300 mr-1.5"></i> Quiz 54 Câu</span>
+                    </div>
+                    <p class="text-xs text-emerald-200/90 font-semibold pt-1 up" style="--d:.52s">
+                        <i class="fa-regular fa-hand-pointer mr-1"></i> Bấm vùng trống bất kỳ hoặc phím mũi tên <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white">→</kbd> để chuyển Slide • Bấm trực tiếp link ở cuối bài để mở học liệu.
+                    </p>
+                </div>
+
+                <div class="col-span-5 flex items-center justify-center relative">
+                    <div class="glass-card w-[20rem] h-[20rem] flex flex-col items-center justify-center relative pop" style="--d:.25s">
+                        <div class="w-24 h-24 rounded-3xl flex items-center justify-center text-5xl shadow-2xl float" style="background: linear-gradient(135deg, var(--kv-primary-green), var(--kv-primary-blue)); color: #ffffff;">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+                        <div class="mt-4 text-center px-3">
+                            <div class="text-xs font-bold uppercase tracking-widest text-emerald-300">Đồng bộ Khách sạn Đa kênh</div>
+                            <div class="text-lg font-black text-white mt-1">KiotViet ⇄ Hotel Link ⇄ OTAs</div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 w-12 h-12 rounded-2xl bg-[#0070F4] border-2 border-white/50 flex items-center justify-center text-white text-lg shadow-lg float" style="--f:.3s"><i class="fa-solid fa-hotel"></i></div>
+                        <div class="absolute -bottom-4 -right-4 w-12 h-12 rounded-2xl bg-[#FFAB3A] border-2 border-white/50 flex items-center justify-center text-[#002957] text-lg shadow-lg float" style="--f:.7s"><i class="fa-solid fa-headset"></i></div>
+                        <div class="absolute top-5 -right-5 w-11 h-11 rounded-2xl bg-[#00B63E] border-2 border-white/50 flex items-center justify-center text-white text-base shadow-lg float" style="--f:1.1s"><i class="fa-solid fa-check-double"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="print-subtitle"></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: MỤC LỤC TOÀN CẢNH (LIGHT THEME - 5 BENTO CARDS) -->
+    <section class="scene scene-content" data-scene="2"
+        data-caption="Nội dung bộ Slides gồm 5 phần trọng tâm: (1) Bối cảnh khóa học, (2) Mục tiêu đầu ra, (3) Nội dung 6 Chương, (4) Phương pháp học tập, và (5) Hệ thống Tài liệu kèm Hyperlink."
+        data-vo="Bộ Slides này tóm tắt nhanh năm phần cốt lõi để bạn dễ dàng nắm bắt trước khi bắt tay vào học: bối cảnh khóa học, mục tiêu đạt được sau khóa học, nội dung từng chương từ Chương 1 đến Chương 6, phương pháp học và toàn bộ danh mục tài liệu kèm đường dẫn mở ngay.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Mục lục Toàn cảnh Khóa học</h2>
+                <p>5 phần ngắn gọn giúp bạn định hình lộ trình học tập từ lúc mở đầu đến khi hỗ trợ thành thạo</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 up" style="--d:.15s">
+                <div class="kv-card p-5 flex flex-col gap-2.5 pop" style="--d:.12s">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm">01</span>
+                        <span class="text-xs font-extrabold text-blue-600 uppercase">Slide 3</span>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Bối cảnh Khóa học</h3>
+                    <p class="text-xs font-medium text-slate-600 leading-relaxed">Vì sao nhân sự DVKH từ 1 tháng tuổi cần lộ trình đồng bộ khách sạn đa kênh bài bản thay vì tự mò từng mảng rời rạc.</p>
+                </div>
+
+                <div class="kv-card p-5 flex flex-col gap-2.5 pop" style="--d:.2s">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-sm">02</span>
+                        <span class="text-xs font-extrabold text-emerald-700 uppercase">Slide 4</span>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Mục tiêu Đầu ra</h3>
+                    <p class="text-xs font-medium text-slate-600 leading-relaxed">3 nhóm năng lực học viên làm được ngay sau khóa học: Tư vấn – Thẩm định, Thiết lập – Kết nối và Xử lý sự cố.</p>
+                </div>
+
+                <div class="kv-card p-5 flex flex-col gap-2.5 pop" style="--d:.28s">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-black flex items-center justify-center text-sm">03</span>
+                        <span class="text-xs font-extrabold text-indigo-600 uppercase">Slide 5 – 6</span>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Nội dung 6 Chương</h3>
+                    <p class="text-xs font-medium text-slate-600 leading-relaxed">Tổng hợp dễ hiểu chi tiết từng bài học xuyên suốt từ Chương 1 đến Chương 6 (18 bài thực chiến).</p>
+                </div>
+
+                <div class="kv-card p-5 flex flex-col gap-2.5 pop col-span-1" style="--d:.34s">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-black flex items-center justify-center text-sm">04</span>
+                        <span class="text-xs font-extrabold text-amber-700 uppercase">Slide 7</span>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Phương pháp Học</h3>
+                    <p class="text-xs font-medium text-slate-600 leading-relaxed">Cách kết hợp đúng 4 nút tài liệu mỗi bài trên Trang Kế hoạch cùng Checklist Google Docs và Quiz 54 câu.</p>
+                </div>
+
+                <div class="kv-card p-5 flex flex-col gap-2.5 pop col-span-2 border-2 border-[#0070F4] bg-blue-50/40" style="--d:.42s">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-[#0070F4] text-white font-black flex items-center justify-center text-sm">05</span>
+                        <span class="text-xs font-extrabold text-[#0070F4] uppercase">Slide 8 – 10</span>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Danh mục Hệ thống Tài liệu kèm Hyperlink</h3>
+                    <p class="text-xs font-medium text-slate-700 leading-relaxed">Tổng hợp đầy đủ <strong>6 Chương • 18 Bài học</strong> với đường dẫn bấm mở trực tiếp từng học liệu (<strong>Video • Web • Thực hành • Cẩm nang PDF</strong>), <strong>Checklist 54 tiêu chí</strong> và <strong>Cổng Quiz 54 câu</strong>.</p>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 3: BỐI CẢNH KHÓA HỌC (.vs-board) -->
+    <section class="scene scene-content" data-scene="3"
+        data-caption="• Bối cảnh: Nhân sự DVKH mới 1 tháng đã vững KiotViet Hotel cơ bản, nhưng khi gặp ca Channel Manager thường lúng túng trước mô hình 3 bên và giao diện mới. &#10;• Khóa học giải quyết gọn bằng lộ trình đi thẳng vào thao tác thực tế."
+        data-vo="Về bối cảnh khóa học: nhân sự Dịch vụ Khách hàng gia nhập một tháng đã học xong KiotViet Hotel cơ bản như sơ đồ phòng, bảng giá hay sổ quỹ. Tuy nhiên khi tiếp nhận mảng Channel Manager, các bạn phải hỗ trợ đồng bộ qua ba bên gồm KiotViet, Hotel Link và các kênh OTA với nhiều rủi ro nhạy cảm như lệch giá hay bán trùng phòng. Khóa học này được xây dựng để bắc cầu kiến thức đó một cách dễ hiểu và thực tế nhất.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Bối cảnh: Từ Hotel Cơ bản đến Channel Manager</h2>
+                <p>Khóa học thiết kế vừa vặn cho Chuyên viên DVKH mới (~1 tháng) đã hoàn thành KiotViet Hotel cơ bản</p>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 items-stretch up" style="--d:.16s">
+                <div class="col-span-5 kv-card p-5 border-t-4 border-t-rose-500 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold uppercase mb-3">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Khó khăn thường gặp khi mới nhận ca
+                        </div>
+                        <ul class="space-y-2.5 text-xs font-semibold text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5 shrink-0"></i><span>Khách sạn bán đồng thời nhiều kênh OTA (Agoda, Booking.com, Airbnb, Traveloka...) qua <strong>3 hệ thống</strong> khác nhau.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5 shrink-0"></i><span>Menu thao tác mới <code>[Kênh bán và OTA ⌵] ➔ [Channel Manager] ➔ [OTAs]</code> dễ gây nhầm với luồng giao diện cũ.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5 shrink-0"></i><span>Các tình huống áp lực cao như <strong>Bán trùng phòng (Overbooking)</strong>, lỗi đơn đồng bộ hay lệch giá dễ xử lý sai thao tác.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5 shrink-0"></i><span>Chưa có công cụ tự đánh dấu xem mình đã thực sự làm được phần nào trước khi hỗ trợ độc lập.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-span-2 flex flex-col items-center justify-center gap-2 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0070F4] to-[#00B63E] text-white flex items-center justify-center text-2xl font-black shadow-lg pop" style="--d:.3s">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                    <span class="text-xs font-black uppercase text-[#002957]">Chuẩn hóa<br>Lộ trình 2026</span>
+                </div>
+
+                <div class="col-span-5 kv-card p-5 border-t-4 border-t-[#00B63E] flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold uppercase mb-3">
+                            <i class="fa-solid fa-circle-check"></i> Giải pháp của Chương trình
+                        </div>
+                        <ul class="space-y-2.5 text-xs font-semibold text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00B63E] mt-0.5 shrink-0"></i><span>Kế thừa nền tảng KiotViet Hotel cơ bản, đi thẳng vào <strong>18 bài học thực chiến</strong> chia theo 6 chương từ gốc đến ngọn.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00B63E] mt-0.5 shrink-0"></i><span>Chuẩn hóa hoàn toàn giao diện mới &amp; chính sách <strong>4 gói Hotel Link</strong> (gói Lite tối đa 4 kênh OTA).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00B63E] mt-0.5 shrink-0"></i><span>Trang bị sẵn <strong>18 bản Cẩm nang PDF 2 trang</strong> để tra cứu trong 3 giây khi đang hỗ trợ khách hàng.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00B63E] mt-0.5 shrink-0"></i><span>Đi kèm bản <strong>Checklist 54 tiêu chí</strong> trên Google Docs giúp người học tự đánh dấu tiến bộ từng bài.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 4: MỤC TIÊU HỌC VIÊN ĐẠT ĐƯỢC SAU KHÓA HỌC -->
+    <section class="scene scene-content" data-scene="4"
+        data-caption="Sau khóa học, học viên làm chủ 3 nhóm năng lực: (1) Hiểu bản chất, thẩm định gian hàng &amp; tư vấn gói; (2) Kích hoạt &amp; kết nối đa kênh OTA; (3) Vận hành đơn hàng ngày &amp; xử lý sự cố chuẩn SLA."
+        data-vo="Hoàn thành khóa học, các bạn sẽ đạt được ba nhóm năng lực thực tế rõ ràng: Thứ nhất, hiểu bản chất luồng dữ liệu, thẩm định gian hàng và tư vấn đúng bốn gói Hotel Link. Thứ hai, tự tay kích hoạt và đấu nối chuẩn xác các kênh OTA lớn như Agoda, Booking, Airbnb, Traveloka. Thứ ba, xử lý thành thạo đơn đồng bộ hàng ngày và cứu nguy sự cố bán trùng phòng hay lệch giá.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Mục tiêu Học viên Đạt được sau Khóa học</h2>
+                <p>Chuyển hóa từ lý thuyết sang khả năng tự tin tiếp nhận, cấu hình và giải quyết sự cố thực tế</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 up" style="--d:.16s">
+                <div class="kv-card p-5 flex flex-col gap-3 border-t-4 border-t-[#0070F4]">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-blue-100 text-[#0070F4] flex items-center justify-center font-black shrink-0"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                        <div>
+                            <div class="text-[0.65rem] font-extrabold text-blue-600 uppercase">Cấp độ 1 • Chương 1–2</div>
+                            <h3 class="text-sm font-black text-[#002957]">Hiểu gốc &amp; Tư vấn chuẩn</h3>
+                        </div>
+                    </div>
+                    <ul class="text-xs font-medium text-slate-700 space-y-2 leading-relaxed">
+                        <li>• Giải thích đúng nguyên lý <strong>1 Nguồn Dữ Liệu Gốc</strong>, Chiều Đẩy tồn/giá vs Chiều Kéo đơn.</li>
+                        <li>• Thẩm định gian hàng (đủ hạng phòng, tách giường Dorm, tắt Free Sale) trước kết nối.</li>
+                        <li>• Tiếp nhận Ticket CRM, phân biệt đúng <strong>4 gói Hotel Link</strong> &amp; bàn giao ID/Key sạch dấu cách.</li>
+                    </ul>
+                </div>
+
+                <div class="kv-card p-5 flex flex-col gap-3 border-t-4 border-t-[#00B63E]">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-[#00B63E] flex items-center justify-center font-black shrink-0"><i class="fa-solid fa-plug-circle-check"></i></span>
+                        <div>
+                            <div class="text-[0.65rem] font-extrabold text-emerald-700 uppercase">Cấp độ 2 • Chương 3–4</div>
+                            <h3 class="text-sm font-black text-[#002957]">Cấu hình &amp; Đấu nối Đa kênh OTA</h3>
+                        </div>
+                    </div>
+                    <ul class="text-xs font-medium text-slate-700 space-y-2 leading-relaxed">
+                        <li>• Kích hoạt đúng phân hệ <code>[OTAs]</code>, ghép 1-1 tại Bước 2, điền <strong>100% ô giá</strong> Bước 3.</li>
+                        <li>• Bật đủ 2 công tắc Tự động hủy phòng &amp; Tự động ghi nhận <strong>OTAs thu hộ</strong>.</li>
+                        <li>• Kết nối / Re-connect chuẩn <strong>Agoda</strong>, <strong>Booking.com</strong>, <strong>Airbnb</strong> (VND/OAuth) &amp; <strong>Traveloka/Trip.com</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="kv-card p-5 flex flex-col gap-3 border-t-4 border-t-amber-500">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black shrink-0"><i class="fa-solid fa-shield-halved"></i></span>
+                        <div>
+                            <div class="text-[0.65rem] font-extrabold text-amber-700 uppercase">Cấp độ 3 • Chương 5–6</div>
+                            <h3 class="text-sm font-black text-[#002957]">Vận hành &amp; Cứu nguy Sự cố</h3>
+                        </div>
+                    </div>
+                    <ul class="text-xs font-medium text-slate-700 space-y-2 leading-relaxed">
+                        <li>• Xử lý đơn tab <code>[Đồng bộ lỗi]</code> bằng <strong>[Khắc phục lỗi]</strong>, tuyệt đối không bấm [Xóa đặt phòng].</li>
+                        <li>• Phân biệt giá chung vs <strong>Giá riêng (Override viền vàng)</strong> &amp; thao tác Khóa kép Stop Sell.</li>
+                        <li>• Phản xạ <strong>Khóa kép trong 60 giây</strong> khi Overbooking, truy vết lệch giá &amp; lập Ticket P1/P2/P3.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rounded-2xl p-4 bg-gradient-to-r from-[#002957] to-[#005AC0] border-2 border-[#00418C] text-white grid grid-cols-4 gap-3 items-center shadow-lg up" style="--d:.32s">
+                <div class="col-span-1 border-r border-white/20 pr-3">
+                    <div class="text-[0.68rem] font-extrabold uppercase text-emerald-300">Thước đo Hoàn thành</div>
+                    <div class="text-sm font-black mt-0.5">Chuẩn Đạt Khóa học</div>
+                </div>
+                <div class="text-center"><div class="text-xl font-black text-sky-300">18 / 18 Bài</div><div class="text-[0.68rem] text-blue-100 font-semibold">Web Học liệu + Thực hành</div></div>
+                <div class="text-center"><div class="text-xl font-black text-emerald-300">&ge; 48 / 54</div><div class="text-[0.68rem] text-blue-100 font-semibold">Tiêu chí Checklist đạt</div></div>
+                <div class="text-center"><div class="text-xl font-black text-amber-300">&ge; 80% Quiz</div><div class="text-[0.68rem] text-blue-100 font-semibold">Bộ 54 câu trắc nghiệm</div></div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 5: NỘI DUNG ĐÀO TẠO (1/2): CHƯƠNG 1 – CHƯƠNG 3 (GIỐNG SLIDE 6 + BORDER ĐẬM HƠN) -->
+    <section class="scene scene-content" data-scene="5"
+        data-caption="Phần 1 của lộ trình gồm Chương 1 (Bản chất – Thẩm định), Chương 2 (Ticket CRM – 4 gói Hotel Link – Bàn giao mã) và Chương 3 (Kích hoạt phân hệ OTAs – Ghép phòng – Thu hộ)."
+        data-vo="Về nội dung đào tạo nửa đầu khóa học: Chương 1 giúp nắm vững bản chất, thuật ngữ cốt lõi và cách thẩm định gian hàng; Chương 2 hướng dẫn xử lý Ticket từ nhân viên kinh doanh, tư vấn bốn gói Hotel Link và bàn giao mã kết nối; Chương 3 thực hành kích hoạt và ghép nối hạng phòng trên KiotViet Hotel.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Nội dung Đào tạo (1/2): Chương 1 – Chương 3</h2>
+                <p>Xây chắc nền tảng nghiệp vụ, quy trình tiếp nhận Ticket và cấu hình khởi tạo trên KiotViet Hotel</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 up" style="--d:.16s">
+                <div class="chapter-box p-5 flex flex-col gap-3 border-t-[5px] border-t-[#00B63E]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black uppercase">Chương 1 • 3 Bài</span>
+                        <i class="fa-solid fa-layer-group text-xl text-[#00B63E]"></i>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Bản chất &amp; Thẩm định Gian hàng</h3>
+                    <div class="space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                        <div class="lesson-subbox"><strong>Bài 1.1: Bản chất &amp; Thuật ngữ</strong><br>1 Nguồn dữ liệu gốc &amp; 5 thuật ngữ: Allotment, Stop Sell, Extranet, Rate Plan, Overbooking.</div>
+                        <div class="lesson-subbox"><strong>Bài 1.2: Kiến trúc luồng 3 bên</strong><br>Chiều Đẩy tồn/giá vs Chiều Kéo đơn, kênh OTA kéo đơn cũ &amp; quy tắc bảo mật thẻ 3/7.</div>
+                        <div class="lesson-subbox"><strong>Bài 1.3: Thẩm định Pre-onboarding</strong><br>Đủ 100% hạng phòng, tách giường Dorm, tắt Free Sale trên Extranet trước đấu nối.</div>
+                    </div>
+                </div>
+
+                <div class="chapter-box p-5 flex flex-col gap-3 border-t-[5px] border-t-[#0070F4]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 border border-blue-300 text-xs font-black uppercase">Chương 2 • 3 Bài</span>
+                        <i class="fa-solid fa-ticket text-xl text-[#0070F4]"></i>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Tiếp nhận, Gói Dịch vụ &amp; Bàn giao</h3>
+                    <div class="space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                        <div class="lesson-subbox"><strong>Bài 2.1: Ticket CRM từ NVKD</strong><br>Lọc Ticket <code>[Hỗ trợ Hotellink]</code> &amp; kiểm đủ 8 trường Bước B0 (HĐ Paid, ID kênh OTA, Email).</div>
+                        <div class="lesson-subbox"><strong>Bài 2.2: 4 gói Hotel Link</strong><br>Phân biệt Lite (tối đa 4 kênh), Advance, Multi-link, Booking Engine &amp; nâng gói.</div>
+                        <div class="lesson-subbox"><strong>Bài 2.3: Bàn giao kết nối</strong><br>Nhận Hotel ID &amp; Key từ Support Leader ĐN, soạn Email bàn giao chuẩn 3 phần.</div>
+                    </div>
+                </div>
+
+                <div class="chapter-box p-5 flex flex-col gap-3 border-t-[5px] border-t-amber-500">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black uppercase">Chương 3 • 3 Bài</span>
+                        <i class="fa-solid fa-sliders text-xl text-amber-500"></i>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Kích hoạt &amp; Cấu hình Hệ thống</h3>
+                    <div class="space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                        <div class="lesson-subbox"><strong>Bài 3.1: Kích hoạt phân hệ OTAs</strong><br>Truy cập menu mới, nhập Hotel ID ngắn &amp; Hotel Key UUID sạch khoảng trắng.</div>
+                        <div class="lesson-subbox"><strong>Bài 3.2: Thêm phòng &amp; Ghép nối</strong><br>Khai báo trên <code>kvhotel-cm.com</code>, bấm <code>[Đồng bộ]</code> Bước 2 &amp; điền đủ giá Bước 3.</div>
+                        <div class="lesson-subbox"><strong>Bài 3.3: Thiết lập chung &amp; Thu hộ</strong><br>Bật xanh Tự động hủy phòng, Tự động ghi nhận OTAs thu hộ &amp; đối soát sổ quỹ.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 6: NỘI DUNG ĐÀO TẠO (2/2): CHƯƠNG 4 – CHƯƠNG 6 (VIỀN BORDER ĐẬM HƠN ĐỒNG BỘ SLIDE 5) -->
+    <section class="scene scene-content" data-scene="6"
+        data-caption="Phần 2 đi vào thực hành chuyên sâu: Chương 4 (Kết nối Agoda, Booking.com, Airbnb, Traveloka), Chương 5 (Vận hành đơn OTA &amp; xử lý Đồng bộ lỗi), và Chương 6 (Overbooking 60 giây, Đổi kênh, Lệch giá &amp; Chuyển tiếp Ticket)."
+        data-vo="Ở nửa sau chương trình từ Chương 4 đến Chương 6, học viên sẽ thực hành thao tác sâu trên từng kênh OTA: Chương 4 hướng dẫn đấu nối Agoda, Booking chấm com, Airbnb và các kênh OTA mô hình ba; Chương 5 tập trung nhận đơn và xử lý tab đồng bộ lỗi hàng ngày; Chương 6 trang bị kỹ năng cứu nguy bán trùng phòng, xử lý lệch giá và tạo Ticket chuyển tiếp đối tác.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Nội dung Đào tạo (2/2): Chương 4 – Chương 6</h2>
+                <p>Thực chiến kết nối từng kênh OTA lớn, vận hành đơn đặt phòng hàng ngày và xử lý sự cố chuyên sâu</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 up" style="--d:.16s">
+                <div class="chapter-box p-5 flex flex-col gap-3 border-t-[5px] border-t-[#00B63E]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black uppercase">Chương 4 • 3 Bài</span>
+                        <i class="fa-solid fa-globe text-xl text-[#00B63E]"></i>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Kết nối Chi tiết Từng kênh OTA</h3>
+                    <div class="space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                        <div class="lesson-subbox"><strong>Bài 4.1: Agoda &amp; Agoda Homes</strong><br>Mã Property ID, xử lý Unmapped &amp; khóa Linked Rate Plan.</div>
+                        <div class="lesson-subbox"><strong>Bài 4.2: Booking.com</strong><br>Chọn nhà cung cấp trên admin.booking.com, Fetch Room &amp; kiểm Lịch Xanh.</div>
+                        <div class="lesson-subbox"><strong>Bài 4.3: Airbnb &amp; Kênh OTA khác</strong><br>Cài VND tránh lệch 25.000 lần, OAuth, Mô hình 3 &amp; Rate Adjustment.</div>
+                    </div>
+                </div>
+
+                <div class="chapter-box p-5 flex flex-col gap-3 border-t-[5px] border-t-[#0070F4]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 border border-blue-300 text-xs font-black uppercase">Chương 5 • 3 Bài</span>
+                        <i class="fa-solid fa-calendar-check text-xl text-[#0070F4]"></i>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Vận hành Hàng ngày &amp; Dữ liệu</h3>
+                    <div class="space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                        <div class="lesson-subbox"><strong>Bài 5.1: Nhận đơn tự động</strong><br>Tra tab <code>[Đã đồng bộ]</code>, gán phòng vật lý &amp; Check-in lễ tân.</div>
+                        <div class="lesson-subbox"><strong>Bài 5.2: Đơn tab Đồng bộ lỗi</strong><br>Chẩn đoán lỗi, bấm <code>[Khắc phục lỗi]</code> &amp; cấm tuyệt đối [Xóa đặt phòng].</div>
+                        <div class="lesson-subbox"><strong>Bài 5.3: SL phòng, Giá &amp; Stop Sell</strong><br>Bôi xanh lịch, gỡ Giá riêng vàng nhạt &amp; Khóa phòng kép mùa cao điểm.</div>
+                    </div>
+                </div>
+
+                <div class="chapter-box p-5 flex flex-col gap-3 border-t-[5px] border-t-amber-500">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black uppercase">Chương 6 • 3 Bài</span>
+                        <i class="fa-solid fa-life-ring text-xl text-amber-500"></i>
+                    </div>
+                    <h3 class="text-base font-black text-[#002957]">Xử lý Sự cố &amp; Chuyển tiếp Ca</h3>
+                    <div class="space-y-2 text-xs font-medium text-slate-700 leading-relaxed">
+                        <div class="lesson-subbox"><strong>Bài 6.1: Bán trùng phòng</strong><br>Phản xạ Emergency Lockdown 60s, đọc Audit Log &amp; Auto Close.</div>
+                        <div class="lesson-subbox"><strong>Bài 6.2: Đổi kênh Lite &amp; Lệch giá</strong><br>Kiểm định số kênh Lite, Rate Push Log, Adjustment &amp; KM ngầm trên kênh OTA.</div>
+                        <div class="lesson-subbox"><strong>Bài 6.3: Ticket lỗi kỹ thuật</strong><br>Ảnh Full Screen + Bộ 8 thông tin vàng + phân loại P1/P2/P3 &amp; tag PIC.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 7: PHƯƠNG PHÁP HỌC TRÊN TRANG KẾ HOẠCH (.scene-dark + .io-flow) -->
+    <section class="scene scene-content scene-dark" data-scene="7"
+        data-caption="Phương pháp học theo đúng 4 công cụ có sẵn trên từng bài học (Video ➔ Web Học liệu ➔ Thực hành ➔ Cẩm nang PDF), kết hợp tự đánh dấu Checklist Google Docs và làm Quiz 54 câu."
+        data-vo="Về phương pháp học rất đơn giản: Với từng bài học trên trang Kế hoạch, bạn đi lần lượt bốn nút công cụ gồm xem Video, tương tác trên Web Học liệu, làm bài tập Thực hành chụp màn hình và lưu Cẩm nang PDF hai trang. Song song đó, bạn tạo bản sao file Checklist trên Google Docs để tự đánh dấu tiêu chí đạt và hoàn tất bài Quiz 54 câu.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner justify-center items-center">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Phương pháp Học hiệu quả trên Trang Kế hoạch</h2>
+                <p>Đi tuần tự theo đúng bộ công cụ hiển thị trên từng bài học và tự ghi nhận tiến độ</p>
+            </div>
+
+            <div class="w-full flex items-center justify-between gap-2 up" style="--d:.16s">
+                <div class="glass-card p-4 flex-1 text-center flex flex-col items-center gap-1.5">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-circle-play"></i></div>
+                    <div class="text-xs font-black uppercase text-rose-300">Bước 1 • Video</div>
+                    <div class="text-[0.72rem] text-blue-100 leading-snug">Xem video nắm nhanh bối cảnh &amp; thao tác chính</div>
+                </div>
+                <div class="track"><i></i></div>
+                <div class="glass-card p-4 flex-1 text-center flex flex-col items-center gap-1.5">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="text-xs font-black uppercase text-sky-300">Bước 2 • Web</div>
+                    <div class="text-[0.72rem] text-blue-100 leading-snug">Tương tác 5 phần: mô phỏng luồng, thẻ lật &amp; tình huống</div>
+                </div>
+                <div class="track"><i></i></div>
+                <div class="glass-card p-4 flex-1 text-center flex flex-col items-center gap-1.5">
+                    <div class="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-pen-to-square"></i></div>
+                    <div class="text-xs font-black uppercase text-teal-300">Bước 3 • Thực hành</div>
+                    <div class="text-[0.72rem] text-blue-100 leading-snug">Thao tác trên tài khoản thực hành &amp; dán ảnh chụp màn hình</div>
+                </div>
+                <div class="track"><i></i></div>
+                <div class="glass-card p-4 flex-1 text-center flex flex-col items-center gap-1.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#00B63E] text-white flex items-center justify-center text-lg"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="text-xs font-black uppercase text-emerald-300">Bước 4 • PDF</div>
+                    <div class="text-[0.72rem] text-blue-100 leading-snug">Lưu Cẩm nang 2 trang A4 tra cứu nhanh khi đang nghe máy</div>
+                </div>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-4 up" style="--d:.3s">
+                <div class="glass-card p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-list-check"></i></div>
+                    <div>
+                        <div class="text-sm font-black text-white">Tự đánh dấu trên Checklist Google Docs (54 tiêu chí)</div>
+                        <p class="text-xs text-blue-100/90 mt-0.5 leading-snug">Mở Checklist và chọn <em>Tệp ➔ Tạo bản sao</em> về Drive cá nhân. Học chắc phần nào, bấm tick ngay vào ô Đạt để theo dõi xuyên suốt 6 trang.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-orange-500/25 border border-orange-400/50 text-amber-300 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <div class="text-sm font-black text-white">Kiểm tra lại bằng Quiz Khóa học (54 câu tổng hợp)</div>
+                        <p class="text-xs text-blue-100/90 mt-0.5 leading-snug">Bấm nút <strong>Quiz Khóa học</strong> ở ngay góc phải Header trên trang Kế hoạch để tự đánh giá mức độ hiểu bài.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 8: DANH MỤC TÀI LIỆU KÈM HYPERLINK (1/3) -->
+    <section class="scene scene-content" data-scene="8"
+        data-caption="Danh mục Hệ thống Tài liệu (1/3): Cổng Khóa học và Chương 1 – Chương 2. Bấm trực tiếp vào từng nút màu để mở đúng tài liệu học tập."
+        data-vo="Bắt đầu từ Slide này là toàn bộ danh mục hệ thống tài liệu kèm đường dẫn mở ngay. Bạn có thể bấm trực tiếp vào từng nút Video, Web, Thực hành hoặc PDF của Chương 1 và Chương 2 để mở đúng học liệu tương ứng.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Hệ thống Tài liệu &amp; Hyperlink (1/3): Cổng Chính &amp; Chương 1–2</h2>
+                <p>Bấm trực tiếp vào từng nút để mở đúng tài liệu học tập tương ứng</p>
+            </div>
+
+            <div class="rounded-2xl p-3.5 bg-gradient-to-r from-[#002957] to-[#005AC0] border-2 border-[#00418C] text-white grid grid-cols-12 items-center gap-3 shadow-md up" style="--d:.12s">
+                <div class="col-span-4">
+                    <div class="text-xs font-black uppercase text-emerald-300"><i class="fa-solid fa-compass mr-1"></i> Cổng Truy cập Tổng hợp</div>
+                    <div class="text-[0.72rem] font-semibold text-blue-100 mt-0.5">Trang Kế hoạch, Quiz 54 câu &amp; Checklist dùng chung</div>
+                </div>
+                <div class="col-span-8 grid grid-cols-4 gap-2">
+                    <a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/ke-hoach-khoa-hoc.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[0.7rem] font-extrabold text-center flex items-center justify-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-table-list text-sky-300"></i><span>Trang Kế hoạch</span></a>
+                    <a href="https://kiotvietlnd.github.io/quiz/khoa-hoc/channel-manager.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-[#f97316] hover:bg-[#ea580c] text-white text-[0.7rem] font-extrabold text-center flex items-center justify-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-graduation-cap"></i><span>Quiz 54 Câu</span></a>
+                    <a href="https://docs.google.com/document/d/1kPkITAkguG3aiP22GjfFMw2PIckrKtKF-q_LvflxZ68/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[0.7rem] font-extrabold text-center flex items-center justify-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-list-check"></i><span>Checklist Docs</span></a>
+                    <a href="https://docs.google.com/document/d/1kPkITAkguG3aiP22GjfFMw2PIckrKtKF-q_LvflxZ68/copy" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-[#00B63E] hover:bg-emerald-600 text-white text-[0.7rem] font-extrabold text-center flex items-center justify-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-copy"></i><span>Tạo bản sao</span></a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 up" style="--d:.22s">
+                <div class="kv-card p-3.5 flex flex-col gap-2">  <div class="flex items-center justify-between pb-1.5 border-b border-slate-300">    <span class="text-xs font-black uppercase tracking-wide" style="color:#0070F4;">Chương 1: Bản chất &amp; Thẩm định</span>    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[0.65rem] font-extrabold text-slate-700">3 bài</span>  </div>  <div class="flex flex-col gap-1.5"><div class="doc-item">  <div class="doc-item-title">1.1: Bản chất &amp; Bộ thuật ngữ cốt lõi</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1ocONlScolZBmMrfNhSH7I9Ue3KNYjCdg/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1ocONlScolZBmMrfNhSH7I9Ue3KNYjCdg/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-1-ban-chat-channel-manager.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-1-ban-chat-channel-manager.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1Aj2urcpCsB7atGamDmivOhk-s8aFYAx_/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1Aj2urcpCsB7atGamDmivOhk-s8aFYAx_/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1VqZEkWDU2nBx8ry4CgDsUtSwJczDp4sz/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1VqZEkWDU2nBx8ry4CgDsUtSwJczDp4sz/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">1.2: Kiến trúc luồng KiotViet - Hotel Link - OTAs</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1V_2UwuxZ9kKJvbef805cK3x-vAM8R2p7/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1V_2UwuxZ9kKJvbef805cK3x-vAM8R2p7/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-2-kien-truc-luong-du-lieu.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-2-kien-truc-luong-du-lieu.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/11jf3eTY1H0fuTDOzodE4Iv_u39OY7jpe/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/11jf3eTY1H0fuTDOzodE4Iv_u39OY7jpe/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1a8qFMpM7I2spRxz_JAk5y7BZbC9q9UD4/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1a8qFMpM7I2spRxz_JAk5y7BZbC9q9UD4/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">1.3: Thẩm định gian hàng trước kết nối</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1oAkldoV_Gnx2ESjXiJWHXZR4ZUWGEdDH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1oAkldoV_Gnx2ESjXiJWHXZR4ZUWGEdDH/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-3-checklist-tham-dinh-gian-hang.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-3-checklist-tham-dinh-gian-hang.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1-xaY0DlvMpO8DSBfAZag2PX-FZAggYAx/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1-xaY0DlvMpO8DSBfAZag2PX-FZAggYAx/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1evU2BGj4ji9szRRjsQCklFOCIqaKMUDv/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1evU2BGj4ji9szRRjsQCklFOCIqaKMUDv/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div></div></div>
+                <div class="kv-card p-3.5 flex flex-col gap-2">  <div class="flex items-center justify-between pb-1.5 border-b border-slate-300">    <span class="text-xs font-black uppercase tracking-wide" style="color:#008A2E;">Chương 2: Tiếp nhận &amp; Gói dịch vụ</span>    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[0.65rem] font-extrabold text-slate-700">3 bài</span>  </div>  <div class="flex flex-col gap-1.5"><div class="doc-item">  <div class="doc-item-title">2.1: Quy trình nhận yêu cầu Ticket CRM</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/19e1ODx1TNTtGbsNOEEWSc4LztbCEhmSV/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/19e1ODx1TNTtGbsNOEEWSc4LztbCEhmSV/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-2-1-quy-trinh-tiep-nhan-ticket-crm.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-2-1-quy-trinh-tiep-nhan-ticket-crm.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1JQ5jcjAC9Mpgwnsv4CsLMDic6Fcml-Ok/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1JQ5jcjAC9Mpgwnsv4CsLMDic6Fcml-Ok/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1kPwSSxhkq9OYXgrloIdQv3mxH1x338WF/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1kPwSSxhkq9OYXgrloIdQv3mxH1x338WF/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">2.2: Ý nghĩa 4 gói Hotel Link &amp; Nâng gói</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1sZuZ7CyYO_x2wz5H-hlIE4o6awSNJqjc/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1sZuZ7CyYO_x2wz5H-hlIE4o6awSNJqjc/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-2-2-y-nghia-4-goi-hotel-link.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-2-2-y-nghia-4-goi-hotel-link.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1iL67hxTMnIABvJfs0zP1HVq-2G-xe8v9/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1iL67hxTMnIABvJfs0zP1HVq-2G-xe8v9/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1doeX14egCxXZAG0hMBNOJT7wfVBkqgxr/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1doeX14egCxXZAG0hMBNOJT7wfVBkqgxr/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">2.3: Tiếp nhận &amp; Bàn giao thông tin kết nối</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1CfXJPHptK2FCZEM0wVq_n5EHdqBzEB06/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1CfXJPHptK2FCZEM0wVq_n5EHdqBzEB06/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-2-3-tiep-nhan-va-ban-giao-thong-tin-ket-noi.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-2-3-tiep-nhan-va-ban-giao-thong-tin-ket-noi.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1Whd4eWJVDQGhgc0Wg161DixJkR1_kG9h/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1Whd4eWJVDQGhgc0Wg161DixJkR1_kG9h/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1W87rdkOdZMlHOiPq-GP5ksKPE1LLAV99/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1W87rdkOdZMlHOiPq-GP5ksKPE1LLAV99/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div></div></div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 9: DANH MỤC TÀI LIỆU KÈM HYPERLINK (2/3): CHƯƠNG 3-5 -->
+    <section class="scene scene-content" data-scene="9"
+        data-caption="Danh mục Hệ thống Tài liệu (2/3): Trọn bộ 9 bài từ Chương 3 đến Chương 5 kèm 36 Hyperlink mở nhanh Video, Web Học liệu, Phiếu Thực hành và Cẩm nang PDF."
+        data-vo="Tiếp theo là danh mục đường dẫn của chín bài học trọng tâm thuộc Chương 3, Chương 4 và Chương 5. Mỗi bài đều có đủ bốn nút bấm mở ngay Video hướng dẫn, Web học liệu tương tác, Phiếu thực hành và Cẩm nang PDF.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Hệ thống Tài liệu &amp; Hyperlink (2/3): Chương 3 – Chương 5</h2>
+                <p>9 bài thiết lập hệ thống, đấu nối từng kênh OTA lớn và vận hành đơn đặt phòng hàng ngày</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 up" style="--d:.16s">
+                <div class="kv-card p-3.5 flex flex-col gap-2">  <div class="flex items-center justify-between pb-1.5 border-b border-slate-300">    <span class="text-xs font-black uppercase tracking-wide" style="color:#0070F4;">Chương 3: Kích hoạt &amp; Ghép nối</span>    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[0.65rem] font-extrabold text-slate-700">3 bài</span>  </div>  <div class="flex flex-col gap-1.5"><div class="doc-item">  <div class="doc-item-title">3.1: Kích hoạt phân hệ OTAs bằng ID &amp; Key</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1OuXEr-hJfVev3FoGqlGdrDSy6PlhoOq2/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1OuXEr-hJfVev3FoGqlGdrDSy6PlhoOq2/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-3-1-kich-hoat-phan-he-otas.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-3-1-kich-hoat-phan-he-otas.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1TTQ1bUq7nXSDVfr7_QtJ22iERJ6gfhxY/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1TTQ1bUq7nXSDVfr7_QtJ22iERJ6gfhxY/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/17r7xe89ltQe5-rd45kAr7B_6Z39zf6XQ/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/17r7xe89ltQe5-rd45kAr7B_6Z39zf6XQ/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">3.2: Thêm hạng phòng, Gói giá &amp; Ghép nối</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1f-Im2SEa6j9xTy4AgZVBKyLZdnTYSktr/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1f-Im2SEa6j9xTy4AgZVBKyLZdnTYSktr/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-3-2-them-hang-phong-goi-gia-ghep-noi.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-3-2-them-hang-phong-goi-gia-ghep-noi.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1v46q_8EdXkpG2tWRPj_pWRhDH348NmHH/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1v46q_8EdXkpG2tWRPj_pWRhDH348NmHH/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1nd1hgGoZXk9qo3rsKnMxy6ABToUq6ZzQ/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1nd1hgGoZXk9qo3rsKnMxy6ABToUq6ZzQ/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">3.3: Tự động hủy phòng &amp; OTAs thu hộ</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/19z6n3oNy3NXusQ-mCQ4zCj_1RcYhSBj_/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/19z6n3oNy3NXusQ-mCQ4zCj_1RcYhSBj_/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-3-3-cau-hinh-thiet-lap-chung.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-3-3-cau-hinh-thiet-lap-chung.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1KH2lTJwmkt2l-8oyRPjxpQJuw_8L7Jld/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1KH2lTJwmkt2l-8oyRPjxpQJuw_8L7Jld/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/12KkzySuwIuIRD7bJT_EbXK_gDDOTVkNR/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/12KkzySuwIuIRD7bJT_EbXK_gDDOTVkNR/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div></div></div>
+                <div class="kv-card p-3.5 flex flex-col gap-2">  <div class="flex items-center justify-between pb-1.5 border-b border-slate-300">    <span class="text-xs font-black uppercase tracking-wide" style="color:#008A2E;">Chương 4: Kết nối Từng kênh OTA</span>    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[0.65rem] font-extrabold text-slate-700">3 bài</span>  </div>  <div class="flex flex-col gap-1.5"><div class="doc-item">  <div class="doc-item-title">4.1: Liên kết &amp; Re-connect Agoda / Homes</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1t-7kMqRpkaQDd0KqjiVMTtkmyDMUmDxV/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1t-7kMqRpkaQDd0KqjiVMTtkmyDMUmDxV/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-4-1-lien-ket-agoda-va-agoda-homes.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-4-1-lien-ket-agoda-va-agoda-homes.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1PhEZZTu5WaolQKzXi8H7u0T2FOEXYYmC/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1PhEZZTu5WaolQKzXi8H7u0T2FOEXYYmC/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1zyYzb9SObS97uafbt1CJf7ZRihVjpZEX/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1zyYzb9SObS97uafbt1CJf7ZRihVjpZEX/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">4.2: Liên kết &amp; Re-connect Booking.com</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1fYHkrgHCGETklq8GRn1flj7N4RM5vLqs/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1fYHkrgHCGETklq8GRn1flj7N4RM5vLqs/view"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-4-2-lien-ket-booking-com.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-4-2-lien-ket-booking-com.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/12adjjxzIgnEh3tHEjUjV8vCCTL7CbS0f/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/12adjjxzIgnEh3tHEjUjV8vCCTL7CbS0f/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1BJo56ff_NzAXHMVTL6JsMIi89gwXQIBZ/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1BJo56ff_NzAXHMVTL6JsMIi89gwXQIBZ/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">4.3: Liên kết Airbnb &amp; Các kênh OTA khác</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1zPyLQG0aWdNop7R0pFjDwa3mMFcYG3ur/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1zPyLQG0aWdNop7R0pFjDwa3mMFcYG3ur/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-4-3-lien-ket-airbnb-va-cac-kenh-ota-khac.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-4-3-lien-ket-airbnb-va-cac-kenh-ota-khac.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1qyWp73b0B-_XMxYNbeqmoEM1Sv6ZnOvX/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1qyWp73b0B-_XMxYNbeqmoEM1Sv6ZnOvX/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1QE-UhK-dEXDPA7g4mgpj6EUgSQ0QZ5Si/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1QE-UhK-dEXDPA7g4mgpj6EUgSQ0QZ5Si/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div></div></div>
+                <div class="kv-card p-3.5 flex flex-col gap-2">  <div class="flex items-center justify-between pb-1.5 border-b border-slate-300">    <span class="text-xs font-black uppercase tracking-wide" style="color:#005AC0;">Chương 5: Vận hành Hàng ngày</span>    <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[0.65rem] font-extrabold text-slate-700">3 bài</span>  </div>  <div class="flex flex-col gap-1.5"><div class="doc-item">  <div class="doc-item-title">5.1: Tiếp nhận &amp; Kiểm tra đơn từ OTAs</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1NvLBW6JQgsI4pjkdUwSzUCJxBd_J4miT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1NvLBW6JQgsI4pjkdUwSzUCJxBd_J4miT/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-5-1-tiep-nhan-don-dat-phong-tu-otas.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-5-1-tiep-nhan-don-dat-phong-tu-otas.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1wUIn_hPVXW4X-dgNb4VDCwEe3pW-pRvz/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1wUIn_hPVXW4X-dgNb4VDCwEe3pW-pRvz/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1Dj7ypCxzwKyOZ_BIgOgVAmsQw2lnyVK5/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1Dj7ypCxzwKyOZ_BIgOgVAmsQw2lnyVK5/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">5.2: Xử lý đơn rơi tab Đồng bộ lỗi</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1vJxumPXq-qcKGO_hANu0bjtypgN-EvZu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1vJxumPXq-qcKGO_hANu0bjtypgN-EvZu/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-5-2-xu-ly-don-roi-tab-loi-dong-bo.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-5-2-xu-ly-don-roi-tab-loi-dong-bo.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1osVw324I6aH-GhUtXu9__EC6E5NHZu90/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1osVw324I6aH-GhUtXu9__EC6E5NHZu90/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1_ypsNxg96tOBFEdzrbrZYnMWAmjTHFk5/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1_ypsNxg96tOBFEdzrbrZYnMWAmjTHFk5/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div><div class="doc-item">  <div class="doc-item-title">5.3: Quản lý SL phòng, Giá riêng &amp; Stop Sell</div>  <div class="doc-item-links"><a href="https://drive.google.com/file/d/1Rz1-3jn1jZ9zSEuDHUEbM68wVdcCDAxs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1Rz1-3jn1jZ9zSEuDHUEbM68wVdcCDAxs/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-5-3-quan-ly-sl-phong-gia-va-stop-sell.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-5-3-quan-ly-sl-phong-gia-va-stop-sell.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1Jo_AzW1vzEcxUEnnkTvw95Fe-t5dGIVC/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1Jo_AzW1vzEcxUEnnkTvw95Fe-t5dGIVC/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1iug3oW5jdPDfBWM7Ij6U_Nh6HR9mUxBQ/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở PDF: https://drive.google.com/file/d/1iug3oW5jdPDfBWM7Ij6U_Nh6HR9mUxBQ/view"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a></div></div></div></div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 10: DANH MỤC TÀI LIỆU KÈM HYPERLINK (3/3): CHƯƠNG 6 & TRUY CẬP NHANH -->
+    <section class="scene scene-content" data-scene="10"
+        data-caption="Danh mục Hệ thống Tài liệu (3/3): Chương 6 Xử lý Sự cố Chuyên sâu (Bài 6.1 – 6.3) cùng lối tắt truy cập nhanh Trang Kế hoạch, Quiz 54 câu và Checklist Google Docs."
+        data-vo="Và đây là danh mục của Chương 6 về xử lý sự cố bán trùng phòng, lệch giá và tạo Ticket chuyển tiếp đối tác kỹ thuật, kèm theo cụm lối tắt truy cập nhanh tới Trang Kế hoạch, Quiz 54 câu và Checklist theo dõi năng lực.">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-head up" style="--d:.05s">
+                <h2>Hệ thống Tài liệu &amp; Hyperlink (3/3): Chương 6 &amp; Truy cập Nhanh</h2>
+                <p>3 bài xử lý tình huống sự cố khẩn cấp và các đường dẫn điều hành chính của khóa học</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 up" style="--d:.16s">
+                <div class="kv-card p-4 flex flex-col justify-between gap-2.5">  <div class="space-y-1">    <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[0.65rem] font-extrabold uppercase inline-block">Bài 6.1</span>    <div class="text-sm font-extrabold text-[#002957] leading-snug">6.1: Xử lý bán trùng phòng (Overbooking)</div>  </div>  <div class="grid grid-cols-2 gap-1.5"><a href="https://drive.google.com/file/d/1_rbRiNjU69lS72Gitbn5T9BMJwOwJFw9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1_rbRiNjU69lS72Gitbn5T9BMJwOwJFw9/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-6-1-xu-ly-ban-trung-phong-overbooking.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-6-1-xu-ly-ban-trung-phong-overbooking.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1BfRVrCaN2icK5towjSG70Tjc2jM89eLJ/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1BfRVrCaN2icK5towjSG70Tjc2jM89eLJ/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1m5eWZrFD4RPWQBIs2oS4nmKdgFcYbrUi/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở Cẩm nang PDF: https://drive.google.com/file/d/1m5eWZrFD4RPWQBIs2oS4nmKdgFcYbrUi/view"><i class="fa-solid fa-file-pdf"></i><span>Cẩm nang PDF</span></a>  </div></div><div class="kv-card p-4 flex flex-col justify-between gap-2.5">  <div class="space-y-1">    <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[0.65rem] font-extrabold uppercase inline-block">Bài 6.2</span>    <div class="text-sm font-extrabold text-[#002957] leading-snug">6.2: Thêm kênh, Đổi kênh Lite &amp; Lệch giá</div>  </div>  <div class="grid grid-cols-2 gap-1.5"><a href="https://drive.google.com/file/d/1bkZCu2urTpcLQla9SQ75SiLwwV-tIo56/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/1bkZCu2urTpcLQla9SQ75SiLwwV-tIo56/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-6-2-them-kenh-doi-kenh-lite-va-lech-gia.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-6-2-them-kenh-doi-kenh-lite-va-lech-gia.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1QFOR9aUPNCktXpHtmnjrF5Tmh53qoXzE/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1QFOR9aUPNCktXpHtmnjrF5Tmh53qoXzE/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1YE6pZBHe0y4Lod4-vxsoBzAIl-z4AWNr/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở Cẩm nang PDF: https://drive.google.com/file/d/1YE6pZBHe0y4Lod4-vxsoBzAIl-z4AWNr/view"><i class="fa-solid fa-file-pdf"></i><span>Cẩm nang PDF</span></a>  </div></div><div class="kv-card p-4 flex flex-col justify-between gap-2.5">  <div class="space-y-1">    <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[0.65rem] font-extrabold uppercase inline-block">Bài 6.3</span>    <div class="text-sm font-extrabold text-[#002957] leading-snug">6.3: Tạo Ticket chuyển tiếp lỗi kỹ thuật</div>  </div>  <div class="grid grid-cols-2 gap-1.5"><a href="https://drive.google.com/file/d/12nLREUmf4ynwwt4x8gtytsTA7cR21tQC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-chip chip-vid" title="Mở Video: https://drive.google.com/file/d/12nLREUmf4ynwwt4x8gtytsTA7cR21tQC/view?usp=sharing"><i class="fa-solid fa-circle-play"></i><span>Video</span></a><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-6-3-quy-trinh-tao-ticket-chuyen-tiep.html" target="_blank" rel="noopener noreferrer" class="link-chip chip-web" title="Mở Web: https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-6-3-quy-trinh-tao-ticket-chuyen-tiep.html"><i class="fa-solid fa-laptop-code"></i><span>Web</span></a><a href="https://docs.google.com/document/d/1uxAJAaM0tRFFbl2DGFpM1S8RlwCVLTKW/edit" target="_blank" rel="noopener noreferrer" class="link-chip chip-ws" title="Mở Thực hành: https://docs.google.com/document/d/1uxAJAaM0tRFFbl2DGFpM1S8RlwCVLTKW/edit"><i class="fa-solid fa-pen-to-square"></i><span>Thực hành</span></a><a href="https://drive.google.com/file/d/1Kh0ZrtbEH1U0Mr-4Nkz7KSpiN7UYhH-0/view" target="_blank" rel="noopener noreferrer" class="link-chip chip-pdf" title="Mở Cẩm nang PDF: https://drive.google.com/file/d/1Kh0ZrtbEH1U0Mr-4Nkz7KSpiN7UYhH-0/view"><i class="fa-solid fa-file-pdf"></i><span>Cẩm nang PDF</span></a>  </div></div>
+            </div>
+
+            <div class="kv-card p-4 bg-gradient-to-r from-[#EFF6FF] to-[#ECFDF5] border-2 border-[#0070F4] flex items-center justify-between gap-4 up" style="--d:.28s">
+                <div class="space-y-0.5">
+                    <div class="text-xs font-black uppercase text-[#0070F4]">Tổng kết Hệ thống Hyperlink Toàn khóa</div>
+                    <div class="text-sm font-black text-[#002957]">6 Chương • 18 Bài Học • Đầy đủ Video, Web Học liệu, Thực hành Word &amp; Cẩm nang PDF</div>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/ke-hoach-khoa-hoc.html" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#0070F4] hover:bg-[#005AC0] text-white text-xs font-extrabold inline-flex items-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-table-list"></i><span>Trang Kế hoạch ↗</span></a>
+                    <a href="https://docs.google.com/document/d/1kPkITAkguG3aiP22GjfFMw2PIckrKtKF-q_LvflxZ68/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#00B63E] hover:bg-[#008A2E] text-white text-xs font-extrabold inline-flex items-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-list-check"></i><span>Checklist Docs ↗</span></a>
+                    <a href="https://kiotvietlnd.github.io/quiz/khoa-hoc/channel-manager.html" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs font-extrabold inline-flex items-center gap-1.5" style="text-decoration:none;"><i class="fa-solid fa-graduation-cap"></i><span>Quiz 54 câu ↗</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <!-- SLIDE 11: TRANG KẾT THÚC CHUẨN KIOTVIET (.scene-dark) -->
+    <section class="scene scene-content scene-dark" data-scene="11"
+        data-caption="Chúc các bạn học tập hiệu quả, tự tin làm chủ KiotViet Channel Manager và hỗ trợ khách hàng trọn vẹn!"
+        data-vo="Cảm ơn các bạn đã theo dõi phần giới thiệu Kế hoạch Khóa học KiotViet Channel Manager. Hãy bắt đầu ngay từ Chương 1 và chúc các bạn hoàn thành xuất sắc lộ trình học tập!">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner justify-center items-center">
+            <div class="flex flex-col items-center text-center gap-5 w-full max-w-4xl">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-white shadow-2xl pop" style="background: linear-gradient(135deg, var(--kv-primary-green), var(--kv-primary-blue));">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="space-y-2 up" style="--d:.15s">
+                    <span class="section-badge"><i class="fa-solid fa-circle-check"></i> Bắt đầu Lộ trình 6 Chương</span>
+                    <h1 class="display-font text-4xl font-black text-white">Sẵn sàng Chinh phục KiotViet Channel Manager</h1>
+                    <p class="text-sm font-medium text-blue-100 max-w-2xl mx-auto" style="text-wrap: balance;">
+                        Đừng quên lưu Trang Hỗ trợ và Kênh YouTube chính thức để cập nhật thêm hướng dẫn sử dụng sản phẩm mới nhất từ KiotViet.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5 sm:gap-6 w-full max-w-4xl text-left pt-2">
+                    <a href="https://kiotviet.vn/ho-tro" target="_blank" rel="noopener" class="support-card-blue p-4 flex items-center gap-3.5 up" style="--d:.32s; text-decoration: none;">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-white text-lg" style="background: var(--kv-primary-blue);">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-slate-800 whitespace-nowrap">Trang Hỗ trợ - HDSD KiotViet</div>
+                            <div class="text-[11px] font-bold text-blue-600 mt-0.5 whitespace-nowrap">https://kiotviet.vn/ho-tro</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.youtube.com/@HDSDPhanmemKiotViet" target="_blank" rel="noopener" class="youtube-card-red p-4 flex items-center gap-3.5 up" style="--d:.42s; text-decoration: none;">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background: #FEF2F2;">
+                            <svg width="26" height="18" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M27.42 3.08C27.1 1.88 26.15 0.93 24.95 0.61C22.78 0 14 0 14 0C14 0 5.22 0 3.05 0.61C1.85 0.93 0.9 1.88 0.58 3.08C0 5.28 0 9.87 0 9.87C0 9.87 0 14.46 0.58 16.66C0.9 17.86 1.85 18.81 3.05 19.13C5.22 19.74 14 19.74 14 19.74C14 19.74 22.78 19.74 24.95 19.13C26.15 18.81 27.1 17.86 27.42 16.66C28 14.46 28 9.87 28 9.87C28 9.87 28 5.28 27.42 3.08Z" fill="#FF0000"/>
+                                <path d="M11.2 14.1L18.48 9.87L11.2 5.64V14.1Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-slate-800 whitespace-nowrap">Kênh YouTube - HDSD KiotViet</div>
+                            <div class="text-[11px] font-bold text-rose-600 mt-0.5 whitespace-nowrap">https://www.youtube.com/@HDSDPhanmemKiotViet</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="print-subtitle"></div>
+    </section>
+
+    <div id="presenter-hud">
+        <div id="subtitle-box"></div>
+    </div>
+</div>
+
+<script>
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const subtitleBox = document.getElementById('subtitle-box');
+    const presenterHud = document.getElementById('presenter-hud');
+    const progressBar = document.getElementById('progressBar');
+    const customAudioPlayer = document.getElementById('custom-audio-player');
+    const dropzone = document.getElementById('audio-dropzone');
+
+    // Mở thẳng Slide 1 (Hero) khi truy cập từ Trang Kế hoạch
+    let currentIndex = 1;
+    let voiceEnabled = false;
+    let hasCustomAudio = false;
+    let isAnimating = false;
+
+    function initPrintSubtitles() {
+        scenes.forEach((scene) => {
+            const printSub = scene.querySelector('.print-subtitle');
+            const cap = scene.getAttribute('data-caption') || '';
+            if (printSub) printSub.textContent = cap.replace(/\n/g, ' • ');
+        });
+    }
+
+    function selectAudioMode(enableVoice) {
+        voiceEnabled = enableVoice;
+        const radio1 = document.getElementById('radio-mode-1');
+        const radio2 = document.getElementById('radio-mode-2');
+        const label1 = document.getElementById('label-mode-1');
+        const label2 = document.getElementById('label-mode-2');
+        if (radio1 && radio2) {
+            radio1.checked = !enableVoice;
+            radio2.checked = enableVoice;
+        }
+        if (label1 && label2) {
+            label1.classList.toggle('active-mode', !enableVoice);
+            label2.classList.toggle('active-mode', enableVoice);
+        }
+    }
+
+    function stopAllAudio() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (customAudioPlayer && !customAudioPlayer.paused) customAudioPlayer.pause();
+    }
+
+    function togglePauseResumeAudio() {
+        if (hasCustomAudio && customAudioPlayer.src) {
+            if (customAudioPlayer.paused) customAudioPlayer.play().catch(() => {});
+            else customAudioPlayer.pause();
+            return;
+        }
+        if ('speechSynthesis' in window) {
+            if (window.speechSynthesis.speaking) {
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                else window.speechSynthesis.pause();
+            } else if (voiceEnabled && currentIndex >= 1) {
+                triggerSlideVoice(currentIndex);
+            }
+        }
+    }
+
+    function triggerSlideVoice(index) {
+        if (!voiceEnabled || index <= 0) {
+            stopAllAudio();
+            return;
+        }
+        if (hasCustomAudio && customAudioPlayer.src) {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (customAudioPlayer.paused) customAudioPlayer.play().catch(() => {});
+            return;
+        }
+        const text = scenes[index].getAttribute('data-vo') || scenes[index].getAttribute('data-caption') || '';
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            if (text.trim()) {
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'vi-VN';
+                utter.rate = 1.02;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+    }
+
+    function activateModeByKey(enableVoice) {
+        selectAudioMode(enableVoice);
+        if (currentIndex === 0) return;
+        if (!enableVoice) stopAllAudio();
+        else triggerSlideVoice(currentIndex);
+    }
+
+    function escapeSubHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderFormattedSubtitle(box, rawText) {
+        const lines = String(rawText || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+        if (lines.length <= 1) {
+            box.textContent = rawText;
+            return;
+        }
+        box.innerHTML = `<div class="flex flex-col items-start text-left gap-0.5 w-full">${lines.map(l => {
+            const safe = escapeSubHtml(l).replace(/^(•\s*[^:]+:)/, '<span style="color:#7DD3FC;font-weight:900;">$1</span>').replace(/➔/g, '<span style="color:#5BE92A;">➔</span>');
+            return `<div class="text-[0.84rem] leading-snug">${safe}</div>`;
+        }).join('')}</div>`;
+    }
+
+    function updateChromeVisibility(index) {
+        const totalSlides = scenes.length - 1;
+        if (progressBar) {
+            const pct = index <= 0 ? 0 : (index / totalSlides) * 100;
+            progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        }
+        if (index <= 0) {
+            presenterHud.classList.add('hud-hidden');
+            subtitleBox.textContent = '';
+        } else {
+            const caption = scenes[index].getAttribute('data-caption') || '';
+            if (!caption.trim()) {
+                presenterHud.classList.add('hud-hidden');
+                subtitleBox.textContent = '';
+            } else {
+                renderFormattedSubtitle(subtitleBox, caption);
+                presenterHud.classList.remove('hud-hidden');
+            }
+        }
+    }
+
+    function goToScene(targetIndex, skipWipe = false) {
+        if (targetIndex < 0 || targetIndex >= scenes.length || targetIndex === currentIndex || isAnimating) return;
+        const prevScene = scenes[currentIndex];
+        const nextScene = scenes[targetIndex];
+
+        if (skipWipe) {
+            scenes.forEach(s => s.classList.remove('active', 'previous', 'no-wipe'));
+            nextScene.classList.add('active', 'no-wipe');
+            currentIndex = targetIndex;
+            updateChromeVisibility(currentIndex);
+            triggerSlideVoice(currentIndex);
+            return;
+        }
+
+        isAnimating = true;
+        scenes.forEach(s => s.classList.remove('previous', 'no-wipe'));
+        prevScene.classList.remove('active');
+        prevScene.classList.add('previous');
+        nextScene.classList.add('active');
+
+        currentIndex = targetIndex;
+        updateChromeVisibility(currentIndex);
+        triggerSlideVoice(currentIndex);
+
+        setTimeout(() => {
+            prevScene.classList.remove('previous');
+            isAnimating = false;
+        }, 580);
+    }
+
+    function copyAllSubtitlesWithPrefix() {
+        const prefix = 'Chuẩn bị ghi hình, lưu ý bạn hãy nghe kỹ lời dẫn và bấm phím mũi tên để chuyển slides, 5 4 3 2 1 <pause>';
+        const lines = [prefix];
+        scenes.forEach((s, idx) => {
+            if (idx >= 1) {
+                const capText = s.getAttribute('data-vo') || s.getAttribute('data-caption') || '';
+                if (capText.trim()) lines.push(capText.trim());
+            }
+        });
+        navigator.clipboard.writeText(lines.join('\n\n'));
+        const btn = document.getElementById('btn-copy-sub');
+        const oldHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Đã copy toàn bộ!';
+        setTimeout(() => btn.innerHTML = oldHtml, 2000);
+    }
+
+    function copyLedaPrompt() {
+        const promptText = 'Chuyên viên tư vấn người Hà Nội kể chuyện sôi nổi, nhiệt tình';
+        navigator.clipboard.writeText(promptText);
+        const btn = document.getElementById('btn-copy-prompt');
+        const oldHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> Đã copy Prompt!';
+        setTimeout(() => btn.innerHTML = oldHtml, 2000);
+    }
+
+    function loadAudioFile(file) {
+        if (!file) return;
+        customAudioPlayer.src = URL.createObjectURL(file);
+        hasCustomAudio = true;
+        document.getElementById('audio-status-title').textContent = 'Đã nạp file Audio!';
+        document.getElementById('audio-status-desc').textContent = file.name;
+        document.getElementById('audio-filename').textContent = file.name;
+        document.getElementById('audio-loaded-Badge').classList.remove('hidden');
+        selectAudioMode(true);
+    }
+
+    function handleAudioFileSelect(event) {
+        const file = event.target.files[0];
+        if (file) loadAudioFile(file);
+    }
+
+    function checkAutoDetectAudio() {
+        customAudioPlayer.onloadedmetadata = () => {
+            hasCustomAudio = true;
+            document.getElementById('audio-status-title').textContent = 'Đã nạp mc.wav cùng folder';
+            document.getElementById('audio-filename').textContent = 'mc.wav';
+            document.getElementById('audio-loaded-Badge').classList.remove('hidden');
+            selectAudioMode(true);
+        };
+        customAudioPlayer.onerror = () => {
+            customAudioPlayer.removeAttribute('src');
+            hasCustomAudio = false;
+        };
+        customAudioPlayer.src = 'mc.wav';
+    }
+
+    if (dropzone) {
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); });
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) loadAudioFile(e.dataTransfer.files[0]);
+        });
+    }
+
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'PageDown') { e.preventDefault(); goToScene(currentIndex + 1); }
+        else if (e.code === 'Backspace' || e.code === 'ArrowLeft' || e.code === 'PageUp') { e.preventDefault(); goToScene(currentIndex - 1); }
+        else if (e.key === '1') { e.preventDefault(); activateModeByKey(false); }
+        else if (e.key === '2') { e.preventDefault(); activateModeByKey(true); }
+        else if (e.key === '3') { e.preventDefault(); togglePauseResumeAudio(); }
+        else if (e.key === '0' || e.code === 'Home') { e.preventDefault(); goToScene(currentIndex === 0 ? 1 : 0, true); }
+        else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullScreen(); }
+        else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); window.print(); }
+    });
+
+    document.getElementById('video-stage').addEventListener('click', (e) => {
+        if (currentIndex === 0) return;
+        if (e.target.closest('a, button, input, label')) return;
+        const selection = window.getSelection();
+        if (selection && selection.toString().trim().length > 0) return;
+        goToScene(currentIndex + 1);
+    });
+
+    initPrintSubtitles();
+    updateChromeVisibility(1);
+    checkAutoDetectAudio();
+</script>
+</body>
+</html>

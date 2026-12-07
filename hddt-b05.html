@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lập Tờ khai HĐĐT trên KiotViet eInvoice</title>
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 900: '#1e3a8a' } },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'zoom-in': 'zoomIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Segoe UI', sans-serif; background-color: #f8fafc; }
+        
+        .slide { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.4s ease-in-out; z-index: 10; flex-direction: column; }
+        .slide.active { display: flex; opacity: 1; }
+        
+        /* GLASS EFFECT */
+        .glass {
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        #global-logo { position: fixed; top: 24px; left: 32px; height: 36px; z-index: 9999; transition: opacity 0.3s ease; }
+        .animate-zoom-in { opacity: 0; }
+        .slide.active .animate-zoom-in { animation-play-state: running; }
+    </style>
+</head>
+<body class="text-gray-800 relative select-none cursor-none">
+
+    <!-- 1. LOGO -->
+    <img id="global-logo" src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet Logo">
+
+    <!-- 2. BACKGROUND (Retail: Blue + Cyan) -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-20 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- 3. CONTAINER -->
+    <div id="slide-container" class="relative z-10 w-full h-full flex items-center justify-center">
+        
+        <!-- SLIDE 1: BÌA -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="bg-white/80 backdrop-blur-xl p-12 rounded-3xl shadow-2xl border border-white/50 max-w-4xl w-full text-center animate-zoom-in">
+                <h1 class="text-5xl font-extrabold text-blue-900 mb-6 leading-tight">LẬP TỜ KHAI ĐĂNG KÝ HĐĐT TRÊN KIOTVIET EINVOICE</h1>
+                <div class="h-1.5 w-24 bg-blue-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-xl text-gray-600 font-medium">Dành cho Ngành Bán buôn & Bán lẻ</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: LỢI ÍCH -->
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">Lợi ích nổi bật</h2>
+            <div class="grid grid-cols-3 gap-8 w-full max-w-6xl">
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-blue-100/80 rounded-full flex items-center justify-center text-blue-600 shrink-0"><i class="fa-solid fa-gavel text-2xl"></i></div>
+                    <div><h3 class="text-xl font-bold text-gray-800">Tuân thủ pháp luật</h3><p class="text-gray-700 text-sm mt-1">Đảm bảo đúng quy trình, là điều kiện tiên quyết để sử dụng HĐĐT.</p></div>
+                </div>
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-green-100/80 rounded-full flex items-center justify-center text-green-600 shrink-0"><i class="fa-solid fa-link text-2xl"></i></div>
+                    <div><h3 class="text-xl font-bold text-gray-800">Tích hợp liền mạch</h3><p class="text-gray-700 text-sm mt-1">Thực hiện toàn bộ quy trình trên một nền tảng duy nhất.</p></div>
+                </div>
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-purple-100/80 rounded-full flex items-center justify-center text-purple-600 shrink-0"><i class="fa-solid fa-check-double text-2xl"></i></div>
+                    <div><h3 class="text-xl font-bold text-gray-800">Chính xác & Hỗ trợ</h3><p class="text-gray-700 text-sm mt-1">Hệ thống điền sẵn thông tin, có hướng dẫn chi tiết.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: CHUẨN BỊ -->
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">Chuẩn bị trước khi Lập Tờ khai</h2>
+            <div class="grid grid-cols-2 gap-8 w-full max-w-5xl">
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-blue-100/80 rounded-full flex items-center justify-center text-blue-600 shrink-0"><i class="fa-solid fa-signature text-2xl"></i></div>
+                    <div><h3 class="text-xl font-bold text-gray-800">Chữ ký số hợp lệ</h3><p class="text-gray-700 text-sm mt-1">Đã tích hợp vào eInvoice, MST trên CKS khớp với MST đơn vị.</p></div>
+                </div>
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-green-100/80 rounded-full flex items-center justify-center text-green-600 shrink-0"><i class="fa-solid fa-building text-2xl"></i></div>
+                    <div><h3 class="text-xl font-bold text-gray-800">Thông tin đơn vị</h3><p class="text-gray-700 text-sm mt-1">Chuẩn bị sẵn thông tin chính xác theo giấy phép ĐKKD.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: BRIDGE -->
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-blue-600 pr-12 animate-zoom-in">
+                    <h2 class="text-5xl font-extrabold text-blue-900 leading-tight">Hướng dẫn Lập Tờ khai</h2>
+                </div>
+                <div class="flex-1 animate-zoom-in" style="animation-delay: 0.1s;">
+                    <ul class="space-y-6">
+                        <li class="flex items-center gap-4 text-xl text-gray-800 font-medium"><i class="fa-solid fa-1 text-blue-600 bg-blue-100 p-2 rounded-full w-8 h-8 justify-center items-center flex"></i> Truy cập & Tạo mới</li>
+                        <li class="flex items-center gap-4 text-xl text-gray-800 font-medium"><i class="fa-solid fa-2 text-blue-600 bg-blue-100 p-2 rounded-full w-8 h-8 justify-center items-center flex"></i> Hoàn thiện thông tin</li>
+                        <li class="flex items-center gap-4 text-xl text-gray-800 font-medium"><i class="fa-solid fa-3 text-blue-600 bg-blue-100 p-2 rounded-full w-8 h-8 justify-center items-center flex"></i> Nộp & Theo dõi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDES HƯỚNG DẪN -->
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 1: Truy cập chức năng</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Vào Đăng ký sử dụng -> Đăng ký SD hóa đơn -> + Tạo mới tờ khai.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094320/TKT_231025-1.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 2: Chọn Hình thức đăng ký</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Chọn "Đăng ký mới", "Thay đổi thông tin" hoặc "Đã được CQT chấp nhận".</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094857/TKT_231025-10.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.1: Kiểm tra Thông tin đơn vị</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Hệ thống sẽ điền sẵn thông tin. Kiểm tra và nhấn vào link để sửa nếu cần.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094834/TKT_231025-9.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.2: Giao diện chỉnh sửa thông tin</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Cập nhật thông tin chính xác tại menu Quản trị -> Thông tin đơn vị.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094810/TKT_231025-8.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.3: Khai báo Người đại diện</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Điền đầy đủ và chính xác thông tin người đại diện pháp luật.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094746/TKT_231025-7.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.4: Chọn Loại hóa đơn</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Tích chọn các hình thức, phương thức và loại HĐĐT sẽ sử dụng.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094725/TKT_231025-6.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.5: Thêm Chữ ký số</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Khai báo thông tin chữ ký số sẽ dùng để ký tờ khai và hóa đơn.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094702/TKT_231025-5.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.6: Khai báo Tổ chức cung cấp</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Điền thông tin về tổ chức cung cấp HĐĐT (KiotViet).</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094637/TKT_231025-4.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 3.7: Khai báo Tình trạng sử dụng</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Chọn tình trạng sử dụng các phần mềm HĐĐT khác (nếu có).</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094617/TKT_231025-3.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bước 4: Nộp Tờ khai cho CQT</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Sau khi kiểm tra, nhấn "Nộp tờ khai cho CQT" và xác thực bằng CKS.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/23094554/TKT_231025-2.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+
+        <!-- SLIDE 15: XỬ LÝ LỖI -->
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">Xử lý các lỗi thường gặp</h2>
+            <div class="grid grid-cols-2 gap-6 w-full max-w-5xl">
+                <div class="bg-white/80 p-5 rounded-xl shadow-lg border border-white/50 flex items-center gap-4 animate-zoom-in" style="animation-delay: 0.1s;">
+                    <div class="w-12 h-12 bg-red-100/80 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
+                    <div><h3 class="text-lg font-bold text-gray-800">Lỗi 1008/1009 - MST/CQT không hợp lệ</h3><p class="text-gray-700 text-sm mt-1">Tra cứu lại trên trang tracuunnt.gdt.gov.vn.</p></div>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl shadow-lg border border-white/50 flex items-center gap-4 animate-zoom-in" style="animation-delay: 0.2s;">
+                    <div class="w-12 h-12 bg-red-100/80 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
+                    <div><h3 class="text-lg font-bold text-gray-800">Lỗi 1011 - CKS không đúng định dạng</h3><p class="text-gray-700 text-sm mt-1">Đảm bảo MST trên CKS và tờ khai khớp nhau.</p></div>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl shadow-lg border border-white/50 flex items-center gap-4 animate-zoom-in" style="animation-delay: 0.3s;">
+                    <div class="w-12 h-12 bg-red-100/80 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
+                    <div><h3 class="text-lg font-bold text-gray-800">Lỗi 1025 - Loại hóa đơn không hợp lệ</h3><p class="text-gray-700 text-sm mt-1">Kiểm tra lại phương pháp tính thuế đã đăng ký.</p></div>
+                </div>
+                <div class="bg-white/80 p-5 rounded-xl shadow-lg border border-white/50 flex items-center gap-4 animate-zoom-in" style="animation-delay: 0.4s;">
+                    <div class="w-12 h-12 bg-red-100/80 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
+                    <div><h3 class="text-lg font-bold text-gray-800">Lỗi 9992 - Tờ khai đã được chấp nhận</h3><p class="text-gray-700 text-sm mt-1">Sử dụng hình thức "Thay đổi thông tin", không "Đăng ký mới".</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: INFOGRAPHIC -->
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/12/07110313/HDDT-BUOC-5.jpg" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <!-- SLIDE 17: END -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="bg-white/80 backdrop-blur-xl p-16 rounded-3xl shadow-2xl border border-white/50 text-center animate-zoom-in">
+                <h1 class="text-6xl font-extrabold text-blue-900 mb-6">XIN CẢM ƠN!</h1>
+                <p class="text-2xl text-gray-600">Chúc bạn kinh doanh thành công.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const logo = document.getElementById('global-logo');
+
+        function updateUI(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                    const animated = slide.querySelectorAll('.animate-zoom-in');
+                    animated.forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+                    
+                    const isInfographic = slide.getAttribute('data-type') === 'infographic';
+                    if (isInfographic) logo.style.opacity = '0';
+                    else logo.style.opacity = '1';
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+        function nextSlide() { currentSlide = (currentSlide + 1) % totalSlides; updateUI(currentSlide); }
+        function prevSlide() { currentSlide = (currentSlide - 1 + totalSlides) % totalSlides; updateUI(currentSlide); }
+        function toggleFullScreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else if (document.exitFullscreen) document.exitFullscreen(); }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if (e.key === 'Home') { currentSlide = 0; updateUI(currentSlide); }
+            else if (e.key === 'End') { currentSlide = totalSlides - 1; updateUI(currentSlide); }
+            else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+        });
+        if (totalSlides > 0) updateUI(currentSlide);
+    </script>
+</body>
+</html>

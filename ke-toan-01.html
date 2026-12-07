@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đào tạo Sản phẩm KiotViet - Kế toán 01</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        /* HỆ MÀU CHUẨN KIOTVIET BRAND GUIDELINE */
+        :root {
+            --kv-primary-blue: #0070F4;
+            --kv-accent-blue: #3AE3FF;
+            --kv-primary-green: #00B63E;
+            --kv-accent-green: #5BE92A;
+            --kv-navy: #002957;
+            --kv-dark-blue: #00418C;
+            --kv-ocean-blue: #005AC0;
+            --kv-coral: #FF5564;
+            --kv-coral-light: #FFDDE0;
+            --kv-orange: #FFAB3A;
+            --kv-orange-light: #FFEED8;
+            --kv-turquoise: #00C8AF;
+            --kv-turquoise-light: #CCF4EF;
+            --kv-violet: #CB68FF;
+
+            --theme-primary: #0070F4;
+            --theme-dark: #005AC0;
+            --theme-accent: #00C8AF;
+            --theme-light: #EBF5FF;
+            --theme-soft: #F4F9FF;
+            --theme-border: #BFDBFE;
+
+            --gradient-dark: linear-gradient(135deg, #002957 0%, #00418C 52%, #005AC0 100%);
+            --gradient-kv-blue: linear-gradient(135deg, #0070F4 0%, #3AE3FF 100%);
+            --gradient-kv-green: linear-gradient(135deg, #00B63E 0%, #5BE92A 100%);
+            --gradient-kv-orange: linear-gradient(135deg, #FFAB3A 0%, #FF8A00 100%);
+            --gradient-kv-coral: linear-gradient(135deg, #FF5564 0%, #FF8A95 100%);
+
+            --shadow-card: 0 14px 32px -8px rgba(0, 41, 87, 0.08);
+            --shadow-dark: 0 20px 48px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        html, body {
+            margin: 0; padding: 0; width: 100vw; height: 100vh;
+            overflow: hidden; background: #002957;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--kv-navy);
+            user-select: text;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, p, span, div, table, td, th, li { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .balance-text { text-wrap: balance; letter-spacing: -0.018em; }
+        p, li, .pretty-text { text-wrap: pretty; }
+
+        #progressBar {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, var(--kv-primary-blue), var(--kv-turquoise), var(--kv-orange));
+            transition: width 0.35s ease; z-index: 1000; width: 5%;
+        }
+
+        #video-stage {
+            position: fixed; inset: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 10% 15%, rgba(0, 112, 244, 0.07) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 85%, rgba(0, 200, 175, 0.07) 0%, transparent 45%),
+                        linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            overflow: hidden;
+        }
+        .tech-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(0, 41, 87, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 41, 87, 0.03) 1px, transparent 1px);
+            background-size: 38px 38px; pointer-events: none; z-index: 1;
+        }
+
+        /* ---------- Scene Transitions ---------- */
+        @keyframes wipeDownActive { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes wipeUpPrevious { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
+
+        .scene {
+            position: absolute; inset: 0;
+            padding: 1.6rem 3.5rem 3.5rem 3.5rem;
+            display: none !important;
+            flex-direction: column; align-items: center; justify-content: flex-start;
+            background: radial-gradient(circle at 10% 15%, rgba(0, 112, 244, 0.07) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 85%, rgba(0, 200, 175, 0.07) 0%, transparent 45%),
+                        linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            z-index: 10;
+        }
+        .scene.scene-dark { background: var(--gradient-dark) !important; color: #ffffff; }
+        .scene.previous { display: flex !important; z-index: 15; animation: wipeUpPrevious 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+        .scene.active { display: flex !important; z-index: 20; animation: wipeDownActive 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+        .scene.no-wipe { animation: none !important; }
+
+        /* ---------- Staggered Animations ---------- */
+        .scene.active .pop { animation: popIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; animation-delay: var(--d, 0s); }
+        .scene.active .up { animation: fadeUp 0.55s ease-out both; animation-delay: var(--d, 0s); }
+        .scene.active .reveal { animation: revealRight 1s ease-out both; animation-delay: var(--d, 0s); }
+        .float { animation: floatY 3.5s ease-in-out infinite; animation-delay: var(--f, 0s); }
+        .pulse { animation: pulseScale 2.2s ease-in-out infinite; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.65); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @keyframes revealRight { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes pulseScale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* ---------- Master Logo & Header ---------- */
+        .scene-logo { position: absolute; top: 1.8rem; right: 3.5rem; z-index: 30; display: flex; align-items: center; }
+        .scene-logo img { height: 34px; width: auto; }
+        .scene-dark .scene-logo { background: #FFFFFF; padding: 0.38rem 0.95rem; border-radius: 999px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+
+        .slide-inner {
+            width: 100%; max-width: 1360px; height: 100%;
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; z-index: 5;
+        }
+        .slide-header {
+            width: 100%; display: flex; flex-direction: column; align-items: flex-start;
+            justify-content: center; gap: 0.35rem; padding-right: 12rem; flex-shrink: 0;
+        }
+        .header-title-row { display: flex; align-items: center; gap: 0.85rem; }
+        .header-icon-box {
+            width: 44px; height: 44px; border-radius: 14px;
+            background: linear-gradient(135deg, var(--kv-primary-blue) 0%, var(--kv-ocean-blue) 100%);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 6px 14px -3px rgba(0, 112, 244, 0.3);
+        }
+        .section-badge {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.28rem 0.9rem; border-radius: 999px;
+            background: var(--theme-light); border: 1.5px solid var(--theme-border);
+            color: var(--theme-dark); font-weight: 700; font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .text-stage {
+            flex: 1; min-height: 0; width: 100%; padding: 0.65rem 0 0.25rem 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ---------- Card Archetypes ---------- */
+        .bento-card { background: #ffffff; border: 1.5px solid #DBEAFE; box-shadow: var(--shadow-card); border-radius: 24px; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-dark); backdrop-filter: blur(14px);
+            border-radius: 24px; color: #ffffff;
+        }
+        .toc-card {
+            padding: 1.25rem 1.2rem; border-radius: 20px;
+            display: flex; flex-direction: column; justify-content: flex-start;
+            position: relative; overflow: hidden; background: #ffffff;
+            border: 1.5px solid #DBEAFE;
+        }
+        .icon-chip {
+            width: 44px; height: 44px; border-radius: 14px; background: #ffffff;
+            display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+            box-shadow: 0 1px 3px rgba(0, 41, 87, 0.08); flex-shrink: 0;
+        }
+        .num-pill { padding: 0.2rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.72rem; color: #fff; letter-spacing: 0.02em; }
+
+        .tl-row { position: relative; display: grid; width: 100%; gap: 1rem; }
+        .tl-line { position: absolute; left: 8%; right: 8%; top: 28px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--kv-primary-blue), var(--kv-turquoise), var(--kv-orange)); z-index: 0; }
+        .tl-item { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+        /* Navigation Controls */
+        .nav-btn {
+            position: fixed; top: 50%; transform: translateY(-50%);
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95); border: 1.5px solid #CBD5E1;
+            color: var(--kv-navy); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 9990; transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 41, 87, 0.1); opacity: 0.55;
+        }
+        .nav-btn:hover { opacity: 1; background: var(--kv-primary-blue); color: #fff; border-color: var(--kv-primary-blue); transform: translateY(-50%) scale(1.08); }
+        .nav-prev { left: 16px; }
+        .nav-next { right: 16px; }
+        .bottom-hud-bar { position: fixed; bottom: 16px; right: 28px; display: flex; align-items: center; gap: 9px; z-index: 9990; }
+        .hud-pill-btn {
+            background: rgba(255, 255, 255, 0.95); border: 1.5px solid #CBD5E1; color: var(--kv-navy);
+            height: 34px; padding: 0 14px; border-radius: 999px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 41, 87, 0.08);
+        }
+        .hud-pill-btn:hover { background: var(--kv-primary-blue); color: #fff; border-color: var(--kv-primary-blue); }
+        .slide-counter-pill {
+            background: rgba(255, 255, 255, 0.98); border: 1.5px solid #BFDBFE; color: var(--kv-ocean-blue);
+            height: 34px; padding: 0 16px; border-radius: 999px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 800; box-shadow: 0 2px 8px rgba(0, 112, 244, 0.1);
+        }
+
+        /* Native 16:9 PDF Print */
+        @media print {
+            @page { size: 1280px 720px; margin: 0mm !important; }
+            * {
+                animation: none !important; transition: none !important;
+                opacity: 1 !important; visibility: visible !important;
+                transform: none !important; clip-path: none !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            html, body { width: 1280px !important; height: 720px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+            #progressBar, .nav-btn, .bottom-hud-bar, .tech-grid { display: none !important; }
+            #video-stage { position: static !important; width: 1280px !important; height: auto !important; }
+            .scene.scene-content {
+                position: relative !important; inset: auto !important;
+                width: 1280px !important; height: 720px !important;
+                margin: 0 !important; padding: 1.6rem 3.2rem 2rem 3.2rem !important;
+                display: flex !important; page-break-after: always !important; break-after: page !important;
+            }
+            .scene.scene-content:last-of-type { page-break-after: avoid !important; break-after: avoid !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<button class="nav-btn nav-prev" onclick="prevSlide(event)" title="Slide trước (Mũi tên Trái / Backspace)">
+    <i class="fa-solid fa-chevron-left"></i>
+</button>
+<button class="nav-btn nav-next" onclick="nextSlide(event)" title="Slide tiếp (Mũi tên Phải / Space)">
+    <i class="fa-solid fa-chevron-right"></i>
+</button>
+
+<div class="bottom-hud-bar">
+    <button class="hud-pill-btn" onclick="window.print()" title="Xuất PDF chuẩn 16:9 (Phím P)">
+        <i class="fa-solid fa-file-pdf text-rose-600"></i>
+        <span>Xuất PDF (P)</span>
+    </button>
+    <button class="hud-pill-btn" onclick="toggleFullScreen()" title="Toàn màn hình (Phím F)">
+        <i class="fa-solid fa-expand text-blue-600"></i>
+        <span>Fullscreen (F)</span>
+    </button>
+    <div id="slide-counter" class="slide-counter-pill">01 / 29</div>
+</div>
+
+<div id="video-stage">
+    <div class="tech-grid"></div>
+
+    <!-- ================= SLIDE 1: BÌA ================= -->
+    <section class="scene scene-content scene-dark active no-wipe" data-scene="1">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner justify-center items-center">
+            <div class="text-stage">
+                <div class="w-full max-w-[1300px] grid grid-cols-12 gap-8 items-center">
+                    <div class="col-span-6 flex flex-col items-start text-left gap-4">
+                        <span class="section-badge bg-white/10 border-white/20 text-cyan-300 up" style="--d:.05s">
+                            <i class="fa-solid fa-graduation-cap"></i> Chương trình đào tạo sản phẩm
+                        </span>
+                        <h1 class="text-4xl lg:text-5xl font-black text-white leading-[1.12] up" style="--d:.15s">
+                            ĐÀO TẠO SẢN PHẨM<br>
+                            <span style="color: var(--kv-orange);">KẾ TOÁN 01</span>
+                        </h1>
+                        <p class="text-base text-white/80 font-normal leading-relaxed max-w-lg up" style="--d:.25s">
+                            Bối cảnh pháp lý Thuế - Kế toán - HĐĐT.<br>
+                            Giải pháp đồng hành cùng KiotViet cùng các Hộ kinh doanh.
+                        </p>
+                        <div class="flex items-center gap-2.5 mt-2 up" style="--d:.35s">
+                            <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/90 text-xs font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-book text-cyan-300"></i> Thuế &amp; Sổ kế toán HKD
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-2" style="background: var(--kv-primary-green); color: #ffffff;">
+                                <i class="fa-solid fa-shield-halved"></i> Chuẩn HĐĐT 2026
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-span-6 grid grid-cols-2 gap-3.5">
+                        <div class="glass-card p-4 flex flex-col justify-between up" style="--d:.2s;">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background: rgba(0, 112, 244, 0.25); color: #3AE3FF; border: 1px solid rgba(58, 227, 255, 0.35);"><i class="fa-solid fa-file-signature"></i></div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200">Pháp lý</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-1">Kê khai Thuế</h4>
+                            <p class="text-[11px] text-white/70 leading-relaxed">Mọi Hộ kinh doanh bắt buộc kê khai thuế theo biểu mẫu của Cơ quan Thuế.</p>
+                        </div>
+                        <div class="glass-card p-4 flex flex-col justify-between up" style="--d:.3s;">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background: rgba(0, 200, 175, 0.25); color: #00C8AF; border: 1px solid rgba(0, 200, 175, 0.35);"><i class="fa-solid fa-book-open"></i></div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-400/15 text-teal-200">Kế toán</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-1">Sổ kế toán tự động</h4>
+                            <p class="text-[11px] text-white/70 leading-relaxed">Tự động lập Sổ kế toán &amp; Tờ khai thuế từ dữ liệu bán hàng hằng ngày.</p>
+                        </div>
+                        <div class="glass-card p-4 flex flex-col justify-between up" style="--d:.4s;">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background: rgba(255, 171, 58, 0.25); color: #FFAB3A; border: 1px solid rgba(255, 171, 58, 0.35);"><i class="fa-solid fa-receipt"></i></div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200">HĐĐT</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-1">Hóa đơn điện tử</h4>
+                            <p class="text-[11px] text-white/70 leading-relaxed">Quy trình 06 bước thiết lập &amp; phát hành HĐĐT khởi tạo từ máy tính tiền.</p>
+                        </div>
+                        <div class="glass-card p-4 flex flex-col justify-between up" style="--d:.5s;">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background: rgba(0, 182, 62, 0.25); color: #5BE92A; border: 1px solid rgba(91, 233, 42, 0.35);"><i class="fa-solid fa-handshake-angle"></i></div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200">Đồng hành</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-1">Chính sách đồng hành</h4>
+                            <p class="text-[11px] text-white/70 leading-relaxed">Tặng HĐĐT &amp; Chữ ký số từ xa — khách hàng an tâm tuân thủ pháp luật.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 2: THÔNG ĐIỆP ĐỒNG HÀNH ================= -->
+    <section class="scene scene-content scene-dark" data-scene="2">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner justify-center items-center">
+            <div class="text-stage">
+                <div class="glass-card w-full max-w-[1000px] py-12 px-12 flex flex-col items-center text-center up" style="--d:.1s">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl shadow-lg mb-5 pop float" style="--d:.2s; background: var(--gradient-kv-blue); color: #ffffff;">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-5 up" style="--d:.3s">
+                        <i class="fa-solid fa-quote-left mr-1.5"></i> Thông điệp đồng hành
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white leading-snug max-w-3xl balance-text up" style="--d:.4s">
+                        "KiotViet đồng hành cùng Hộ kinh doanh tuân thủ đúng các quy định mới nhất của pháp luật về
+                        <span style="color: var(--kv-orange);">Thuế - Kế toán - Hóa đơn điện tử</span>."
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 3: CAM KẾT TỪ TEAM ĐÀO TẠO ================= -->
+    <section class="scene scene-content" data-scene="3">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-medal"></i> Cam kết đào tạo</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-people-group"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">CAM KẾT TỪ TEAM ĐÀO TẠO</h1>
+                </div>
+                <p class="text-sm text-slate-500 font-medium up" style="--d:.12s">Hỗ trợ học viên thực hành toàn diện tại lớp</p>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-8 grid grid-cols-3 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">CAM KẾT 01</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-file-excel"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Dữ liệu mẫu chuẩn</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Cung cấp đầy đủ dữ liệu mẫu bằng bảng tính Excel để thực hành ngay.</p>
+                    </div>
+                    <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.28s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-turquoise);">CAM KẾT 02</span>
+                            <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-user-shield"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Tài khoản trải nghiệm thực tế</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Cấp tài khoản thử nghiệm tích hợp sẵn Chữ ký số và Hóa đơn mẫu.</p>
+                    </div>
+                    <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.41s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-green);">CAM KẾT 03</span>
+                            <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-laptop-code"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Thực hành tại chỗ</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Đảm bảo học viên có thể thực hành các thao tác ngay tại buổi học.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 4: ĐIỂM DANH & KHẢO SÁT ĐẦU GIỜ ================= -->
+    <section class="scene scene-content" data-scene="4">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-qrcode"></i> Mở đầu buổi học</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">ĐIỂM DANH &amp; KHẢO SÁT ĐẦU GIỜ</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1240px] p-7 grid grid-cols-12 gap-7 items-center">
+                    <div class="col-span-5 p-6 rounded-3xl bg-blue-50/60 border border-blue-200 flex flex-col items-center gap-4 up" style="--d:.15s">
+                        <img src="https://i.postimg.cc/GmS5SsnQ/2026-Dec-04-Dao-tao-Hoa-don-dien-tu.png" alt="QR Code" class="w-60 h-60 object-contain rounded-2xl shadow-md border-4 border-white bg-white">
+                        <p class="text-xs font-semibold text-blue-900 text-center"><i class="fa-solid fa-mobile-screen-button text-blue-600 mr-1.5"></i>Vui lòng sử dụng điện thoại quét mã QR và dành 2 phút hoàn thiện phiếu đính kèm</p>
+                    </div>
+                    <div class="col-span-7 flex flex-col gap-5">
+                        <div class="toc-card bg-blue-50/60 border-blue-200 flex-row items-start gap-4 up" style="--d:.28s">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-chart-line"></i></div>
+                            <div>
+                                <span class="num-pill" style="background: var(--kv-primary-blue);">NỘI DUNG 01</span>
+                                <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1">Mức độ tự tin</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">Đánh giá mức độ tự tin khi tư vấn giải pháp Thuế và Kế toán cho khách hàng ở thời điểm hiện tại.</p>
+                            </div>
+                        </div>
+                        <div class="toc-card bg-rose-50/60 border-rose-200 flex-row items-start gap-4 up" style="--d:.41s">
+                            <div class="icon-chip text-rose-600 border border-rose-100"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div>
+                                <span class="num-pill" style="background: var(--kv-coral);">NỘI DUNG 02</span>
+                                <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1">Khó khăn, vướng mắc</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">Liệt kê những rào cản hoặc câu hỏi khó nhất bạn đang gặp phải khi triển khai ngoài thị trường.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 5: NỘI DUNG CHƯƠNG TRÌNH ================= -->
+    <section class="scene scene-content" data-scene="5">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-route"></i> Agenda</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-list-ol"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">NỘI DUNG CHƯƠNG TRÌNH</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 flex flex-col gap-6">
+                    <div class="tl-row" style="grid-template-columns: repeat(5, 1fr);">
+                        <div class="tl-line reveal" style="--d:.15s"></div>
+                        <div class="tl-item pop" style="--d:.2s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-primary-blue);"><i class="fa-solid fa-scale-balanced"></i></div></div>
+                        <div class="tl-item pop" style="--d:.3s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-turquoise);"><i class="fa-solid fa-file-invoice"></i></div></div>
+                        <div class="tl-item pop" style="--d:.4s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-ocean-blue);"><i class="fa-solid fa-receipt"></i></div></div>
+                        <div class="tl-item pop" style="--d:.5s"><div class="w-14 h-14 rounded-full text-slate-900 flex items-center justify-center text-lg shadow-md" style="background: var(--kv-orange);"><i class="fa-solid fa-store"></i></div></div>
+                        <div class="tl-item pop" style="--d:.6s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-primary-green);"><i class="fa-solid fa-award"></i></div></div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-4">
+                        <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.25s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-primary-blue);">PHẦN 01</span>
+                            <p class="text-sm font-bold text-slate-900 leading-snug">Bối cảnh pháp lý &amp; Định vị giải pháp KiotViet.</p>
+                        </div>
+                        <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.35s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-turquoise);">PHẦN 02</span>
+                            <p class="text-sm font-bold text-slate-900 leading-snug">Thiết lập Hồ sơ khai thuế thông minh.</p>
+                        </div>
+                        <div class="toc-card bg-indigo-50/60 border-indigo-200 up" style="--d:.45s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-ocean-blue);">PHẦN 03</span>
+                            <p class="text-sm font-bold text-slate-900 leading-snug">Quy trình thiết lập Hóa đơn điện tử.</p>
+                        </div>
+                        <div class="toc-card bg-amber-50/60 border-amber-200 up" style="--d:.55s">
+                            <span class="num-pill self-start mb-3 !text-slate-900" style="background: var(--kv-orange);">PHẦN 04</span>
+                            <p class="text-sm font-bold text-slate-900 leading-snug">Quy trình vận hành thực tế tại cửa hàng.</p>
+                        </div>
+                        <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.65s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-primary-green);">PHẦN 05</span>
+                            <p class="text-sm font-bold text-slate-900 leading-snug">Đánh giá kết quả đào tạo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 6: BỐI CẢNH PHÁP LÝ ================= -->
+    <section class="scene scene-content" data-scene="6">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-scale-balanced"></i> Phần 01 &bull; Bối cảnh pháp lý</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-gavel"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BỐI CẢNH PHÁP LÝ (KÊ KHAI &amp; SỔ SÁCH 2026)</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1240px] p-8 grid grid-cols-2 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">QUY ĐỊNH 01</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-file-signature"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Quy định Kê khai Thuế</h3>
+                        <p class="text-base text-slate-600 leading-relaxed">Mọi Hộ kinh doanh <strong class="text-blue-700">bắt buộc</strong> phải kê khai thuế theo biểu mẫu của Cơ quan Thuế (bất kể doanh thu cao hay thấp, có thuộc diện đóng thuế hay không).</p>
+                    </div>
+                    <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.3s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-turquoise);">QUY ĐỊNH 02</span>
+                            <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-book-journal-whills"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Quy định Sổ Kế Toán</h3>
+                        <p class="text-base text-slate-600 leading-relaxed">Mọi Hộ kinh doanh <strong class="text-teal-700">bắt buộc</strong> phải lập và lưu trữ Sổ kế toán theo đúng biểu mẫu quy định của Bộ Tài chính.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 7: GIẢI PHÁP SỔ KẾ TOÁN KIOTVIET ================= -->
+    <section class="scene scene-content" data-scene="7">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-gem"></i> Phần 01 &bull; Định vị giải pháp</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-book-open"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">GIẢI PHÁP SỔ KẾ TOÁN KIOTVIET</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-8 grid grid-cols-3 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">GIÁ TRỊ 01</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-robot"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Tự động hóa hoàn toàn</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Tự động lấy dữ liệu bán hàng hằng ngày tại quầy để lập Sổ kế toán chuẩn chỉnh.</p>
+                    </div>
+                    <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.28s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-green);">GIÁ TRỊ 02</span>
+                            <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Lập tờ khai thuế tự động</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Tự động khởi tạo và điền dữ liệu Tờ khai thuế tương ứng chuẩn quy định Pháp luật.</p>
+                    </div>
+                    <div class="toc-card bg-amber-50/60 border-amber-200 up" style="--d:.41s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill !text-slate-900" style="background: var(--kv-orange);">GIÁ TRỊ 03</span>
+                            <div class="icon-chip text-amber-600 border border-amber-100"><i class="fa-solid fa-gift"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Miễn phí tích hợp</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Cung cấp hoàn toàn <strong class="text-amber-700">MIỄN PHÍ</strong>, tích hợp sẵn trong phần mềm quản lý bán hàng KiotViet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 8: QUY ĐỊNH HĐĐT 2026 ================= -->
+    <section class="scene scene-content" data-scene="8">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-scale-balanced"></i> Phần 01 &bull; Bối cảnh pháp lý</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-receipt"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">QUY ĐỊNH HÓA ĐƠN ĐIỆN TỬ 2026</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1240px] p-8 grid grid-cols-2 gap-6 items-stretch">
+                    <div class="toc-card bg-slate-50 border-slate-200 items-center text-center up" style="--d:.15s">
+                        <div class="w-16 h-16 rounded-2xl bg-white text-slate-500 flex items-center justify-center text-2xl shadow-sm border border-slate-200 mb-4"><i class="fa-solid fa-arrow-down"></i></div>
+                        <span class="num-pill bg-slate-500 mb-3">KHÔNG BẮT BUỘC</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Dưới 1 tỷ đồng/năm</h3>
+                        <p class="text-base text-slate-600 leading-relaxed mb-4">Không bắt buộc dùng hóa đơn điện tử.</p>
+                        <div class="mt-auto w-full p-3 rounded-xl bg-blue-50 border border-blue-200 text-sm italic text-blue-700">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Nếu khách hàng có nhu cầu, hệ thống vẫn hỗ trợ đăng ký và sử dụng bình thường.
+                        </div>
+                    </div>
+                    <div class="toc-card bg-rose-50/60 border-rose-300 items-center text-center up" style="--d:.3s">
+                        <div class="absolute top-0 right-0 text-white text-xs font-bold px-4 py-1.5 rounded-bl-2xl" style="background: var(--kv-coral);">BẮT BUỘC</div>
+                        <div class="w-16 h-16 rounded-2xl text-white flex items-center justify-center text-2xl shadow-md mb-4 pulse" style="background: var(--gradient-kv-coral);"><i class="fa-solid fa-arrow-up"></i></div>
+                        <span class="num-pill mb-3" style="background: var(--kv-coral);">BẮT BUỘC ÁP DỤNG</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Trên 1 tỷ đồng/năm</h3>
+                        <p class="text-base text-slate-600 leading-relaxed">Bắt buộc phải sử dụng <strong class="text-rose-700">hóa đơn điện tử khởi tạo từ máy tính tiền</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 9: CHÍNH SÁCH ĐỒNG HÀNH ================= -->
+    <section class="scene scene-content" data-scene="9">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-gift"></i> Phần 01 &bull; Chính sách</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-handshake"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">CHÍNH SÁCH ĐỒNG HÀNH CÙNG KHÁCH HÀNG</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-8 grid grid-cols-3 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">ƯU ĐÃI 01</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-file-lines"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Tặng Hóa đơn điện tử</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Tặng miễn phí số lượng hóa đơn điện tử tương ứng theo gói phần mềm bán hàng.</p>
+                    </div>
+                    <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.28s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-turquoise);">ƯU ĐÃI 02</span>
+                            <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-signature"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Tặng Chữ ký số từ xa</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Miễn phí Chữ ký số từ xa (SmartCA) trong suốt thời gian sử dụng phần mềm.</p>
+                    </div>
+                    <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.41s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-green);">ƯU ĐÃI 03</span>
+                            <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-shield-halved"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Tuân thủ an tâm</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Khách hàng hoàn toàn an tâm tuân thủ pháp luật mà không lo phát sinh chi phí nhỏ lẻ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 10: CÂU HỎI ÔN TẬP NHANH ================= -->
+    <section class="scene scene-content scene-dark" data-scene="10">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner justify-center items-center">
+            <div class="text-stage">
+                <div class="glass-card w-full max-w-[1080px] py-10 px-10 flex flex-col items-center text-center up" style="--d:.1s">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl shadow-lg mb-5 pop float" style="--d:.2s; background: var(--gradient-kv-orange); color: #002957;">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-4 up" style="--d:.3s">
+                        <i class="fa-solid fa-comments mr-1.5"></i> Câu hỏi ôn tập nhanh &bull; Gõ đáp án của bạn vào khung Chat
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white leading-snug max-w-3xl balance-text mb-8 up" style="--d:.4s">
+                        "Theo quy định hiện hành, Hộ kinh doanh có doanh thu
+                        <span style="color: var(--kv-orange);">980 triệu đồng/năm</span>
+                        phải làm gì để tuân thủ quy định pháp lý?"
+                    </h2>
+                    <div class="grid grid-cols-2 gap-5 w-full pt-6 border-t border-white/10">
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/15 flex items-center gap-4 text-left up" style="--d:.5s">
+                            <span class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xl shrink-0" style="background: var(--gradient-kv-blue); color: #fff;">A</span>
+                            <p class="text-base font-semibold text-white/90">Bắt buộc phải dùng hóa đơn điện tử khởi tạo từ máy tính tiền.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/15 flex items-center gap-4 text-left up" style="--d:.6s">
+                            <span class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xl shrink-0" style="background: var(--gradient-kv-green); color: #fff;">B</span>
+                            <p class="text-base font-semibold text-white/90">Có thể dùng hóa đơn điện tử nhưng không bắt buộc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 11: BẢN CHẤT THIẾT LẬP HỒ SƠ KHAI THUẾ ================= -->
+    <section class="scene scene-content" data-scene="11">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-file-invoice"></i> Phần 02 &bull; Hồ sơ khai thuế</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BẢN CHẤT THIẾT LẬP HỒ SƠ KHAI THUẾ</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1240px] p-8 grid grid-cols-12 gap-5 items-stretch">
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">KHÁCH HÀNG</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-regular fa-circle-check"></i></div>
+                        </div>
+                        <p class="text-lg font-medium text-slate-800 leading-relaxed">Khách hàng <span class="font-bold text-blue-700">không cần hiểu biết sâu</span> về các nghiệp vụ kế toán phức tạp.</p>
+                        <p class="mt-auto pt-4 text-sm text-slate-500"><i class="fa-solid fa-keyboard mr-1.5 text-blue-500"></i>Chỉ cần cung cấp dữ liệu đầu vào cơ bản</p>
+                    </div>
+                    <div class="col-span-2 flex items-center justify-center pop" style="--d:.3s">
+                        <div class="w-16 h-16 rounded-full text-white flex items-center justify-center text-2xl shadow-lg" style="background: var(--gradient-kv-blue);"><i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                    <div class="col-span-5 toc-card bg-teal-50/60 border-teal-200 up" style="--d:.4s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-turquoise);">HỆ THỐNG</span>
+                            <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        </div>
+                        <p class="text-lg font-medium text-slate-800 leading-relaxed">Hệ thống <span class="font-bold text-teal-700">tự động xử lý và xuất ra</span> bộ sổ sách, tờ khai tương ứng theo đúng quy định.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 12: BA NHÓM THÔNG TIN ĐẦU VÀO ================= -->
+    <section class="scene scene-content" data-scene="12">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-file-invoice"></i> Phần 02 &bull; Dữ liệu đầu vào (Input)</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-right-to-bracket"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BA NHÓM THÔNG TIN ĐẦU VÀO</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-8 grid grid-cols-3 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">NHÓM 01</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-store"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Thông tin cửa hàng</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Mã số thuế, Tên cửa hàng, Mã ĐĐKD.</p>
+                        <div class="mt-auto p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Bắt buộc điền chính xác 100% theo ĐKKD
+                        </div>
+                    </div>
+                    <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.28s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-turquoise);">NHÓM 02</span>
+                            <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-tags"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Ngành hàng kinh doanh</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Khai báo chính xác ngành hàng thực tế đang kinh doanh để áp dụng tỷ lệ thuế đúng.</p>
+                    </div>
+                    <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.41s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-green);">NHÓM 03</span>
+                            <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-sack-dollar"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Doanh thu năm</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Nhập mức doanh thu ước tính trong năm để phân loại nhóm thuế.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 13: HỆ THỐNG TỰ ĐỘNG ĐẦU RA ================= -->
+    <section class="scene scene-content" data-scene="13">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-file-invoice"></i> Phần 02 &bull; Kết quả đầu ra (Output)</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-gears"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">HỆ THỐNG TỰ ĐỘNG ĐẦU RA</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 flex flex-col gap-6">
+                    <div class="tl-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="tl-line reveal" style="--d:.15s"></div>
+                        <div class="tl-item pop" style="--d:.2s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-xl font-black shadow-md" style="background: var(--kv-primary-blue);">1</div></div>
+                        <div class="tl-item pop" style="--d:.35s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-xl font-black shadow-md" style="background: var(--kv-turquoise);">2</div></div>
+                        <div class="tl-item pop" style="--d:.5s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-xl font-black shadow-md" style="background: var(--kv-primary-green);">3</div></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.25s">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="num-pill" style="background: var(--kv-primary-blue);">ĐẦU RA 01</span>
+                                <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-layer-group"></i></div>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Xác định Nhóm thuế</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Tự động xác định nhóm thuế tương ứng với ngành hàng của cửa hàng.</p>
+                        </div>
+                        <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.38s">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="num-pill" style="background: var(--kv-turquoise);">ĐẦU RA 02</span>
+                                <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-book"></i></div>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Khởi tạo Sổ kế toán</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Tự động tạo đúng loại Sổ kế toán theo mẫu quy định của pháp luật (biểu mẫu S1a, S2a...).</p>
+                        </div>
+                        <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.51s">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="num-pill" style="background: var(--kv-primary-green);">ĐẦU RA 03</span>
+                                <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-file-circle-check"></i></div>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Thiết lập Tờ khai thuế chuẩn</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Tạo sẵn Tờ khai thuế để sẵn sàng đồng bộ dữ liệu từ hoạt động bán hàng hằng ngày.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 14: KỊCH BẢN THỰC HÀNH ================= -->
+    <section class="scene scene-content" data-scene="14">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-laptop-code"></i> Phần 02 &bull; Thực hành</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-stopwatch"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">KỊCH BẢN THỰC HÀNH (10 PHÚT)</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-4 gap-5 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">BƯỚC 01</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-file-import"></i></div>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed mb-2">Tạo tài khoản dùng thử mới</p>
+                        <p class="text-sm text-slate-600 leading-relaxed"><i class="fa-solid fa-arrow-right text-blue-500 mr-1.5"></i>Nhập dữ liệu từ tập tin Excel mẫu lên hệ thống.</p>
+                    </div>
+                    <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.28s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-turquoise);">BƯỚC 02</span>
+                            <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-sliders"></i></div>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed mb-2">Thiết lập Hồ sơ khai thuế Nhóm 1 (Miễn thuế)</p>
+                        <p class="text-sm text-slate-600 leading-relaxed"><i class="fa-solid fa-arrow-right text-teal-500 mr-1.5"></i>Kiểm tra Sổ kế toán được tự động tạo.</p>
+                    </div>
+                    <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.41s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-green);">BƯỚC 03</span>
+                            <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-cash-register"></i></div>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed mb-2">Thực hiện bán thử 1 đơn hàng</p>
+                        <p class="text-sm text-slate-600 leading-relaxed"><i class="fa-solid fa-arrow-right text-emerald-500 mr-1.5"></i>Kiểm tra doanh thu tự động cập nhật lên Sổ và Tờ khai.</p>
+                    </div>
+                    <div class="toc-card bg-amber-50/60 border-amber-200 up" style="--d:.54s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill !text-slate-900" style="background: var(--kv-orange);">BƯỚC 04</span>
+                            <div class="icon-chip text-amber-600 border border-amber-100"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 leading-relaxed mb-2">Thay đổi thiết lập sang Nhóm 2</p>
+                        <p class="text-sm text-slate-600 leading-relaxed"><i class="fa-solid fa-arrow-right text-amber-500 mr-1.5"></i>Xem hệ thống tự động cập nhật bộ Sổ và Tờ khai mới.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 15: QUY TRÌNH THIẾT LẬP HĐĐT 6 BƯỚC ================= -->
+    <section class="scene scene-content" data-scene="15">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Phần 03 &bull; Hóa đơn điện tử</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">QUY TRÌNH THIẾT LẬP HÓA ĐƠN ĐIỆN TỬ</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-3 gap-5">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 flex-row items-center gap-4 up" style="--d:.1s">
+                        <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-signature"></i></div>
+                        <div><span class="num-pill" style="background: var(--kv-primary-blue);">BƯỚC 01</span><h3 class="text-base font-bold text-slate-900 mt-1.5">Đăng ký Chữ ký số từ xa.</h3></div>
+                    </div>
+                    <div class="toc-card bg-teal-50/60 border-teal-200 flex-row items-center gap-4 up" style="--d:.18s">
+                        <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-percent"></i></div>
+                        <div><span class="num-pill" style="background: var(--kv-turquoise);">BƯỚC 02</span><h3 class="text-base font-bold text-slate-900 mt-1.5">Thiết lập Thuế GTGT trên KiotViet.</h3></div>
+                    </div>
+                    <div class="toc-card bg-indigo-50/60 border-indigo-200 flex-row items-center gap-4 up" style="--d:.26s">
+                        <div class="icon-chip text-indigo-600 border border-indigo-100"><i class="fa-solid fa-power-off"></i></div>
+                        <div><span class="num-pill" style="background: var(--kv-ocean-blue);">BƯỚC 03</span><h3 class="text-base font-bold text-slate-900 mt-1.5">Kích hoạt phân hệ hóa đơn KiotViet.</h3></div>
+                    </div>
+                    <div class="toc-card bg-amber-50/60 border-amber-200 flex-row items-center gap-4 up" style="--d:.34s">
+                        <div class="icon-chip text-amber-600 border border-amber-100"><i class="fa-solid fa-file-pen"></i></div>
+                        <div><span class="num-pill !text-slate-900" style="background: var(--kv-orange);">BƯỚC 04</span><h3 class="text-base font-bold text-slate-900 mt-1.5">Lập &amp; nộp Tờ khai 01/ĐKTĐ.</h3></div>
+                    </div>
+                    <div class="toc-card bg-rose-50/60 border-rose-200 flex-row items-center gap-4 up" style="--d:.42s">
+                        <div class="icon-chip text-rose-600 border border-rose-100"><i class="fa-solid fa-palette"></i></div>
+                        <div><span class="num-pill" style="background: var(--kv-coral);">BƯỚC 05</span><h3 class="text-base font-bold text-slate-900 mt-1.5">Thiết lập Mẫu hiển thị Hóa đơn.</h3></div>
+                    </div>
+                    <div class="toc-card bg-emerald-50/60 border-emerald-200 flex-row items-center gap-4 up" style="--d:.5s">
+                        <div class="icon-chip text-emerald-600 border border-emerald-100"><i class="fa-solid fa-link"></i></div>
+                        <div><span class="num-pill" style="background: var(--kv-primary-green);">BƯỚC 06</span><h3 class="text-base font-bold text-slate-900 mt-1.5">Kết nối HĐĐT với phần mềm bán hàng.</h3></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 16: BƯỚC 1 – CHỮ KÝ SỐ TỪ XA ================= -->
+    <section class="scene scene-content" data-scene="16">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Quy trình HĐĐT &bull; Bước 1/6</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-signature"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BƯỚC 1: ĐĂNG KÝ CHỮ KÝ SỐ TỪ XA</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-12 gap-6 items-stretch">
+                    <div class="col-span-7 toc-card bg-amber-50/60 border-amber-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-amber-500 border border-amber-100"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Lưu ý cần nhớ</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span><strong>Chuẩn bị:</strong> Giấy chứng nhận ĐKKD, CCCD gắn chip, điện thoại hỗ trợ NFC.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Bắt buộc sử dụng <strong>Mã số thuế thật</strong> (không dùng tài khoản giả định).</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Sau khi đăng ký thành công qua App điện thoại: Bắt buộc lưu trữ <strong>UUID</strong>, <strong>Mật khẩu</strong> và <strong>Mã PIN</strong> tự đặt.</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.3s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-rose-200 flex items-center gap-3 mb-3">
+                            <i class="fa-brands fa-youtube text-2xl text-red-600"></i>
+                            <span class="text-sm font-bold text-slate-900">Xem Video hướng dẫn thao tác.</span>
+                        </div>
+                        <p class="text-xs italic text-slate-500 leading-relaxed">(Do bước này yêu cầu dữ liệu CCCD/MST thật và quy trình định danh khắt khe, không thực hiện trên tài khoản dùng thử).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 17: BƯỚC 2 – THUẾ GTGT ================= -->
+    <section class="scene scene-content" data-scene="17">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Quy trình HĐĐT &bull; Bước 2/6</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-percent"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BƯỚC 2: THIẾT LẬP THUẾ GIÁ TRỊ GIA TĂNG</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-12 gap-6 items-stretch">
+                    <div class="col-span-7 toc-card bg-amber-50/60 border-amber-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-amber-500 border border-amber-100"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Lưu ý cần nhớ</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Chọn phương pháp tính thuế: <strong>Thuế Trực tiếp</strong> (Tuyệt đối không chọn Thuế Khấu trừ).</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Thiết lập chính xác <strong>tỷ lệ tính thuế</strong> tương ứng cho từng nhóm mặt hàng.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Bắt buộc bật thiết lập <strong>"Nghị quyết Giảm thuế 204"</strong> để hóa đơn bán hàng hiển thị đúng quy định miễn giảm.</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.3s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-blue-200 flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-user-plus text-xl text-blue-600"></i>
+                            <span class="text-sm font-bold text-slate-900">Tài khoản dùng thử tự tạo.</span>
+                        </div>
+                        <p class="text-xs italic text-slate-500 leading-relaxed">(Học viên đăng nhập và tự thao tác bật cấu hình Thuế theo hướng dẫn).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 18: BƯỚC 3 – KÍCH HOẠT HÓA ĐƠN ================= -->
+    <section class="scene scene-content" data-scene="18">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Quy trình HĐĐT &bull; Bước 3/6</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-power-off"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BƯỚC 3: KÍCH HOẠT HÓA ĐƠN KIOTVIET</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-12 gap-6 items-stretch">
+                    <div class="col-span-7 toc-card bg-amber-50/60 border-amber-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-amber-500 border border-amber-100"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Lưu ý cần nhớ</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Thao tác kích hoạt được thực hiện trực tiếp <strong>ngay trên giao diện quản lý</strong> của phần mềm KiotViet.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Khách hàng <strong>không cần</strong> tạo thêm bất kỳ tài khoản quản trị riêng biệt nào ở bên ngoài.</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.3s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-blue-200 flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-user-plus text-xl text-blue-600"></i>
+                            <span class="text-sm font-bold text-slate-900">Tài khoản dùng thử tự tạo.</span>
+                        </div>
+                        <p class="text-xs italic text-slate-500 leading-relaxed">(Sử dụng Mã số thuế giả định để trải nghiệm trước giao diện và đi qua luồng kích hoạt).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 19: BƯỚC 4 – TỜ KHAI 01/ĐKTĐ ================= -->
+    <section class="scene scene-content" data-scene="19">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Quy trình HĐĐT &bull; Bước 4/6</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-file-pen"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BƯỚC 4: LẬP TỜ KHAI 01/ĐKTĐ</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-12 gap-6 items-stretch">
+                    <div class="col-span-7 toc-card bg-amber-50/60 border-amber-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-amber-500 border border-amber-100"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Lưu ý cần nhớ</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span><strong>Điều kiện:</strong> Đã hoàn thành đăng ký Chữ ký số thành công ở Bước 1.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Trên tờ khai: Chọn hình thức <strong>"Hóa đơn điện tử khởi tạo từ máy tính tiền"</strong>. Bỏ chọn các ô áp dụng mã/không mã khác nếu chỉ dùng mẫu cơ bản.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-exclamation text-rose-500 mt-1"></i><span><span class="text-rose-600 font-bold">Xác thực bắt buộc:</span> Sau khi nộp tờ khai, chủ hộ phải vào ứng dụng eTax Mobile quét sinh trắc học khuôn mặt <strong>trong vòng 24 giờ</strong> để CQT chấp nhận.</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.3s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-rose-200 flex items-center gap-3 mb-3">
+                            <i class="fa-brands fa-youtube text-2xl text-red-600"></i>
+                            <span class="text-sm font-bold text-slate-900">Xem Video hướng dẫn thao tác.</span>
+                        </div>
+                        <p class="text-xs italic text-slate-500 leading-relaxed">(Do yêu cầu ký duyệt thực tế và quét khuôn mặt trên ứng dụng Thuế).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 20: LƯU Ý CỐT LÕI – SINH TRẮC HỌC ================= -->
+    <section class="scene scene-content" data-scene="20">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up !bg-rose-50 !border-rose-200 !text-rose-700"><i class="fa-solid fa-triangle-exclamation"></i> Lưu ý cốt lõi sau khi nộp</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box" style="background: var(--gradient-kv-coral);"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">XÁC THỰC SINH TRẮC HỌC BẮT BUỘC</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1140px] p-8 border border-rose-300 bg-rose-50/40 up" style="--d:.15s">
+                    <div class="grid grid-cols-2 gap-5 mb-5">
+                        <div class="p-5 rounded-2xl bg-white border border-rose-200 flex items-center gap-4 up" style="--d:.25s">
+                            <span class="w-12 h-12 rounded-2xl text-white font-black text-lg flex items-center justify-center shrink-0" style="background: var(--kv-coral);">01</span>
+                            <p class="text-base text-slate-800 leading-relaxed">Chủ hộ kinh doanh phải đăng nhập vào ứng dụng <strong>eTax Mobile</strong>.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white border border-rose-200 flex items-center gap-4 up" style="--d:.35s">
+                            <span class="w-12 h-12 rounded-2xl text-white font-black text-lg flex items-center justify-center shrink-0" style="background: var(--kv-coral);">02</span>
+                            <p class="text-base text-slate-800 leading-relaxed">Thực hiện quét khuôn mặt để xác thực sinh trắc học <strong>trong vòng 24 giờ</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-rose-600 text-white flex items-center gap-4 shadow-md up" style="--d:.45s">
+                        <div class="w-12 h-12 rounded-2xl bg-white text-rose-600 flex items-center justify-center text-xl shrink-0 pulse"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <p class="text-lg font-bold">Nếu quá hạn 24 giờ không thực hiện, Tờ khai sẽ bị Cơ quan Thuế tự động từ chối!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 21: BƯỚC 5 – MẪU HÓA ĐƠN ================= -->
+    <section class="scene scene-content" data-scene="21">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Quy trình HĐĐT &bull; Bước 5/6</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-palette"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BƯỚC 5: THIẾT LẬP MẪU HÓA ĐƠN</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-12 gap-6 items-stretch">
+                    <div class="col-span-7 toc-card bg-amber-50/60 border-amber-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-amber-500 border border-amber-100"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Lưu ý cần nhớ</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Chọn loại mẫu hiển thị: <strong>"Hóa đơn bán hàng từ máy tính tiền"</strong> (phổ biến nhất) hoặc "Hóa đơn bán hàng".</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span><strong>Tuân thủ Nghị định 141:</strong> Ghi nhận và hiển thị rõ ràng thông tin chi nhánh hoặc địa điểm kinh doanh cụ thể trên mẫu hóa đơn.</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.3s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-teal-200 flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-users text-xl text-teal-600"></i>
+                            <span class="text-sm font-bold text-slate-900">Tài khoản dùng thử của LND.</span>
+                        </div>
+                        <p class="text-xs italic text-slate-500 leading-relaxed">(Học viên tự vào gian hàng demo của LND xem hóa đơn mẫu, xem Logo và xem trước giao diện bản in hóa đơn).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 22: BƯỚC 6 – KẾT NỐI HĐĐT ================= -->
+    <section class="scene scene-content" data-scene="22">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-receipt"></i> Quy trình HĐĐT &bull; Bước 6/6</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-link"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">BƯỚC 6: KẾT NỐI HĐĐT VỚI PHẦN MỀM BÁN HÀNG</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-12 gap-6 items-stretch">
+                    <div class="col-span-7 toc-card bg-amber-50/60 border-amber-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-amber-500 border border-amber-100"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Lưu ý cần nhớ</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Bắt buộc phải <strong>hoàn thành thiết lập mẫu hiển thị hóa đơn</strong> ở bước trước đó.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-amber-500 mt-1"></i><span>Hệ thống sẽ gửi <strong>mã OTP</strong> về SĐT đăng ký của chủ shop để xác thực bảo mật.</span></li>
+                            <li class="flex gap-2.5"><i class="fa-solid fa-screwdriver-wrench text-amber-500 mt-1"></i><span><em>Mẹo xử lý lỗi:</em> Nếu kết nối xong không tải được danh sách mẫu hóa đơn, hãy <strong>đăng xuất KiotViet và đăng nhập lại</strong>.</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-5 toc-card bg-blue-50/60 border-blue-200 up" style="--d:.3s">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-blue-200 flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-user-plus text-xl text-blue-600"></i>
+                            <span class="text-sm font-bold text-slate-900">Tài khoản dùng thử tự tạo.</span>
+                        </div>
+                        <p class="text-xs italic text-slate-500 leading-relaxed">(Học viên sử dụng tài khoản dùng thử tự tạo để lấy mã OTP và thiết lập kết nối).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 23: TÀI KHOẢN DÙNG THỬ (TỰ TẠO) ================= -->
+    <section class="scene scene-content" data-scene="23">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-store"></i> Phần 04 &bull; Tài khoản thực hành</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-user-plus"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">TÀI KHOẢN DÙNG THỬ (TỰ TẠO)</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1240px] p-8 grid grid-cols-2 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">MỤC ĐÍCH</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-bullseye"></i></div>
+                        </div>
+                        <p class="text-base text-slate-700 leading-relaxed">Dùng để thực hành thiết lập hồ sơ khai thuế ban đầu, xem Sổ kế toán, xem mẫu Tờ khai, trải nghiệm thiết lập giao diện HĐĐT <strong class="text-blue-700">(Sử dụng MST giả định)</strong>.</p>
+                    </div>
+                    <div class="toc-card bg-slate-50 border-slate-200 up" style="--d:.3s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill bg-slate-500">HẠN CHẾ</span>
+                            <div class="icon-chip text-slate-500 border border-slate-200"><i class="fa-solid fa-ban"></i></div>
+                        </div>
+                        <p class="text-base text-slate-700 leading-relaxed">Không thể đăng ký Chữ ký số thật và <strong>không có sẵn tài nguyên hóa đơn thật</strong> để thực hành thao tác bấm phát hành hóa đơn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 24: TÀI KHOẢN THỰC HÀNH CỦA LND ================= -->
+    <section class="scene scene-content" data-scene="24">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-store"></i> Phần 04 &bull; Tài khoản thực hành</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-users"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">TÀI KHOẢN THỰC HÀNH CỦA LND</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1240px] p-7 flex flex-col gap-5">
+                    <div class="p-6 rounded-2xl text-white grid grid-cols-3 gap-4 text-center up" style="--d:.15s; background: var(--gradient-dark);">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-white/60 font-semibold mb-1">Web</p>
+                            <p class="text-lg font-bold text-cyan-300">hrtrainingretail.kiotviet.vn</p>
+                        </div>
+                        <div class="border-x border-white/15">
+                            <p class="text-xs uppercase tracking-wider text-white/60 font-semibold mb-1">User</p>
+                            <p class="text-lg font-bold text-cyan-300">admin</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-white/60 font-semibold mb-1">Pass</p>
+                            <p class="text-lg font-bold text-cyan-300">KiotViet@2026</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-5">
+                        <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.28s">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-bullseye"></i></div>
+                                <h3 class="text-lg font-bold text-slate-900">Mục đích</h3>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Đã tích hợp sẵn CKS &amp; hóa đơn test. Bắt buộc dùng TK này để thực hành bấm phát hành và kiểm tra hóa đơn.</p>
+                        </div>
+                        <div class="toc-card bg-rose-50/60 border-rose-200 up" style="--d:.41s">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="icon-chip text-rose-600 border border-rose-100"><i class="fa-solid fa-lock"></i></div>
+                                <h3 class="text-lg font-bold text-rose-800">Quy tắc bảo mật</h3>
+                            </div>
+                            <p class="text-sm text-rose-700 leading-relaxed"><strong>Tuyệt đối KHÔNG</strong> sử dụng tài khoản chung này để đăng nhập chéo sang các gian hàng tự tạo khác.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 25: PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ ================= -->
+    <section class="scene scene-content" data-scene="25">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-store"></i> Phần 04 &bull; Vận hành tại cửa hàng</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-paper-plane"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 grid grid-cols-2 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-blue-100">
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-store"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900">Trên Màn hình bán hàng</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-white text-blue-600 border border-blue-100 flex items-center justify-center shrink-0"><i class="fa-solid fa-toggle-on"></i></span><p class="text-sm text-slate-800">Bật cấu hình <strong>"Phát hành hóa đơn điện tử trực tiếp"</strong>.</p></div>
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-white text-teal-600 border border-teal-100 flex items-center justify-center shrink-0"><i class="fa-solid fa-cash-register"></i></span><p class="text-sm text-slate-800">Thu ngân thanh toán đơn hàng <strong>như bình thường</strong>.</p></div>
+                            <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-white text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0"><i class="fa-solid fa-qrcode"></i></span><p class="text-sm text-slate-800">Hệ thống tự động <strong>phát hành HĐĐT</strong> &amp; in bill chứa mã QR cho khách tra cứu.</p></div>
+                        </div>
+                        <div class="mt-auto pt-4">
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-800"><i class="fa-solid fa-star text-emerald-500 mr-2"></i>Thu ngân KHÔNG cần thay đổi thói quen bán hàng!</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-5">
+                        <div class="toc-card bg-amber-50/60 border-amber-200 flex-1 up" style="--d:.28s">
+                            <div class="flex items-center gap-3 mb-3 pb-3 border-b border-amber-100">
+                                <div class="icon-chip text-amber-600 border border-amber-100"><i class="fa-solid fa-laptop"></i></div>
+                                <h3 class="text-lg font-bold text-slate-900">Trên Màn hình quản lý</h3>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-800 mb-2">Phát hành Hóa đơn điện tử hàng loạt:</p>
+                            <p class="text-sm text-slate-700">Lọc HĐ <em class="text-slate-500">"Chưa phát hành"</em> <i class="fa-solid fa-arrow-right mx-2 text-amber-500"></i> Bấm <strong>Phát hành hàng loạt</strong>.</p>
+                        </div>
+                        <div class="toc-card bg-teal-50/60 border-teal-200 flex-1 up" style="--d:.41s">
+                            <div class="flex items-center gap-3 mb-3 pb-3 border-b border-teal-100">
+                                <div class="icon-chip text-teal-600 border border-teal-100"><i class="fa-solid fa-desktop"></i></div>
+                                <h3 class="text-lg font-bold text-slate-900">Phương pháp demo trải nghiệm</h3>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-users text-teal-600"></i>Sử dụng tài khoản thực hành của LND.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 26: QUẢN LÝ DỮ LIỆU CUỐI NGÀY ================= -->
+    <section class="scene scene-content" data-scene="26">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-store"></i> Phần 04 &bull; Dành cho chủ shop/Quản lý</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">QUẢN LÝ DỮ LIỆU CUỐI NGÀY</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-8 grid grid-cols-3 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-primary-blue);">THAO TÁC</span>
+                            <div class="icon-chip text-blue-600 border border-blue-100"><i class="fa-solid fa-paper-plane"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Truyền dữ liệu lên Cơ quan Thuế</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">Lọc HĐ <em class="text-slate-500">"Chưa gửi CQT"</em> <i class="fa-solid fa-arrow-right mx-1.5 text-blue-500"></i> Bấm <strong>Gửi CQT hàng loạt</strong>.</p>
+                    </div>
+                    <div class="toc-card bg-rose-50/60 border-rose-200 up" style="--d:.28s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill" style="background: var(--kv-coral);">PHÁP LÝ</span>
+                            <div class="icon-chip text-rose-600 border border-rose-100"><i class="fa-solid fa-gavel"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-rose-800 mb-2">Lưu ý pháp lý</h3>
+                        <p class="text-sm text-rose-700 leading-relaxed font-medium">Hóa đơn chỉ hợp lệ khi đã truyền lên và được Cơ quan Thuế <strong>chấp nhận thành công</strong>.</p>
+                    </div>
+                    <div class="toc-card bg-amber-50/60 border-amber-200 up" style="--d:.41s">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="num-pill !text-slate-900" style="background: var(--kv-orange);">THỰC HÀNH</span>
+                            <div class="icon-chip text-amber-600 border border-amber-100"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-900 mb-2">Lưu ý thực hành</h3>
+                        <p class="text-sm text-amber-900 leading-relaxed font-medium">Tính năng này xem tài liệu, <span class="text-rose-600 font-bold">không thể thực hành</span> với tài khoản demo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 27: 3 BƯỚC ĐẠT CHỨNG CHỈ ================= -->
+    <section class="scene scene-content" data-scene="27">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-award"></i> Phần 05 &bull; Đánh giá kết quả</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-certificate"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">3 BƯỚC ĐẠT CHỨNG CHỈ KHÓA HỌC</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-7 flex flex-col gap-6">
+                    <div class="tl-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="tl-line reveal" style="--d:.15s"></div>
+                        <div class="tl-item pop" style="--d:.2s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-primary-blue);"><i class="fa-solid fa-graduation-cap"></i></div></div>
+                        <div class="tl-item pop" style="--d:.35s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-turquoise);"><i class="fa-solid fa-dumbbell"></i></div></div>
+                        <div class="tl-item pop" style="--d:.5s"><div class="w-14 h-14 rounded-full text-white flex items-center justify-center text-lg shadow-md" style="background: var(--kv-primary-green);"><i class="fa-solid fa-list-check"></i></div></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="toc-card bg-blue-50/60 border-blue-200 up" style="--d:.25s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-primary-blue);">BƯỚC 01</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">Học đầy đủ bài giảng &amp; xem Video hướng dẫn trên hệ thống <strong class="text-blue-700">LMS KiotViet</strong>.</p>
+                        </div>
+                        <div class="toc-card bg-teal-50/60 border-teal-200 up" style="--d:.38s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-turquoise);">BƯỚC 02</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">Chủ động sử dụng tài khoản để <strong class="text-teal-700">rèn luyện lại</strong> quy trình thiết lập và xuất hóa đơn.</p>
+                        </div>
+                        <div class="toc-card bg-emerald-50/60 border-emerald-200 up" style="--d:.51s">
+                            <span class="num-pill self-start mb-3" style="background: var(--kv-primary-green);">BƯỚC 03</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">Hoàn thành bài <strong class="text-emerald-700">Test trắc nghiệm</strong> trên LMS (Đạt 80% trở lên để nhận chứng chỉ).</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between shadow-sm up" style="--d:.65s">
+                        <div class="flex items-center gap-3 text-sm font-medium text-amber-950">
+                            <div class="w-9 h-9 rounded-xl text-slate-900 flex items-center justify-center text-base shrink-0" style="background: var(--kv-orange);"><i class="fa-solid fa-award"></i></div>
+                            <span><strong class="text-amber-900">Điều kiện nhận chứng chỉ:</strong> Hoàn thành bài Test trắc nghiệm trên LMS.</span>
+                        </div>
+                        <span class="px-3.5 py-1 rounded-full text-slate-900 font-bold text-xs uppercase tracking-wider shrink-0" style="background: var(--kv-orange);">Tiêu chuẩn Đạt &ge; 80%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 28: KÊNH TRA CỨU & HỖ TRỢ ================= -->
+    <section class="scene scene-content" data-scene="28">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge up"><i class="fa-solid fa-book-open"></i> Tài nguyên hỗ trợ</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box"><i class="fa-solid fa-compass"></i></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">KÊNH TRA CỨU &amp; HỖ TRỢ</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="bento-card w-full max-w-[1340px] p-8 grid grid-cols-3 gap-6 items-stretch">
+                    <div class="toc-card bg-blue-50/60 border-blue-200 items-center text-center up" style="--d:.15s">
+                        <div class="w-14 h-14 rounded-2xl bg-white text-blue-600 flex items-center justify-center text-2xl mb-4 shadow-sm border border-blue-100"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <h4 class="font-bold text-base text-slate-900 mb-1">Hướng dẫn sử dụng</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Trang <strong>Hướng dẫn sử dụng</strong> chính thức của KiotViet.</p>
+                    </div>
+                    <div class="toc-card bg-rose-50/60 border-rose-200 items-center text-center up" style="--d:.28s">
+                        <div class="w-14 h-14 rounded-2xl bg-white text-red-600 flex items-center justify-center text-2xl mb-4 shadow-sm border border-rose-100"><i class="fa-brands fa-youtube"></i></div>
+                        <h4 class="font-bold text-base text-slate-900 mb-1">Video trực tuyến</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Kênh <strong>Video trực tuyến</strong> hỗ trợ kỹ thuật và hướng dẫn thao tác.</p>
+                    </div>
+                    <div class="toc-card bg-amber-50/60 border-amber-200 items-center text-center up" style="--d:.41s">
+                        <div class="w-14 h-14 rounded-2xl bg-white text-amber-500 flex items-center justify-center text-2xl mb-4 shadow-sm border border-amber-100"><i class="fa-solid fa-headset"></i></div>
+                        <h4 class="font-bold text-base text-slate-900 mb-1">Hỗ trợ nội bộ</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Kênh liên hệ <strong>Hỗ trợ nội bộ</strong> dành riêng cho Sales</p>
+                        <p class="text-xs text-slate-500 mt-2">(Xử lý các case hóa đơn sai sót phức tạp: điều chỉnh, thay thế).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SLIDE 29: ĐÁNH GIÁ CHẤT LƯỢNG BUỔI HỌC ================= -->
+    <section class="scene scene-content scene-dark" data-scene="29">
+        <div class="scene-logo"><img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg" alt="KiotViet Logo"></div>
+        <div class="slide-inner">
+            <div class="slide-header">
+                <span class="section-badge bg-white/10 border-white/20 text-cyan-300 up"><i class="fa-solid fa-flag-checkered"></i> Tổng kết buổi học</span>
+                <div class="header-title-row up" style="--d:.08s">
+                    <div class="header-icon-box bg-white text-slate-900"><i class="fa-solid fa-star text-blue-600"></i></div>
+                    <h1 class="text-2xl font-bold text-white tracking-tight">ĐÁNH GIÁ CHẤT LƯỢNG BUỔI HỌC</h1>
+                </div>
+            </div>
+            <div class="text-stage">
+                <div class="glass-card w-full max-w-[1100px] p-8 grid grid-cols-12 gap-8 items-center up" style="--d:.15s">
+                    <div class="col-span-5 flex justify-center pop" style="--d:.25s">
+                        <img src="https://i.postimg.cc/gJh18V1x/Khao-sat-sau-dao-tao-thang-7.png" alt="QR Survey" class="w-64 h-64 object-contain rounded-2xl shadow-lg border-4 border-white bg-white">
+                    </div>
+                    <div class="col-span-7 flex flex-col gap-4">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-md float" style="background: var(--gradient-kv-green); color: #ffffff;"><i class="fa-solid fa-qrcode"></i></div>
+                        <h3 class="text-2xl font-bold text-white leading-snug">Cảm ơn các bạn đã tham gia buổi học!</h3>
+                        <p class="text-base text-white/85 leading-relaxed">
+                            Vui lòng dành <strong style="color: var(--kv-orange);">2 phút</strong> quét mã, hoàn thiện khảo sát và đóng góp ý kiến cải thiện cho các buổi học tiếp theo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slide-counter');
+    const totalSlides = scenes.length;
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    function updateProgressUI() {
+        const percent = ((currentIndex + 1) / totalSlides) * 100;
+        if (progressBar) progressBar.style.width = percent + '%';
+        if (slideCounter) {
+            const cur = String(currentIndex + 1).padStart(2, '0');
+            const tot = String(totalSlides).padStart(2, '0');
+            slideCounter.textContent = `${cur} / ${tot}`;
+        }
+    }
+
+    function goToScene(targetIndex) {
+        if (isAnimating) return;
+        let nextIdx = targetIndex;
+        if (nextIdx >= totalSlides) nextIdx = 0;
+        if (nextIdx < 0) nextIdx = totalSlides - 1;
+        if (nextIdx === currentIndex) return;
+
+        isAnimating = true;
+        const prevScene = scenes[currentIndex];
+        const nextScene = scenes[nextIdx];
+
+        scenes.forEach((s) => {
+            if (s !== prevScene && s !== nextScene) s.classList.remove('active', 'previous', 'no-wipe');
+        });
+        prevScene.classList.remove('active', 'no-wipe');
+        prevScene.classList.add('previous');
+        nextScene.classList.remove('previous', 'no-wipe');
+        nextScene.classList.add('active');
+
+        currentIndex = nextIdx;
+        updateProgressUI();
+
+        setTimeout(() => {
+            prevScene.classList.remove('previous');
+            isAnimating = false;
+        }, 560);
+    }
+
+    function nextSlide(e) { if (e) e.stopPropagation(); goToScene(currentIndex + 1); }
+    function prevSlide(e) { if (e) e.stopPropagation(); goToScene(currentIndex - 1); }
+
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goToScene(currentIndex + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); goToScene(currentIndex - 1); }
+        else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullScreen(); }
+        else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); window.print(); }
+        else if (e.key === 'Home' || e.key === '0') { e.preventDefault(); goToScene(0); }
+        else if (e.key === 'End') { e.preventDefault(); goToScene(totalSlides - 1); }
+    });
+
+    document.getElementById('video-stage').addEventListener('click', (e) => {
+        if (e.target.closest('a, button, input, label, iframe')) return;
+        const selection = window.getSelection();
+        if (selection && selection.toString().trim().length > 0) return;
+        goToScene(currentIndex + 1);
+    });
+
+    document.addEventListener('DOMContentLoaded', updateProgressUI);
+</script>
+</body>
+</html>

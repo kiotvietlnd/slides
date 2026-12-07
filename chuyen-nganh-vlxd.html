@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải pháp Ngành Vật liệu xây dựng - KiotViet</title>
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 900: '#1e3a8a' } },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'zoom-in': 'zoomIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Segoe UI', sans-serif; background-color: #f8fafc; }
+        
+        .slide { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.4s ease-in-out; z-index: 10; flex-direction: column; }
+        .slide.active { display: flex; opacity: 1; }
+        
+        /* GLASS EFFECT */
+        .glass {
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        #global-logo { position: fixed; top: 24px; left: 32px; height: 36px; z-index: 9999; transition: opacity 0.3s ease; }
+        .animate-zoom-in { opacity: 0; }
+        .slide.active .animate-zoom-in { animation-play-state: running; }
+    </style>
+</head>
+<body class="text-gray-800 relative select-none cursor-none">
+
+    <!-- 1. LOGO -->
+    <img id="global-logo" src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet Logo">
+
+    <!-- 2. BACKGROUND (Retail/Khác: Blue + Cyan) -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-20 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- 3. CONTAINER -->
+    <div id="slide-container" class="relative z-10 w-full h-full flex items-center justify-center">
+        
+        <!-- SLIDE 1: BÌA -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="bg-white/80 backdrop-blur-xl p-12 rounded-3xl shadow-2xl border border-white/50 max-w-4xl w-full text-center animate-zoom-in">
+                <h1 class="text-5xl font-extrabold text-blue-900 mb-6 leading-tight">NGÀNH VẬT LIỆU XÂY DỰNG</h1>
+                <div class="h-1.5 w-24 bg-blue-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-xl text-gray-600 font-medium">Giải pháp Quản lý Bán hàng Toàn diện</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: GIỚI THIỆU -->
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">Giải pháp Nhiều Đơn vị tính</h2>
+            <div class="bg-white/80 p-8 rounded-2xl shadow-lg border border-white/50 max-w-4xl animate-zoom-in" style="animation-delay: 0.1s;">
+                <p class="text-xl text-gray-700 leading-relaxed text-center">
+                    Tính năng này giúp bạn quản lý hiệu quả các sản phẩm nhập theo quy cách đóng gói (thùng, tấm, cuộn) và bán theo kích thước hoặc trọng lượng mà khách yêu cầu (mét vuông, kg).
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: LỢI ÍCH -->
+        <div class="slide glass flex flex-col items-center justify-center p-12">
+            <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center animate-zoom-in">Lợi ích nổi bật</h2>
+            <div class="grid grid-cols-3 gap-8 w-full max-w-6xl">
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.1s;"><div class="w-14 h-14 bg-blue-100/80 rounded-full flex items-center justify-center text-blue-600 shrink-0"><i class="fa-solid fa-boxes-stacked text-2xl"></i></div><div><h3 class="text-xl font-bold">Quản lý tồn kho chính xác</h3><p class="text-sm mt-1">Quản lý theo đơn vị đóng gói gốc (viên, hộp, thùng, tấm).</p></div></div>
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.2s;"><div class="w-14 h-14 bg-green-100/80 rounded-full flex items-center justify-center text-green-600 shrink-0"><i class="fa-solid fa-ruler-combined text-2xl"></i></div><div><h3 class="text-xl font-bold">Bán hàng linh hoạt</h3><p class="text-sm mt-1">Dễ dàng bán theo các đơn vị quy đổi như mét vuông (m²) hoặc kg.</p></div></div>
+                <div class="bg-white/80 p-6 rounded-2xl shadow-lg border border-white/50 flex items-center gap-5 animate-zoom-in" style="animation-delay: 0.3s;"><div class="w-14 h-14 bg-purple-100/80 rounded-full flex items-center justify-center text-purple-600 shrink-0"><i class="fa-solid fa-rocket text-2xl"></i></div><div><h3 class="text-xl font-bold">Tối ưu hóa quy trình</h3><p class="text-sm mt-1">Tự động hóa việc quy đổi, giảm sai sót và tiết kiệm thời gian.</p></div></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: BRIDGE - CHƯƠNG 1 -->
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-blue-600 pr-12 animate-zoom-in"><h2 class="text-5xl font-extrabold text-blue-900 leading-tight">Thao tác Cơ bản (Web)</h2></div>
+                <div class="flex-1 animate-zoom-in" style="animation-delay: 0.1s;"><ul class="space-y-4">
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-list-check text-blue-600"></i> Khai báo kích thước hàng hóa</li>
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-list-check text-blue-600"></i> Bán hàng theo quy cách Viên/Miếng</li>
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-list-check text-blue-600"></i> Bán hàng theo quy cách Tấm/Miếng</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <!-- SLIDES HƯỚNG DẪN CHƯƠNG 1 -->
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Khai báo kích thước sản phẩm</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Nhập chiều Rộng và Dài cho đơn vị cơ bản của sản phẩm.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13072333/VLXD_131025-2-1.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Sử dụng công cụ "Gợi ý bán"</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Nhấn vào biểu tượng thước để mở công cụ tính toán.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071414/VLXD_131025-4.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bán gạch theo diện tích (m²)</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Nhập diện tích, hệ thống tự động tính số viên và số thùng.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071441/VLXD_131025-6.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Cập nhật số lượng vào hóa đơn</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Nhấn "Xong" để hệ thống tự động cập nhật số lượng đã quy đổi.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071453/VLXD_131025-7.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bán tôn, kính theo nhiều kích thước</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Nhập Rộng, Dài và Số lượng khác nhau cho từng tấm.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071548/VLXD_131025-10.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Xem chi tiết kích thước đã bán</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Chi tiết các kích thước được lưu lại trong ghi chú của hóa đơn.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071613/VLXD_131025-11.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        
+        <!-- SLIDE 11: BRIDGE - CHƯƠNG 2 -->
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-green-600 pr-12 animate-zoom-in"><h2 class="text-5xl font-extrabold text-blue-900 leading-tight">Tính năng<br>Nâng cao</h2></div>
+                <div class="flex-1 animate-zoom-in" style="animation-delay: 0.1s;"><ul class="space-y-6">
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-print text-green-600"></i> Hiển thị chi tiết kích thước trên mẫu in</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: HƯỚNG DẪN CHƯƠNG 2 -->
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Tùy chỉnh mẫu in hóa đơn</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Đảm bảo mẫu in có chứa các token {Rong}, {Dai}, {He_So}, {Cao}.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071627/VLXD_131025-12.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+
+        <!-- SLIDE 13: BRIDGE - CHƯƠNG 3 -->
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-purple-600 pr-12 animate-zoom-in"><h2 class="text-5xl font-extrabold text-blue-900 leading-tight">Thao tác trên Điện thoại</h2></div>
+                <div class="flex-1 animate-zoom-in" style="animation-delay: 0.1s;"><ul class="space-y-6">
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-mobile-alt text-purple-600"></i> Khai báo kích thước</li>
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-mobile-alt text-purple-600"></i> Bán hàng & "Gợi ý bán"</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <!-- SLIDES HƯỚNG DẪN CHƯƠNG 3 -->
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Khai báo kích thước trên di động</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Nhập thông tin Rộng và Dài khi thêm/sửa hàng hóa.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071646/VLXD_131025-13.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bán Tấm/Miếng trên di động</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Dùng "Gợi ý bán" để nhập nhiều kích thước và tự động tính tổng diện tích.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071720/VLXD_131025-14.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bán Viên/Miếng trên di động</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Dùng "Gợi ý bán" để nhập diện tích, ứng dụng sẽ tự động quy đổi.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/13071737/VLXD_131025-15.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+
+        <!-- SLIDE 17: BRIDGE - CHƯƠNG 4 -->
+        <div class="slide glass flex items-center justify-center p-12">
+            <div class="flex flex-row items-center gap-12 max-w-6xl w-full">
+                <div class="flex-1 text-right border-r-4 border-yellow-500 pr-12 animate-zoom-in"><h2 class="text-5xl font-extrabold text-blue-900 leading-tight">Thao tác trên Máy POS</h2></div>
+                <div class="flex-1 animate-zoom-in" style="animation-delay: 0.1s;"><ul class="space-y-6">
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-cash-register text-yellow-500"></i> Tìm kiếm vật liệu</li>
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-cash-register text-yellow-500"></i> Chọn quy cách và bán hàng</li>
+                    <li class="flex items-center gap-4 text-xl font-medium"><i class="fa-solid fa-cash-register text-yellow-500"></i> Hoàn tất thanh toán</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <!-- SLIDES HƯỚNG DẪN CHƯƠNG 4 -->
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Bán hàng trên Máy POS</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Sử dụng công cụ "Gợi ý bán" để tính toán theo quy cách.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/15031651/NTR_141025-31.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+        <div class="slide glass flex flex-col items-center justify-start pt-10 pb-6 px-12 h-full"><h2 class="text-3xl font-bold text-blue-900 mb-2 shrink-0 animate-zoom-in">Hoàn tất bán hàng trên Máy POS</h2><p class="text-gray-700 mb-4 text-center shrink-0 animate-zoom-in font-medium">Sau khi tính toán, vật liệu được thêm vào hóa đơn để thanh toán.</p><div class="flex-1 min-h-0 w-full flex justify-center items-center overflow-hidden animate-zoom-in delay-100"><img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/10/15031705/NTR_141025-32.png" class="max-h-full w-auto object-contain rounded-lg shadow-xl border border-white/50"></div></div>
+
+        <!-- SLIDE 20: INFOGRAPHIC -->
+        <div class="slide flex items-center justify-center w-full h-full p-0" data-type="infographic">
+            <img src="https://cdn-kvweb.kiotviet.vn/kiotviet-website/wp-content/uploads/2025/12/07123108/CHUYEN-NGANH-VAT-LIEU-XAY-DUNG.jpg" class="max-w-[90%] max-h-[90%] object-contain rounded-3xl shadow-2xl border-4 border-white/50 animate-zoom-in">
+        </div>
+
+        <!-- SLIDE 21: END -->
+        <div class="slide flex items-center justify-center p-8">
+            <div class="bg-white/80 backdrop-blur-xl p-16 rounded-3xl shadow-2xl border border-white/50 text-center animate-zoom-in">
+                <h1 class="text-6xl font-extrabold text-blue-900 mb-6">XIN CẢM ƠN!</h1>
+                <p class="text-2xl text-gray-600">Chúc bạn kinh doanh hiệu quả cùng KiotViet.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const logo = document.getElementById('global-logo');
+
+        function updateUI(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                    const animated = slide.querySelectorAll('.animate-zoom-in');
+                    animated.forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+                    
+                    const isInfographic = slide.getAttribute('data-type') === 'infographic';
+                    if (isInfographic) logo.style.opacity = '0';
+                    else logo.style.opacity = '1';
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+        function nextSlide() { currentSlide = (currentSlide + 1) % totalSlides; updateUI(currentSlide); }
+        function prevSlide() { currentSlide = (currentSlide - 1 + totalSlides) % totalSlides; updateUI(currentSlide); }
+        function toggleFullScreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else if (document.exitFullscreen) document.exitFullscreen(); }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if (e.key === 'Home') { currentSlide = 0; updateUI(currentSlide); }
+            else if (e.key === 'End') { currentSlide = totalSlides - 1; updateUI(currentSlide); }
+            else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+        });
+        if (totalSlides > 0) updateUI(currentSlide);
+    </script>
+</body>
+</html>

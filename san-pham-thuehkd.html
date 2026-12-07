@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa học Kế toán 01 - KiotViet</title>
+    
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0284c7;
+            --light-blue: #e0f2fe;
+            --tech-cyan: #0ea5e9;
+            --tech-green: #10b981;
+            --accent-orange: #ea580c;
+            --text-main: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.65);
+        }
+
+        body {
+            background-color: #f0f9ff;
+            background-image: 
+                linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Pattern vi mạch */
+        .circuit-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none; z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 100 0 L 100 50 L 150 100 L 200 100 M 0 100 L 50 100 L 100 150 L 100 200 M 50 0 L 50 20 L 30 40 L 0 40' fill='none' stroke='%230284c7' stroke-width='1.5' stroke-opacity='0.1'/%3E%3Ccircle cx='100' cy='50' r='3' fill='%230284c7' fill-opacity='0.15'/%3E%3Ccircle cx='50' cy='20' r='3' fill='%230284c7' fill-opacity='0.15'/%3E%3Ccircle cx='100' cy='150' r='3' fill='%230284c7' fill-opacity='0.15'/%3E%3C/svg%3E");
+            opacity: 0.8;
+        }
+
+        .glow-orb-1, .glow-orb-2 {
+            position: fixed; border-radius: 50%; filter: blur(100px); z-index: -2;
+            opacity: 0.6; animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .glow-orb-1 { top: -10%; left: -10%; width: 45vw; height: 45vw; background: rgba(14, 165, 233, 0.35); }
+        .glow-orb-2 { bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: rgba(16, 185, 129, 0.2); animation-delay: -6s; }
+        
+        @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 60px) scale(1.1); } }
+
+        .reveal { color: var(--text-main); font-family: 'Inter', sans-serif; }
+        .logo-kiotviet { position: fixed; top: 25px; right: 35px; width: 140px; z-index: 9999; }
+
+        /* 3D Tech Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08), inset 0 1px 0 rgba(255,255,255,0.7);
+            padding: 30px; margin: 15px auto; transition: transform 0.3s ease; position: relative;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .glass-card::before {
+            content: ''; position: absolute; top: 6px; left: 6px; width: 20px; height: 20px;
+            border-top: 2px solid var(--primary-blue); border-left: 2px solid var(--primary-blue);
+            opacity: 0.5; border-radius: 2px 0 0 0;
+        }
+        .glass-card::after {
+            content: ''; position: absolute; bottom: 6px; right: 6px; width: 20px; height: 20px;
+            border-bottom: 2px solid var(--primary-blue); border-right: 2px solid var(--primary-blue);
+            opacity: 0.5; border-radius: 0 0 2px 0;
+        }
+
+        /* Typography */
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Inter', sans-serif; text-transform: uppercase;
+            letter-spacing: 1px; color: var(--primary-blue); font-weight: 800;
+        }
+        .reveal h1 { font-size: 2.2em; line-height: 1.3; text-shadow: 2px 2px 4px rgba(255,255,255,0.9); }
+        .reveal h2 { font-size: 1.5em; margin-bottom: 30px; line-height: 1.5; }
+        .reveal p, .reveal li { font-size: 0.85em; line-height: 1.8; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .highlight { color: var(--accent-orange); font-weight: 600; }
+        .text-blue { color: var(--primary-blue); font-weight: bold; }
+
+        .section-title {
+            font-size: 2.5em !important;
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: none !important; margin: 0;
+            line-height: 1.5; padding: 10px 0; 
+        }
+
+        /* Lists */
+        ul.custom-list { list-style: none; padding: 0; margin: 0;}
+        ul.custom-list li { margin-bottom: 20px; position: relative; padding-left: 35px; line-height: 1.6; }
+        ul.custom-list li i { position: absolute; left: 0; top: 6px; color: var(--tech-cyan); font-size: 1.1em; }
+
+        /* QR Code */
+        .qr-container img {
+            border-radius: 8px; box-shadow: 0 15px 35px rgba(2, 132, 199, 0.15);
+            border: 8px solid white; width: 220px;
+        }
+
+        /* Tech Buttons */
+        .quiz-btn {
+            background: rgba(255,255,255,0.9); color: var(--primary-blue);
+            border: 1px solid var(--tech-cyan); padding: 15px 30px;
+            font-size: 20px; font-weight: 600; border-radius: 6px;
+            cursor: pointer; margin: 10px;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.15);
+            transition: all 0.3s ease; width: 100%; max-width: 500px;
+        }
+        .quiz-btn:hover:not(:disabled) {
+            background: var(--tech-cyan); color: white;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); transform: translateY(-3px);
+        }
+        .quiz-btn:disabled { cursor: not-allowed; opacity: 0.9; }
+        .quiz-btn.correct { background: var(--tech-green); color: white; border-color: var(--tech-green); }
+        .quiz-btn.wrong { background: #dc2626; color: white; border-color: #dc2626; animation: shake 0.5s; }
+
+        .action-btn {
+            background: rgba(14, 165, 233, 0.1); border: 1px solid var(--tech-cyan); width: auto;
+            font-size: 16px; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px;
+            animation: pulse-border 2s infinite; padding: 12px 25px;
+        }
+
+        /* Digital Timer */
+        .timer-display {
+            font-family: 'JetBrains Mono', monospace; font-size: 3.5em; font-weight: bold;
+            color: var(--tech-cyan); background: rgba(255,255,255, 0.8);
+            border: 1px solid rgba(14, 165, 233, 0.3); padding: 10px 30px;
+            border-radius: 6px; letter-spacing: 4px; display: inline-block;
+            text-shadow: 0 0 15px rgba(14, 165, 233, 0.4); box-shadow: inset 0 0 20px rgba(14, 165, 233, 0.05);
+        }
+
+        /* Layout Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: stretch; }
+
+        /* Timeline dọc */
+        .linear-timeline {
+            display: flex; flex-direction: column; gap: 18px;
+            max-width: 850px; margin: 0 auto;
+        }
+        .timeline-item {
+            display: flex; align-items: center; background: var(--card-bg);
+            border: 1px solid rgba(14, 165, 233, 0.3); border-radius: 6px;
+            padding: 18px 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+        .timeline-item:hover { transform: translateX(10px); border-color: var(--tech-cyan); }
+        .timeline-num {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9); color: white;
+            width: 45px; height: 45px; display: flex; justify-content: center; align-items: center;
+            border-radius: 4px; font-weight: bold; font-size: 1.3em; margin-right: 25px; flex-shrink: 0;
+        }
+        .timeline-text { font-size: 1.15em; font-weight: 600; text-align: left; margin: 0; color: var(--primary-blue);}
+
+        /* Box Phương pháp học */
+        .learning-box {
+            background: rgba(234, 88, 12, 0.1); border-left: 4px solid var(--accent-orange);
+            padding: 15px 20px; margin-top: 25px; border-radius: 0 4px 4px 0;
+            font-size: 0.95em; font-weight: 600; color: var(--text-main); line-height: 1.6;
+        }
+
+        /* --- BẢN CẬP NHẬT: HIỆU ỨNG CENTER -> SPLIT CAO CẤP --- */
+        .split-container {
+            display: flex; align-items: stretch; justify-content: center;
+            width: 100%; position: relative;
+        }
+        .split-left {
+            width: 45%; margin: 0;
+            transform: translateX(calc(50% + 40px)); /* Bắt đầu ở giữa */
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 2;
+        }
+        .split-right {
+            width: 45%; margin: 0;
+        }
+        
+        /* Bộ kết nối luồng công nghệ (Arrow mới) */
+        .tech-connector {
+            display: flex; align-items: center; justify-content: center;
+            position: relative; width: 60px; margin: 0 10px; flex-shrink: 0;
+        }
+        .tech-connector .circuit-line {
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--tech-cyan));
+            position: relative; border-radius: 2px;
+        }
+        .tech-connector .circuit-dot {
+            position: absolute; width: 8px; height: 8px;
+            background: #fff; border-radius: 50%;
+            box-shadow: 0 0 10px var(--tech-cyan), 0 0 5px #fff;
+            top: 50%; transform: translateY(-50%);
+            animation: dataFlow 1.5s infinite ease-in-out;
+        }
+        .tech-connector .arrow-head {
+            color: var(--tech-cyan); font-size: 1.2em; margin-left: -4px;
+            text-shadow: 0 0 8px var(--tech-cyan);
+        }
+        @keyframes dataFlow {
+            0% { left: 0%; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { left: 85%; opacity: 0; }
+        }
+
+        /* Kích hoạt trượt khi khối bên phải xuất hiện (Sử dụng :has) */
+        .split-container:has(.split-right.visible) .split-left {
+            transform: translateX(0);
+        }
+        /* ---------------------------------------------------- */
+
+        /* Flowchart HĐĐT (Slide 20) */
+        .flow-container { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; }
+        .flow-box { 
+            background: var(--card-bg); border: 2px solid var(--tech-cyan); 
+            padding: 25px; border-radius: 8px; flex: 1; text-align: center;
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15);
+        }
+        .flow-arrow { font-size: 2.5em; color: var(--accent-orange); margin: 0 20px; animation: pulse-arrow 1.5s infinite; }
+        .flow-result {
+            background: linear-gradient(135deg, #10b981, #059669); color: white;
+            padding: 25px; border-radius: 8px; flex: 1; text-align: center;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Tùy chỉnh link */
+        a.custom-link { color: var(--primary-blue); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(2, 132, 199, 0.4); }
+        a.custom-link:hover { color: var(--accent-orange); text-decoration-color: var(--accent-orange); }
+
+        /* Animations */
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%,75%{transform:translateX(-10px)} 50%{transform:translateX(10px)} }
+        @keyframes pulse-border { 0%{box-shadow:0 0 0 0 rgba(14,165,233,0.4)} 70%{box-shadow:0 0 0 10px rgba(14,165,233,0)} 100%{box-shadow:0 0 0 0 rgba(14,165,233,0)} }
+        @keyframes pulse-arrow { 0%{transform:scale(1); opacity:0.7} 50%{transform:scale(1.2); opacity:1} 100%{transform:scale(1); opacity:0.7} }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="circuit-overlay"></div>
+    <div class="glow-orb-1"></div>
+    <div class="glow-orb-2"></div>
+    <img src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet Logo" class="logo-kiotviet">
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Tiêu đề -->
+            <section data-transition="fade">
+                <div class="glass-card" style="padding: 60px 40px; margin-top: 50px;">
+                    <i class="fa-solid fa-microchip" style="font-size: 3em; color: var(--tech-cyan); margin-bottom: 20px;"></i>
+                    <h1>KHÓA HỌC KẾ TOÁN 01</h1>
+                    <p style="font-size: 1.2em; color: #64748b; margin-top: -10px;">(Cập nhật 06.2026)</p>
+                    <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--primary-blue), transparent); width: 60%; margin: 30px auto; opacity: 0.5;"></div>
+                    <p style="font-size: 1.2em; margin: 0;"><strong>Đối tượng:</strong> Chuyên viên Kinh doanh KiotViet</p>
+                </div>
+            </section>
+
+            <!-- PHẦN 1: KHỞI ĐỘNG & MỤC TIÊU -->
+            <section>
+                <div class="glass-card" style="padding: 50px;">
+                    <h1 class="section-title">PHẦN 1</h1>
+                    <h2 style="margin-top: 20px; margin-bottom: 0;">KHỞI ĐỘNG &<br> MỤC TIÊU CHƯƠNG TRÌNH</h2>
+                </div>
+            </section>
+
+            <!-- Slide 2: QR Code Check-in -->
+            <section data-transition="fade">
+                <h2><i class="fa-solid fa-qrcode text-blue"></i> Điểm danh & Khảo sát đầu giờ</h2>
+                <div class="grid-2" style="max-width: 900px; margin: 0 auto; gap: 40px;">
+                    <div class="qr-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSfZWVGAzmfCCgM4UtXqcDCyhxNRpc2my3PRus9ZKb-MyTUkWg%2Fviewform&bgcolor=ffffff&color=0284c7" alt="QR Check-in">
+                        <p style="margin-top:15px; font-weight: bold; color: var(--primary-blue);">Quét mã để Điểm danh & Khảo sát khó khăn</p>
+                    </div>
+                    <div class="glass-card" style="padding: 30px;">
+                        <h3 style="margin:0 0 20px 0; font-size: 1.2em;"><i class="fa-regular fa-clock"></i> Thời gian thực hiện</h3>
+                        <div id="checkin-timer-display" class="timer-display">02:00</div>
+                        <br>
+                        <button class="quiz-btn action-btn" id="btn-start-checkin" onclick="startCheckinTimer(this)">
+                            <i class="fa-solid fa-play"></i> BẮT ĐẦU ĐẾM NGƯỢC
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Mục tiêu cốt lõi -->
+            <section>
+                <h2>Mục tiêu chính của Chương trình</h2>
+                <div class="glass-card text-left" style="padding: 50px; font-size: 1.15em; border-left: 5px solid var(--tech-cyan);">
+                    <p style="font-weight: bold; color: var(--primary-blue); margin-top: 0;">Giúp Chuyên viên Kinh doanh KiotViet:</p>
+                    <ul class="custom-list">
+                        <li><i class="fa-solid fa-bullseye"></i> <strong>Nắm vững bối cảnh pháp lý</strong> Thuế - Kế toán - Hóa đơn điện tử (HĐĐT) năm 2026 dành cho Hộ kinh doanh.</li>
+                        <li><i class="fa-solid fa-gears"></i> <strong>Thành thạo quy trình</strong> thiết lập hồ sơ thuế thông minh và tích hợp HĐĐT trên hệ thống.</li>
+                        <li><i class="fa-solid fa-handshake-angle"></i> <strong>Tư vấn và hỗ trợ khách hàng</strong> vận hành thực tế tại cửa hàng, gia tăng tỷ lệ chốt hợp đồng.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 4: Agenda & Phương thức học tập (CẬP NHẬT MỚI: SPLIT) -->
+            <section>
+                <h2>Agenda & Phương thức học tập</h2>
+                <div class="split-container">
+                    <!-- Khối bên trái nằm giữa -->
+                    <div class="glass-card text-left split-left">
+                        <h3 class="text-blue" style="font-size: 1.1em;"><i class="fa-solid fa-list-ul"></i> 5 Nội dung chính</h3>
+                        <ul class="custom-list" style="font-size: 0.9em;">
+                            <li><i class="fa-solid fa-1"></i> Bối cảnh pháp lý & Định vị KiotViet.</li>
+                            <li><i class="fa-solid fa-2"></i> Thiết lập Hồ sơ khai thuế thông minh.</li>
+                            <li><i class="fa-solid fa-3"></i> Quy trình thiết lập HĐĐT.</li>
+                            <li><i class="fa-solid fa-4"></i> Vận hành thực tế & Quản lý tài khoản.</li>
+                            <li><i class="fa-solid fa-5"></i> Đánh giá, tổng kết & Q&A.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Tech Connector (Mũi tên xịn) -->
+                    <div class="tech-connector fragment" data-fragment-index="1">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <!-- Khối bên phải (Ẩn, hiện khi click) -->
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="1" style="border-top: 4px solid var(--accent-orange);">
+                        <h3 style="color: var(--accent-orange); font-size: 1.1em;"><i class="fa-solid fa-lightbulb"></i> Phương thức học tập</h3>
+                        <ul class="custom-list" style="font-size: 0.95em;">
+                            <li><i class="fa-solid fa-book-open"></i> <strong>Học lý thuyết</strong> kiến thức nền tảng.</li>
+                            <li><i class="fa-solid fa-eye"></i> <strong>Quan sát</strong> giảng viên làm mẫu.</li>
+                            <li><i class="fa-solid fa-laptop-code"></i> <strong>Thực hành ngay</strong> thông qua tài khoản Demo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 2: BỐI CẢNH PHÁP LÝ -->
+            <section>
+                <div class="glass-card" style="padding: 50px;">
+                    <h1 class="section-title">PHẦN 2</h1>
+                    <h2 style="margin-top: 20px; margin-bottom: 0;">BỐI CẢNH PHÁP LÝ &<br> ĐỊNH VỊ GIẢI PHÁP KIOTVIET</h2>
+                </div>
+            </section>
+
+            <!-- Slide 5: Quy định Thuế & Sổ kế toán 2026 (CẬP NHẬT MỚI: SPLIT) -->
+            <section>
+                <h2>Quy định Thuế & Sổ kế toán 2026</h2>
+                <div class="split-container">
+                    <div class="glass-card text-left split-left" style="border-top: 4px solid #dc2626;">
+                        <h3 style="color: #dc2626;"><i class="fa-solid fa-scale-balanced"></i> Quy định bắt buộc</h3>
+                        <p style="font-size: 1.1em;">Hộ kinh doanh <span class="highlight">bắt buộc</span> phải lập sổ kế toán và kê khai thuế theo biểu mẫu của Cơ quan Thuế.</p>
+                        <p style="font-size: 0.9em; color: #64748b;">(Bất kể doanh thu và diện đóng thuế).</p>
+                    </div>
+                    
+                    <div class="tech-connector fragment" data-fragment-index="1">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="1" style="border-top: 4px solid var(--tech-cyan);">
+                        <h3 class="text-blue"><i class="fa-solid fa-shield-check"></i> Giải pháp KiotViet</h3>
+                        <p style="font-size: 1.1em;">Cung cấp nền tảng Phần mềm Kế toán <span class="highlight">HOÀN TOÀN MIỄN PHÍ</span>.</p>
+                        <p style="font-size: 0.9em; color: #64748b;">(Giúp khách hàng an tâm tuân thủ pháp luật mà không phát sinh chi phí).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Quy định Hóa đơn điện tử (CẬP NHẬT MỚI: SPLIT) -->
+            <section>
+                <h2>Quy định về Hóa đơn điện tử</h2>
+                <div class="split-container">
+                    <div class="glass-card text-left split-left" style="border-top: 4px solid #dc2626;">
+                        <h3 style="color: #dc2626;"><i class="fa-solid fa-file-invoice-dollar"></i> Yêu cầu bắt buộc</h3>
+                        <p style="font-size: 1.1em;">Bắt buộc áp dụng HĐĐT khởi tạo từ Máy tính tiền (MTT) đối với Hộ kinh doanh có <strong>doanh thu ước tính > 1 tỷ/năm</strong>.</p>
+                        <p style="font-size: 0.85em; color: #64748b;">(Dưới 1 tỷ có nhu cầu xuất HĐ vẫn dùng bình thường).</p>
+                    </div>
+                    
+                    <div class="tech-connector fragment" data-fragment-index="1">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="1" style="border-top: 4px solid var(--tech-cyan);">
+                        <h3 class="text-blue"><i class="fa-solid fa-gift"></i> Chính sách KiotViet</h3>
+                        <ul class="custom-list" style="margin-top: 15px;">
+                            <li><i class="fa-solid fa-check"></i> Tặng <strong>MIỄN PHÍ</strong> Hóa đơn điện tử.</li>
+                            <li><i class="fa-solid fa-check"></i> Tặng <strong>MIỄN PHÍ</strong> Chữ ký số (CTS) từ xa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Mini Quiz -->
+            <section>
+                <h2 style="margin-bottom: 40px; font-size: 1.8em;"><i class="fa-solid fa-gamepad text-blue"></i> Mini Quiz - Tương tác</h2>
+                <div class="fade-in">
+                    <div class="glass-card text-center" style="padding: 40px; max-width: 800px;">
+                        <p style="font-size: 1.25em; margin-top: 0; font-weight: 600;">"Theo quy định hiện hành, hộ kinh doanh doanh thu 980 triệu phải làm gì để tuân thủ quy định pháp lý về Thuế kế toán?"</p>
+                        
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 30px;">
+                            <button class="quiz-btn" onclick="processAnswer(this, false, 'B')">A. Bắt buộc phải dùng HĐĐT</button>
+                            <button class="quiz-btn" onclick="processAnswer(this, true, 'B')">B. Có thể dùng HĐĐT nhưng không bắt buộc</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 3: THIẾT LẬP HỒ SƠ KHAI THUẾ -->
+            <section>
+                <div class="glass-card" style="padding: 50px;">
+                    <h1 class="section-title">PHẦN 3</h1>
+                    <h2 style="margin-top: 20px; margin-bottom: 0;">HƯỚNG DẪN THIẾT LẬP <br> HỒ SƠ KHAI THUẾ THÔNG MINH</h2>
+                </div>
+            </section>
+
+            <!-- Slide 8: Nguyên lý thiết lập (CẬP NHẬT MỚI: SPLIT + LIST ICONS) -->
+            <section>
+                <h2 style="text-transform: none;">Nguyên lý thiết lập thông minh</h2>
+                <div class="split-container">
+                    <!-- Box Left -->
+                    <div class="glass-card text-left split-left">
+                        <h3><i class="fa-solid fa-download text-blue"></i> INPUT (Đầu vào)</h3>
+                        <ul class="custom-list">
+                            <!-- Hiển thị từng dòng khi click -->
+                            <li class="fragment" data-fragment-index="1"><i class="fa-solid fa-id-card"></i> <strong>1. Thông tin:</strong> MST, Tên, Mã địa điểm KD (Khớp CQT)</li>
+                            <li class="fragment" data-fragment-index="2"><i class="fa-solid fa-layer-group"></i> <strong>2. Ngành hàng</strong></li>
+                            <li class="fragment" data-fragment-index="3"><i class="fa-solid fa-sack-dollar"></i> <strong>3. Doanh thu ước tính</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Tech Connector -->
+                    <div class="tech-connector fragment" data-fragment-index="4">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <!-- Box Right -->
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="4" style="background: rgba(14, 165, 233, 0.1); border: 2px solid var(--tech-cyan);">
+                        <h3><i class="fa-solid fa-upload text-blue"></i> OUTPUT (Tự động cấu hình)</h3>
+                        <p style="font-size: 1.15em; font-weight: bold; color: var(--primary-blue); margin-top: 0; margin-bottom: 20px;">
+                            Hệ thống tự động thiết lập:
+                        </p>
+                        <ul class="custom-list" style="font-size: 1.1em; font-weight: bold; color: var(--primary-blue);">
+                            <li><i class="fa-solid fa-book-journal-whills"></i> Sổ kế toán (S1a, S2a...) tương ứng</li>
+                            <li><i class="fa-solid fa-file-invoice-dollar"></i> Tờ khai thuế tương ứng</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: 6 Bước thiết lập Hồ sơ khai thuế (Timeline dọc) -->
+            <section>
+                <h2 style="font-size: 1.4em; text-transform: none;">6 Bước thiết lập Hồ sơ khai thuế trên KiotViet</h2>
+                <div class="linear-timeline" style="margin-top: 30px;">
+                    <div class="timeline-item">
+                        <div class="timeline-num">1</div>
+                        <p class="timeline-text">Truy cập màn hình Hồ sơ khai thuế</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">2</div>
+                        <p class="timeline-text">Nhập thông tin định danh hồ sơ</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">3</div>
+                        <p class="timeline-text">Xác định nghĩa vụ thuế (Bước quyết định)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">4</div>
+                        <p class="timeline-text">Lựa chọn hàng hóa kê khai</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">5</div>
+                        <p class="timeline-text">Thiết lập thuế suất chi tiết</p>
+                    </div>
+                    <div class="timeline-item" style="border-color: var(--tech-green); background: rgba(16, 185, 129, 0.05);">
+                        <div class="timeline-num" style="background: var(--tech-green); box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);">6</div>
+                        <p class="timeline-text" style="color: var(--tech-green);">Rà soát và Hoàn tất</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: Chuẩn bị dữ liệu Demo -->
+            <section>
+                <h2>Chuẩn bị dữ liệu Thực hành</h2>
+                <div class="grid-2" style="align-items: center; margin-top: 30px;">
+                    <div class="glass-card text-left" style="padding: 30px;">
+                        <h3 style="font-size: 1.2em; margin-top: 0;"><i class="fa-solid fa-server text-blue"></i> Thông tin Tham khảo</h3>
+                        <ul class="custom-list" style="font-size: 1.05em; margin-top: 20px;">
+                            <li><i class="fa-solid fa-link"></i> <strong>Gian hàng:</strong> <span class="highlight">Gian hàng thực hành theo lớp</span></li>
+                            <li><i class="fa-solid fa-user"></i> <strong>Tài khoản:</strong> <span class="highlight">Liên hệ Giảng viên để nhận tài khoản</span></li>
+                            <li><i class="fa-solid fa-key"></i> <strong>Mật khẩu:</strong> <span class="highlight">Cấp riêng theo buổi đào tạo</span></li>
+                        </ul>
+                    </div>
+                    <div class="glass-card text-center" style="padding: 40px 30px; background: rgba(16, 185, 129, 0.05); border-color: var(--tech-green);">
+                        <i class="fa-solid fa-file-excel" style="font-size: 4em; color: var(--tech-green); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--tech-green); margin-top: 0;">File Excel Hàng Hóa Mẫu</h3>
+                        <p style="font-size: 0.9em; margin-bottom: 30px;">(Dùng để Import vào gian hàng tự tạo)</p>
+                        <a href="https://docs.google.com/spreadsheets/d/1njtTDgUILULm7fvqG1n7AVC7dCkyTejspVFeXTFIzhg/export?format=xlsx" class="quiz-btn action-btn" style="text-decoration: none; display: inline-block; background: var(--tech-green); color: white; border-color: var(--tech-green);">
+                            <i class="fa-solid fa-download"></i> CLICK TẢI FILE EXCEL
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: Thực hành cài đặt -->
+            <section>
+                <h2>Thực hành Cài đặt (10 Phút)</h2>
+                <div class="glass-card text-left" style="padding: 35px 45px; max-width: 800px; margin: 0 auto;">
+                    <p style="font-size: 1.2em; font-weight: bold; color: var(--primary-blue); margin-top: 0;">Nhiệm vụ Học viên:</p>
+                    <ul class="custom-list" style="font-size: 1.1em;">
+                        <li><i class="fa-solid fa-user-plus"></i> Tự tạo gian hàng dùng thử.</li>
+                        <li><i class="fa-solid fa-upload"></i> Import File danh mục hàng hóa mẫu vừa tải.</li>
+                        <li><i class="fa-solid fa-gears"></i> Thực hiện cài đặt thuế theo Kịch bản Giảng viên vừa làm mẫu.</li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 320px; margin: 25px auto 0;">
+                    <p style="margin: 0 0 10px 0; text-align: center;">Hoàn thành gõ <strong class="highlight">"XONG"</strong> vào chat.</p>
+                    <div id="practice-timer-display" class="timer-display" style="width: 100%; box-sizing: border-box; color: var(--accent-orange); border-color: var(--accent-orange); text-shadow: 0 0 15px rgba(234, 88, 12, 0.4); text-align: center; padding: 10px 0;">10:00</div>
+                    <button class="quiz-btn action-btn" style="width: 100%; box-sizing: border-box; border-color: var(--accent-orange); color: var(--accent-orange); margin-top: 15px;" onclick="startPracticeTimer()">BẮT ĐẦU THỰC HÀNH</button>
+                </div>
+            </section>
+
+            <!-- PHẦN 4: 6 BƯỚC THIẾT LẬP HĐĐT -->
+            <section>
+                <div class="glass-card" style="padding: 50px;">
+                    <h1 class="section-title">PHẦN 4</h1>
+                    <h2 style="margin-top: 20px; margin-bottom: 0;">HƯỚNG DẪN QUY TRÌNH <br> 6 BƯỚC THIẾT LẬP HĐĐT</h2>
+                </div>
+            </section>
+
+            <!-- Slide 12: TỔNG QUAN 6 BƯỚC HĐĐT -->
+            <section>
+                <h2 style="font-size: 1.4em; text-transform: none;">Tổng quan quy trình 6 Bước thiết lập Hóa đơn điện tử</h2>
+                <div class="linear-timeline" style="margin-top: 30px;">
+                    <div class="timeline-item">
+                        <div class="timeline-num">1</div>
+                        <p class="timeline-text">Đăng ký Chữ ký số (CTS) từ xa qua điện thoại</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">2</div>
+                        <p class="timeline-text">Thiết lập Thuế VAT (Trực tiếp) & Nghị quyết 204</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">3</div>
+                        <p class="timeline-text">Kích hoạt phân hệ KiotViet E-Invoice</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">4</div>
+                        <p class="timeline-text">Lập Tờ khai Đăng ký sử dụng HĐĐT (Mẫu 01/ĐKTĐ)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">5</div>
+                        <p class="timeline-text">Thiết lập Mẫu hiển thị Hóa đơn (Nghị định 141)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-num">6</div>
+                        <p class="timeline-text">Kết nối HĐĐT và POS qua mã xác thực OTP</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 13: Chi tiết Bước 1 & 2 (CẬP NHẬT MỚI: SPLIT LOGIC CHUẨN) -->
+            <section>
+                <h2>Giai đoạn Thiết lập ban đầu (Bước 1 & 2)</h2>
+                <div class="split-container">
+                    <!-- Bước 1 nằm giữa -->
+                    <div class="glass-card text-left split-left">
+                        <h3 style="font-size: 1.1em;"><i class="fa-solid fa-pen-nib text-blue"></i> B1: Đăng ký CTS từ xa</h3>
+                        <p style="font-size: 0.9em;">Qua điện thoại di động (Dùng NFC quét CCCD).<br><span class="highlight">Lưu ý:</span> Lưu trữ UUID, Mật khẩu, Mã PIN.</p>
+                        <!-- Click 1: Hiện PP Học B1 -->
+                        <div class="learning-box fragment fade-up" data-fragment-index="1" style="margin-top: auto;">
+                            <i class="fa-solid fa-lightbulb"></i> Phương pháp học: Đọc tài liệu và Xem Video.
+                        </div>
+                    </div>
+                    
+                    <!-- Click 2: Trượt trái & Hiện Connector -->
+                    <div class="tech-connector fragment" data-fragment-index="2">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <!-- Click 2: Hiện Bước 2 -->
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="2">
+                        <h3 style="font-size: 1.1em;"><i class="fa-solid fa-percent text-blue"></i> B2: Thiết lập Thuế VAT</h3>
+                        <ul class="custom-list" style="font-size: 0.9em; margin-top: 10px;">
+                            <li>Phương pháp Trực tiếp.</li>
+                            <li>Kích hoạt "Nghị quyết Giảm thuế 204".</li>
+                        </ul>
+                        <!-- Click 3: Hiện PP Học B2 -->
+                        <div class="learning-box fragment fade-up" data-fragment-index="3" style="margin-top: auto;">
+                            <i class="fa-solid fa-lightbulb"></i> Phương pháp học: Tự tạo gian hàng dùng thử.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 14: Chi tiết Bước 3 & 4 (CẬP NHẬT MỚI: SPLIT LOGIC CHUẨN) -->
+            <section>
+                <h2>Giai đoạn Thiết lập ban đầu (Bước 3 & 4)</h2>
+                <div class="split-container">
+                    <!-- Bước 3 -->
+                    <div class="glass-card text-left split-left">
+                        <h3 style="font-size: 1.1em;"><i class="fa-solid fa-bolt text-blue"></i> B3: Kích hoạt KiotViet e-Invoice</h3>
+                        <p style="font-size: 0.9em;">Thực hiện kích hoạt trực tiếp trên gian hàng bán hàng.</p>
+                        
+                        <div class="learning-box fragment fade-up" data-fragment-index="1" style="margin-top: auto;">
+                            <i class="fa-solid fa-lightbulb"></i> Phương pháp học: Tự tạo gian hàng dùng thử (Điền MST ảo).
+                        </div>
+                    </div>
+                    
+                    <div class="tech-connector fragment" data-fragment-index="2">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <!-- Bước 4 -->
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="2">
+                        <h3 style="font-size: 1.1em;"><i class="fa-solid fa-file-lines text-blue"></i> B4: Lập Tờ khai 01/ĐKTĐ</h3>
+                        <p style="font-size: 0.9em;"><span class="highlight">Lưu ý cực kỳ quan trọng:</span> Khách hàng phải xác thực sinh trắc học trên ứng dụng eTax Mobile trong 24 giờ.</p>
+                        
+                        <div class="learning-box fragment fade-up" data-fragment-index="3" style="margin-top: auto;">
+                            <i class="fa-solid fa-lightbulb"></i> Phương pháp học: Xem Video và Truy cập gian hàng Demo.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 15: Chi tiết Bước 5 & 6 (CẬP NHẬT MỚI: SPLIT LOGIC CHUẨN) -->
+            <section>
+                <h2>Giai đoạn Thiết lập ban đầu (Bước 5 & 6)</h2>
+                <div class="split-container">
+                    <!-- Bước 5 -->
+                    <div class="glass-card text-left split-left">
+                        <h3 style="font-size: 1.1em;"><i class="fa-solid fa-image text-blue"></i> B5: Thiết lập Mẫu HĐĐT</h3>
+                        <p style="font-size: 0.9em;">Tuân thủ Nghị định 141 (Phải hiển thị rõ chi nhánh/địa điểm kinh doanh trên hóa đơn).</p>
+                        
+                        <div class="learning-box fragment fade-up" data-fragment-index="1" style="margin-top: auto;">
+                            <i class="fa-solid fa-lightbulb"></i> Phương pháp học: Truy cập gian hàng Demo trải nghiệm.
+                        </div>
+                    </div>
+                    
+                    <div class="tech-connector fragment" data-fragment-index="2">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <!-- Bước 6 -->
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="2">
+                        <h3 style="font-size: 1.1em;"><i class="fa-solid fa-link text-blue"></i> B6: Kết nối HĐĐT & POS</h3>
+                        <p style="font-size: 0.9em;">Qua mã xác thực OTP gửi về điện thoại.<br><em>Mẹo: Lỗi tải mẫu -> Đăng xuất đăng nhập lại.</em></p>
+                        
+                        <div class="learning-box fragment fade-up" data-fragment-index="3" style="margin-top: auto;">
+                            <i class="fa-solid fa-lightbulb"></i> Phương pháp học: Tự tạo gian hàng dùng thử.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHẦN 5: VẬN HÀNH THỰC TẾ -->
+            <section>
+                <div class="glass-card" style="padding: 50px;">
+                    <h1 class="section-title">PHẦN 5</h1>
+                    <h2 style="margin-top: 20px; margin-bottom: 0;">HƯỚNG DẪN QUY TRÌNH VẬN HÀNH <br> & QUẢN LÝ TÀI KHOẢN</h2>
+                </div>
+            </section>
+
+            <!-- Slide 16: Vận hành thực tế (CẬP NHẬT MỚI: SPLIT) -->
+            <section>
+                <h2>Quy trình Vận hành thực tế tại Cửa hàng</h2>
+                <div class="split-container">
+                    <!-- Thu ngân -->
+                    <div class="glass-card text-left split-left">
+                        <h3 class="text-blue"><i class="fa-solid fa-desktop"></i> Thu Ngân thao tác</h3>
+                        <p style="font-size: 1.1em;">Bán hàng, in hóa đơn tích hợp mã QR tự động mà <span class="highlight">không cần thay đổi thói quen</span> thao tác thanh toán.</p>
+                    </div>
+                    
+                    <div class="tech-connector fragment" data-fragment-index="1">
+                        <div class="circuit-line"><div class="circuit-dot"></div></div>
+                        <i class="fa-solid fa-chevron-right arrow-head"></i>
+                    </div>
+
+                    <!-- Chủ shop -->
+                    <div class="glass-card text-left split-right fragment fade-left" data-fragment-index="1" style="border-top: 4px solid var(--accent-orange);">
+                        <h3 style="color: var(--accent-orange);"><i class="fa-solid fa-user-tie"></i> Chủ Shop xử lý cuối ngày</h3>
+                        <p style="font-size: 1.1em;">Trên màn hình Quản lý: Lọc hóa đơn chưa phát hành hoặc chưa gửi CQT để tiến hành <span class="highlight">Phát hành/Gửi hàng loạt</span>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 17: Phân biệt Tài khoản Thực hành -->
+            <section>
+                <h2>Phân biệt Tài khoản Thực hành</h2>
+                <div class="glass-card text-left" style="padding: 35px 45px;">
+                    <ul class="custom-list">
+                        <li style="margin-bottom: 25px;">
+                            <i class="fa-solid fa-user-shield"></i> <strong style="font-size: 1.2em;">Tài khoản Dùng thử (Tự tạo)</strong>
+                            <br> <span style="font-size: 1.05em; color: #475569;">Dùng để thực hành cấu hình hồ sơ thuế, xem sổ sách/tờ khai và trải nghiệm thiết lập giao diện. <span style="color: #dc2626; font-weight: bold;">(KHÔNG xuất được HĐĐT thật)</span>.</span>
+                        </li>
+                        <hr style="border: 0; border-top: 1px dashed rgba(2,132,199,0.3); margin: 20px 0;">
+                        <li>
+                            <i class="fa-solid fa-server"></i> <strong style="font-size: 1.2em;">Tài khoản Demo ban Đào tạo</strong> <span style="color: var(--primary-blue); font-family: monospace;">(hrtrainingretail)</span>
+                            <br> <span style="font-size: 1.05em; color: #475569;">Dùng để thực hành xuất hóa đơn điện tử Demo thật (Do đã được tích hợp sẵn CTS và tài nguyên hóa đơn Demo).</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PHẦN 6: ĐÁNH GIÁ, TỔNG KẾT & Q&A -->
+            <section>
+                <div class="glass-card" style="padding: 50px;">
+                    <h1 class="section-title">PHẦN 6</h1>
+                    <h2 style="margin-top: 20px; margin-bottom: 0;">ĐÁNH GIÁ, TỔNG KẾT <br> & GIẢI ĐÁP THẮC MẮC</h2>
+                </div>
+            </section>
+
+            <!-- Slide 18: Lộ trình hoàn thành & Chứng chỉ -->
+            <section>
+                <h2>Lộ trình Hoàn thành Khóa học</h2>
+                <p style="font-size: 1.1em; color: var(--primary-blue); font-weight: bold; margin-bottom: 30px;">3 Bước nhận Chứng chỉ tự động trên hệ thống LMS:</p>
+                <div class="grid-3">
+                    <div class="glass-card text-center" style="padding: 25px;">
+                        <div class="timeline-num" style="margin: 0 auto 15px auto;">1</div>
+                        <h3 style="font-size: 1.1em;">Học Lý thuyết</h3>
+                        <p style="font-size: 0.9em; margin-bottom: 0;">Hoàn thành nội dung trên hệ thống.</p>
+                    </div>
+                    <div class="glass-card text-center" style="padding: 25px;">
+                        <div class="timeline-num" style="margin: 0 auto 15px auto;">2</div>
+                        <h3 style="font-size: 1.1em;">Thực hành</h3>
+                        <p style="font-size: 0.9em; margin-bottom: 0;">Thao tác trên tài khoản cá nhân / Demo L&D.</p>
+                    </div>
+                    <div class="glass-card text-center" style="padding: 25px; border-color: var(--tech-green); background: rgba(16, 185, 129, 0.05);">
+                        <div class="timeline-num" style="margin: 0 auto 15px auto; background: var(--tech-green);">3</div>
+                        <h3 style="font-size: 1.1em; color: var(--tech-green);">Làm Bài Kiểm Tra</h3>
+                        <p style="font-size: 0.9em; margin-bottom: 0; font-weight: bold;">Đạt tối thiểu 80%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 19: Khảo sát chất lượng -->
+            <section>
+                <h2>Khảo sát Chất lượng & Góp ý</h2>
+                <div class="grid-2" style="max-width: 900px; margin: 0 auto; gap: 40px;">
+                    <div class="qr-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSfUjSF4NzBAf9AQhWhs09eE-a7InRHjAFcc_ZdeqlQl3F7R0A%2Fviewform&bgcolor=ffffff&color=0284c7" alt="QR Survey">
+                        <p style="margin-top:15px; font-size: 0.9em; font-weight: bold; color: var(--primary-blue);">Quét mã QR thu thập ý kiến đánh giá</p>
+                    </div>
+                    <div class="glass-card" style="padding: 30px;">
+                        <h3 style="margin:0 0 20px 0; font-size: 1.2em;"><i class="fa-regular fa-clock"></i> Thời gian điền Form</h3>
+                        <div id="survey-timer-display" class="timer-display">02:00</div>
+                        <br>
+                        <button class="quiz-btn action-btn" id="btn-start-survey" onclick="startSurveyTimer(this)">
+                            <i class="fa-solid fa-play"></i> BẮT ĐẦU ĐẾM NGƯỢC
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 20: Q&A & Hỗ trợ -->
+            <section>
+                <div class="glass-card" style="padding: 60px;">
+                    <i class="fa-solid fa-comments" style="font-size: 4em; color: var(--tech-cyan); margin-bottom: 10px;"></i>
+                    <h1 class="section-title" style="font-size: 3em !important;">Q & A</h1>
+                    <p style="font-size: 1.2em; margin-top: 20px;">
+                        Giải đáp thắc mắc chuyên sâu và tình huống thực tế thường gặp.<br>
+                        <span style="font-size: 0.85em; color: var(--accent-orange); font-weight: bold;">(Các kênh hỗ trợ nội bộ đã được chia sẻ trong khung chat)</span>
+                    </p>
+                    <div style="height: 1px; background: rgba(0,0,0,0.1); width: 50%; margin: 40px auto;"></div>
+                    <h3 style="color: var(--primary-blue); margin-bottom: 0;">Xin trân trọng cảm ơn!</h3>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            transition: 'fade', 
+            backgroundTransition: 'fade'
+        });
+
+        // Âm thanh chuông báo
+        function playTechBellSound() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const ctx = new AudioContext();
+            
+            const freqs = [800, 1200]; 
+            freqs.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + (i * 0.2));
+                
+                gainNode.gain.setValueAtTime(0, ctx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.2, ctx.currentTime + (i * 0.2) + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i * 0.2) + 0.5);
+                
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                
+                osc.start(ctx.currentTime + (i * 0.2));
+                osc.stop(ctx.currentTime + (i * 0.2) + 0.5);
+            });
+        }
+
+        // Logic đếm ngược chung
+        function startTimer(displayId, durationSec, callbackObj) {
+            let display = document.getElementById(displayId);
+            let timer = durationSec;
+            
+            if(callbackObj.interval) clearInterval(callbackObj.interval);
+            
+            callbackObj.interval = setInterval(function () {
+                let minutes = parseInt(timer / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(callbackObj.interval);
+                    display.textContent = "00:00";
+                    display.style.color = "#dc2626";
+                    display.style.borderColor = "#dc2626";
+                    playTechBellSound();
+                }
+            }, 1000);
+        }
+
+        let checkinTimerObj = { interval: null };
+        function startCheckinTimer(btn) {
+            btn.style.display = 'none';
+            startTimer('checkin-timer-display', 120, checkinTimerObj);
+        }
+
+        let practiceTimerObj = { interval: null };
+        function startPracticeTimer() {
+            startTimer('practice-timer-display', 600, practiceTimerObj);
+        }
+        
+        let surveyTimerObj = { interval: null };
+        function startSurveyTimer(btn) {
+            btn.style.display = 'none';
+            startTimer('survey-timer-display', 120, surveyTimerObj);
+        }
+
+        // Logic Mini Quiz 1 câu
+        function processAnswer(btn, isCorrect, correctAnsText) {
+            let parent = btn.parentElement;
+            let buttons = parent.querySelectorAll('.quiz-btn');
+            
+            buttons.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                btn.innerHTML += ' <i class="fa-solid fa-check"></i>';
+            } else {
+                btn.classList.add('wrong');
+                btn.innerHTML += ' <i class="fa-solid fa-xmark"></i>';
+                setTimeout(() => {
+                    buttons.forEach(b => {
+                        if(b.innerText.includes(correctAnsText)) b.classList.add('correct');
+                    });
+                }, 600);
+            }
+        }
+    </script>
+</body>
+</html>
