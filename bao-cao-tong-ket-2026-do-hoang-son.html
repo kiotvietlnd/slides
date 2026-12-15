@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Tổng Kết Năm 2026 — Đỗ Hoàng Sơn | Team Đào tạo (L&amp;D)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            kv: {
+              navy: '#002957',
+              blue: '#0070F4',
+              blueDark: '#1258C2',
+              cyan: '#3AE3FF',
+              green: '#00B63E',
+              lime: '#5BE92A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --kv-navy: #002957;
+      --kv-blue: #0070F4;
+      --kv-green: #00B63E;
+      --kv-bg: #F8FAFC;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--kv-bg);
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .kv-hero-gradient {
+      background: linear-gradient(135deg, #002957 0%, #063F7C 52%, #0070F4 100%);
+    }
+
+    .kv-green-gradient {
+      background: linear-gradient(135deg, #00B63E 0%, #10B981 100%);
+    }
+
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .kv-table th,
+    .kv-table td {
+      border: 1px solid #CBD5E1;
+    }
+
+    .kv-table thead th {
+      background-color: #002957;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .kv-table tbody tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+
+    .kv-table tbody tr:hover {
+      background-color: #EFF6FF;
+    }
+
+    .kv-table tfoot td {
+      background-color: #EFF6FF;
+      color: #002957;
+      font-weight: 800;
+      border-top: 2px solid #0070F4;
+    }
+
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .url-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0070F4;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .url-chip:hover {
+      background-color: #0070F4;
+      color: #FFFFFF;
+      border-color: #0070F4;
+    }
+
+    .filter-pill {
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background-color: #0070F4;
+      color: #FFFFFF;
+      border-color: #0070F4;
+      box-shadow: 0 2px 6px rgba(0, 112, 244, 0.25);
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .section-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .break-inside-avoid {
+        break-inside: avoid;
+      }
+      .kv-table tr {
+        break-inside: avoid;
+      }
+      a {
+        color: #002957 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BRAND HEADER BAR -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-40 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#top" class="shrink-0 flex items-center" title="KiotViet">
+          <img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976"
+               alt="KiotViet Logo"
+               class="h-7 sm:h-8 w-auto object-contain">
+        </a>
+        <div class="hidden sm:block h-5 w-px bg-slate-200"></div>
+        <span class="hidden sm:inline-block text-xs font-extrabold uppercase tracking-wider text-kv-navy whitespace-nowrap">
+          Team Đào tạo (L&amp;D)
+        </span>
+      </div>
+
+      <nav id="top-nav" class="hidden xl:flex items-center gap-1 no-print">
+        <a href="#sec-1" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">1. HDSD</a>
+        <a href="#sec-2" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">2. Video</a>
+        <a href="#sec-3" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">3. Giảng dạy</a>
+        <a href="#sec-4" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">4. PTSP</a>
+        <a href="#sec-5" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">5. LMS</a>
+        <a href="#sec-6" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">6. Công cụ &amp; AI</a>
+        <a href="#sec-7" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">7. Team</a>
+        <a href="#sec-8" class="nav-pill whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue transition-colors">8. URLs</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0 no-print">
+        <button onclick="window.print()"
+                class="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-kv-navy hover:bg-kv-blue text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+          <i class="fa-solid fa-print"></i>
+          <span>In / Xuất PDF</span>
+        </button>
+      </div>
+    </div>
+    <!-- Compact single-line scroll nav for tablet/mobile -->
+    <div class="xl:hidden border-t border-slate-100 bg-slate-50/90 px-4 py-1.5 overflow-x-auto no-print">
+      <div class="flex items-center gap-1.5 w-max mx-auto">
+        <a href="#sec-1" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">1. HDSD</a>
+        <a href="#sec-2" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">2. Video</a>
+        <a href="#sec-3" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">3. Giảng dạy</a>
+        <a href="#sec-4" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">4. PTSP</a>
+        <a href="#sec-5" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">5. LMS</a>
+        <a href="#sec-6" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">6. Công cụ &amp; AI</a>
+        <a href="#sec-7" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">7. Team</a>
+        <a href="#sec-8" class="whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-blue-50 hover:text-kv-blue">8. URLs</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section id="top" class="kv-hero-gradient text-white relative overflow-hidden">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-kv-cyan/10 blur-2xl pointer-events-none"></div>
+    <div class="absolute -left-16 -bottom-20 w-72 h-72 rounded-full bg-kv-green/15 blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-kv-lime"></span>
+            <span>Báo cáo tổng kết năm • 2026</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            BÁO CÁO TỔNG KẾT CÔNG TÁC NĂM 2026
+          </h1>
+          <p class="text-sm sm:text-base text-sky-100 leading-relaxed">
+            Tổng hợp kết quả thực hiện công tác biên soạn học liệu HDSD, sản xuất video, giảng dạy, vận hành LMS, phát triển công cụ AI &amp; hỗ trợ đồng đội trong năm 2026.
+          </p>
+        </div>
+
+        <div class="bg-white/12 backdrop-blur-xs border border-white/20 rounded-2xl p-4 sm:p-5 min-w-[270px] space-y-2.5 text-sm">
+          <div class="flex items-center justify-between gap-4 border-b border-white/15 pb-2">
+            <span class="text-sky-200 text-xs uppercase font-semibold">Nhân sự</span>
+            <span class="font-extrabold text-white">Đỗ Hoàng Sơn</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-white/15 pb-2">
+            <span class="text-sky-200 text-xs uppercase font-semibold">Vị trí</span>
+            <span class="font-bold text-white">Chuyên viên Đào tạo</span>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-sky-200 text-xs uppercase font-semibold">Thời điểm báo cáo</span>
+            <span class="font-bold text-kv-cyan">15/12/2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP KPI HIGHLIGHTS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
+        <div class="bg-white rounded-2xl p-4 text-slate-800 shadow-md border border-white/60">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Kho bài viết HDSD</span>
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-kv-blue flex items-center justify-center"><i class="fa-solid fa-book-open"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-kv-navy">665</div>
+          <div class="text-xs text-slate-600 mt-1">
+            <span class="font-bold text-kv-green">100%</span> Infographic • <span class="font-bold text-kv-blue">283</span> Video (42,6%)
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 text-slate-800 shadow-md border border-white/60">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Khóa học LMS đã xuất bản</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-kv-green flex items-center justify-center"><i class="fa-solid fa-graduation-cap"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-kv-navy">25 <span class="text-sm font-bold text-slate-500">khóa</span></div>
+          <div class="text-xs text-slate-600 mt-1">
+            <span class="font-bold text-kv-navy">119</span> chương • <span class="font-bold text-kv-navy">573</span> bài tổng thể
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 text-slate-800 shadow-md border border-white/60">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Bài học E-Learning</span>
+            <span class="w-8 h-8 rounded-lg bg-sky-50 text-kv-blue flex items-center justify-center"><i class="fa-solid fa-laptop-code"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-kv-navy">529</div>
+          <div class="text-xs text-slate-600 mt-1">
+            <span class="font-bold text-kv-blue">17</span> trắc nghiệm • <span class="font-bold text-kv-blue">15</span> bài tập tự luận
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 text-slate-800 shadow-md border border-white/60">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Đào tạo &amp; Công cụ AI</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-kv-green flex items-center justify-center"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-kv-navy">3 <span class="text-sm font-bold text-slate-500">khóa KT</span></div>
+          <div class="text-xs text-slate-600 mt-1">
+            Hệ sinh thái <span class="font-bold text-kv-green">6+ công cụ</span> &amp; khóa Channel Manager
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8 flex-1 w-full">
+
+    <!-- SECTION 1: HDSD -->
+    <section id="sec-1" class="section-card p-5 sm:p-7 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-kv-blue border border-blue-200 flex items-center justify-center text-lg font-bold shrink-0">
+            <i class="fa-solid fa-file-lines"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-kv-navy">1. Biên soạn và chuẩn hóa tài liệu Hướng dẫn sử dụng (HDSD)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Thống kê 4 ngành hàng trên WordPress</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://docs.google.com/spreadsheets/d/1ngwn5--azBLTz8Io1cqxyBRCkykr6qfqjSw36Il3D70/edit?gid=1450493794#gid=1450493794"
+             target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-table"></i>
+            <span>Sheet Tổng hợp HDSD</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <a href="https://www.kiotviet.vn/ho-tro/"
+             target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-globe"></i>
+            <span>kiotviet.vn/ho-tro</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-300">
+        <table class="kv-table text-sm">
+          <thead>
+            <tr>
+              <th class="px-3 py-3 text-center w-14">STT</th>
+              <th class="px-4 py-3 text-left">Ngành hàng</th>
+              <th class="px-4 py-3 text-center">Số lượng bài viết</th>
+              <th class="px-4 py-3 text-center">Bài có Infographic</th>
+              <th class="px-4 py-3 text-center">Tỷ lệ Infographic</th>
+              <th class="px-4 py-3 text-center">Bài có Video</th>
+              <th class="px-4 py-3 text-center">Tỷ lệ Video</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-3 py-3 text-center font-semibold text-slate-600">1</td>
+              <td class="px-4 py-3 font-bold text-kv-navy">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-kv-blue"></span>
+                  Retail (Bán lẻ)
+                </span>
+              </td>
+              <td class="px-4 py-3 text-center font-bold">189</td>
+              <td class="px-4 py-3 text-center font-semibold">189</td>
+              <td class="px-4 py-3 text-center">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-kv-green border border-emerald-200">100,0%</span>
+              </td>
+              <td class="px-4 py-3 text-center font-semibold">110</td>
+              <td class="px-4 py-3 text-center">
+                <div class="inline-flex items-center gap-2">
+                  <div class="w-16 h-2 rounded-full bg-slate-200 overflow-hidden hidden sm:block">
+                    <div class="h-full bg-kv-blue rounded-full" style="width: 58.2%"></div>
+                  </div>
+                  <span class="font-bold text-kv-blue">58,2%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 text-center font-semibold text-slate-600">2</td>
+              <td class="px-4 py-3 font-bold text-kv-navy">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-kv-green"></span>
+                  FNB (Nhà hàng - Quán ăn)
+                </span>
+              </td>
+              <td class="px-4 py-3 text-center font-bold">184</td>
+              <td class="px-4 py-3 text-center font-semibold">184</td>
+              <td class="px-4 py-3 text-center">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-kv-green border border-emerald-200">100,0%</span>
+              </td>
+              <td class="px-4 py-3 text-center font-semibold">69</td>
+              <td class="px-4 py-3 text-center">
+                <div class="inline-flex items-center gap-2">
+                  <div class="w-16 h-2 rounded-full bg-slate-200 overflow-hidden hidden sm:block">
+                    <div class="h-full bg-kv-blue rounded-full" style="width: 37.5%"></div>
+                  </div>
+                  <span class="font-bold text-kv-blue">37,5%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 text-center font-semibold text-slate-600">3</td>
+              <td class="px-4 py-3 font-bold text-kv-navy">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                  Salon (Làm đẹp)
+                </span>
+              </td>
+              <td class="px-4 py-3 text-center font-bold">150</td>
+              <td class="px-4 py-3 text-center font-semibold">150</td>
+              <td class="px-4 py-3 text-center">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-kv-green border border-emerald-200">100,0%</span>
+              </td>
+              <td class="px-4 py-3 text-center font-semibold">58</td>
+              <td class="px-4 py-3 text-center">
+                <div class="inline-flex items-center gap-2">
+                  <div class="w-16 h-2 rounded-full bg-slate-200 overflow-hidden hidden sm:block">
+                    <div class="h-full bg-kv-blue rounded-full" style="width: 38.7%"></div>
+                  </div>
+                  <span class="font-bold text-kv-blue">38,7%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 text-center font-semibold text-slate-600">4</td>
+              <td class="px-4 py-3 font-bold text-kv-navy">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  Hotel (Khách sạn)
+                </span>
+              </td>
+              <td class="px-4 py-3 text-center font-bold">142</td>
+              <td class="px-4 py-3 text-center font-semibold">142</td>
+              <td class="px-4 py-3 text-center">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-kv-green border border-emerald-200">100,0%</span>
+              </td>
+              <td class="px-4 py-3 text-center font-semibold">46</td>
+              <td class="px-4 py-3 text-center">
+                <div class="inline-flex items-center gap-2">
+                  <div class="w-16 h-2 rounded-full bg-slate-200 overflow-hidden hidden sm:block">
+                    <div class="h-full bg-kv-blue rounded-full" style="width: 32.4%"></div>
+                  </div>
+                  <span class="font-bold text-kv-blue">32,4%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td class="px-3 py-3 text-center"></td>
+              <td class="px-4 py-3">TỔNG CỘNG (4 ngành hàng)</td>
+              <td class="px-4 py-3 text-center">665</td>
+              <td class="px-4 py-3 text-center">665</td>
+              <td class="px-4 py-3 text-center text-kv-green">100,0%</td>
+              <td class="px-4 py-3 text-center">283</td>
+              <td class="px-4 py-3 text-center text-kv-blue">42,6%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- GRID 2 COLUMNS: SECTION 2, 3, 4 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- SECTION 2: VIDEO -->
+      <section id="sec-2" class="section-card p-5 sm:p-6 flex flex-col justify-between scroll-mt-20">
+        <div>
+          <div class="flex items-center gap-3 pb-3 mb-4 border-b border-slate-200">
+            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-kv-navy">2. Cập nhật &amp; Sản xuất Video</h2>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-green mt-1 shrink-0"></i>
+              <span><strong>Viết kịch bản cho Thắng</strong> thực hiện quay, dựng và cập nhật video lên kênh <strong>Hướng dẫn sử dụng KiotViet</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-green mt-1 shrink-0"></i>
+              <span><strong>Trực tiếp tạo video</strong> nội dung đào tạo, giới thiệu tính năng trên kênh <strong>Đào tạo KiotViet</strong>.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pt-4 mt-5 border-t border-slate-100 flex flex-wrap gap-2">
+          <a href="https://www.youtube.com/@HDSDPhanmemKiotViet/" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-brands fa-youtube text-red-600"></i>
+            <span>HDSD KiotViet</span>
+          </a>
+          <a href="https://www.youtube.com/@daotaokiotviet" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-brands fa-youtube text-red-600"></i>
+            <span>Đào tạo KiotViet</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 3: THAM GIA ĐÀO TẠO -->
+      <section id="sec-3" class="section-card p-5 sm:p-6 flex flex-col justify-between scroll-mt-20">
+        <div>
+          <div class="flex items-center gap-3 pb-3 mb-4 border-b border-slate-200">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-kv-blue border border-blue-200 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-kv-navy">3. Tham gia Đào tạo Sản phẩm</h2>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-blue mt-1 shrink-0"></i>
+              <span>Chỉ tham gia <strong>giảng dạy trực tiếp 3 khóa Kế toán</strong> (Kế toán 01 &amp; Kế toán 02).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-blue mt-1 shrink-0"></i>
+              <span>Hỗ trợ <strong>Vi</strong> theo dõi (follow) sát sao các lớp đào tạo sản phẩm.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-blue mt-1 shrink-0"></i>
+              <span>Hỗ trợ <strong>test Kỹ năng Direct Sales</strong> và <strong>review cuối buổi học</strong> cho các lớp <strong>Tái ký</strong>.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pt-4 mt-5 border-t border-slate-100 flex flex-wrap gap-2">
+          <a href="https://kiotvietlnd.github.io/elearning/khoa-hoc/dao-tao-san-pham-ke-toan-01.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Kế toán 01</span>
+          </a>
+          <a href="https://kiotvietlnd.github.io/elearning/khoa-hoc/dao-tao-san-pham-ke-toan-02.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Kế toán 02</span>
+          </a>
+          <a href="https://kiotvietlnd.github.io/tools/testds.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Test Direct Sales</span>
+          </a>
+          <a href="https://kiotvietlnd.github.io/elearning/khoa-hoc-tai-ky/" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Lộ trình Tái ký</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PTSP & XÓM ĐÀO -->
+      <section id="sec-4" class="section-card p-5 sm:p-6 flex flex-col justify-between scroll-mt-20">
+        <div>
+          <div class="flex items-center gap-3 pb-3 mb-4 border-b border-slate-200">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kv-green border border-emerald-200 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-kv-navy">4. Phối hợp PTSP &amp; Truyền thông</h2>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-green mt-1 shrink-0"></i>
+              <span>Phối hợp với các team <strong>PTSP</strong> truyền thông kịp thời các <strong>tính năng mới</strong> trên kênh nội bộ <strong>Xóm Đào</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-kv-green mt-1 shrink-0"></i>
+              <span>Tổ chức các buổi <strong>Online Meeting</strong> cập nhật nghiệp vụ và giải đáp tính năng mới về <strong>FNB, Salon, Hotel, Kế toán,...</strong></span>
+            </li>
+          </ul>
+        </div>
+        <div class="pt-4 mt-5 border-t border-slate-100 flex flex-wrap gap-2">
+          <a href="https://mail.google.com/mail/u/0/#chat/space/AAAAEOKr7G8" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-comments"></i>
+            <span>Xóm Đào (Google Chat)</span>
+          </a>
+          <a href="https://kiotvietlnd.github.io/elearning/tinh-nang-moi/" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Tính năng mới</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 5: LMS E-LEARNING (FULL TABLE 25 COURSES) -->
+    <section id="sec-5" class="section-card p-5 sm:p-7 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-kv-blue border border-blue-200 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-kv-navy">5. Xây dựng và cập nhật các Khóa học E-Learning trên LMS</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Thống kê chi tiết 25 khóa học đã xuất bản trên hệ thống LMS (cập nhật 15/12/2026)</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://daotao.kiotviet.com/" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>LMS daotao.kiotviet.com</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <a href="https://kiotvietlnd.github.io/elearning/" target="_blank" rel="noopener noreferrer" class="url-chip">
+            <i class="fa-solid fa-laptop"></i>
+            <span>Cổng E-Learning L&amp;D</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CATEGORY FILTER -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+        <div class="flex flex-wrap items-center gap-2" id="course-filters">
+          <button type="button" data-filter="all" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 cursor-pointer">
+            Tất cả (25)
+          </button>
+          <button type="button" data-filter="Đào tạo sản phẩm cơ bản Tái ký" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 cursor-pointer hover:border-kv-blue">
+            Cơ bản Tái ký (8)
+          </button>
+          <button type="button" data-filter="Đào tạo sản phẩm cơ bản" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 cursor-pointer hover:border-kv-blue">
+            Sản phẩm Cơ bản (7)
+          </button>
+          <button type="button" data-filter="Đào tạo sản phẩm Chuyên ngành" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 cursor-pointer hover:border-kv-blue">
+            Chuyên ngành 01–02 (10)
+          </button>
+        </div>
+        <div class="text-xs text-slate-500 font-medium">
+          Hiển thị: <span id="visible-count" class="font-bold text-kv-navy">25</span> / 25 khóa học
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-300">
+        <table class="kv-table text-xs sm:text-sm" id="lms-table">
+          <thead>
+            <tr>
+              <th class="px-2.5 py-3 text-center w-12">STT</th>
+              <th class="px-3 py-3 text-left min-w-[200px]">Phân loại</th>
+              <th class="px-3 py-3 text-left min-w-[260px]">Tên khóa học</th>
+              <th class="px-2.5 py-3 text-center">Số chương</th>
+              <th class="px-2.5 py-3 text-center">Tổng số bài</th>
+              <th class="px-2.5 py-3 text-center">Bài học E-Learning</th>
+              <th class="px-3 py-3 text-left min-w-[210px]">Bài tập</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">1</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet FNB - TK1A (Sáng)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">8</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">7</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">2</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet FNB - TK1B (Chiều)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">6</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">5</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">3</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet FNB - TK2A (Sáng)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">9</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">8</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">4</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet FNB - TK2B (Chiều)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">8</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">7</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">5</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet Retail - TK1A (Sáng)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">8</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">7</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">6</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet Retail - TK1B (Chiều)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">8</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">7</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">7</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet Retail - TK2A (Sáng)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">7</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">6</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản Tái ký">
+              <td class="px-2.5 py-2.5 text-center font-semibold">8</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Đào tạo sản phẩm cơ bản Tái ký</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">[Tái ký] Đào tạo Sản phẩm KiotViet Retail - TK2B (Chiều)</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">8</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">7</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">9</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet FNB - Buổi 02</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">14</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">12</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">10</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet FNB - Buổi 03</td>
+              <td class="px-2.5 py-2.5 text-center">5</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">13</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">11</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">11</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet Hotel - Buổi 03</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">14</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">12</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">12</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet Retail - Buổi 01</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">12</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">10</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">13</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet Retail - Buổi 02</td>
+              <td class="px-2.5 py-2.5 text-center">3</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">11</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">9</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">14</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet Retail - Buổi 03</td>
+              <td class="px-2.5 py-2.5 text-center">4</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">10</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">8</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm cơ bản">
+              <td class="px-2.5 py-2.5 text-center font-semibold">15</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-kv-green border border-emerald-200">Đào tạo sản phẩm cơ bản</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Cơ bản KiotViet Salon - Buổi 02</td>
+              <td class="px-2.5 py-2.5 text-center">7</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">14</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-slate-400">0</td>
+              <td class="px-3 py-2.5 text-slate-700">12 bài nhúng trang hướng dẫn kiotviet.vn; 1 bài trắc nghiệm; 1 bài tập tự luận</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">16</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet FNB 01</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">55</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">54</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">17</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet FNB 02</td>
+              <td class="px-2.5 py-2.5 text-center">5</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">42</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">41</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">18</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet Hotel 01</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">39</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">38</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">19</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet Hotel 02</td>
+              <td class="px-2.5 py-2.5 text-center">5</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">42</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">41</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">20</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet Retail 01</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">50</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">49</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">21</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet Retail 02</td>
+              <td class="px-2.5 py-2.5 text-center">5</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">52</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">51</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">22</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet Salon 01</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">43</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">42</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">23</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm KiotViet Salon 02</td>
+              <td class="px-2.5 py-2.5 text-center">5</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">42</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">41</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">24</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Kế toán 01</td>
+              <td class="px-2.5 py-2.5 text-center">6</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">19</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">18</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+            <tr data-cat="Đào tạo sản phẩm Chuyên ngành">
+              <td class="px-2.5 py-2.5 text-center font-semibold">25</td>
+              <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-kv-blue border border-blue-200">Đào tạo sản phẩm Chuyên ngành</span></td>
+              <td class="px-3 py-2.5 font-semibold text-slate-800">Đào tạo Sản phẩm Kế toán 02</td>
+              <td class="px-2.5 py-2.5 text-center">8</td>
+              <td class="px-2.5 py-2.5 text-center font-semibold">39</td>
+              <td class="px-2.5 py-2.5 text-center font-bold text-kv-blue">38</td>
+              <td class="px-3 py-2.5 text-slate-700">1 bài trắc nghiệm</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td class="px-2.5 py-3 text-center"></td>
+              <td class="px-3 py-3"></td>
+              <td class="px-3 py-3">TỔNG (25 khóa đã xuất bản)</td>
+              <td class="px-2.5 py-3 text-center">119</td>
+              <td class="px-2.5 py-3 text-center">573</td>
+              <td class="px-2.5 py-3 text-center text-kv-blue">529</td>
+              <td class="px-3 py-3">12 bài nhúng kiotviet.vn; 17 bài trắc nghiệm; 15 bài tập tự luận</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: KỸ NĂNG TRAU DỒI & CÔNG CỤ -->
+    <section id="sec-6" class="section-card p-5 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kv-green border border-emerald-200 flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-kv-navy">6. Trau dồi kỹ năng, Ứng dụng AI &amp; Phát triển công cụ công việc</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Chuyển đổi số quy trình biên soạn học liệu, tương tác lớp học và xây dựng khóa chuyên sâu cho DVKH</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Box 1: Ứng dụng AI tự động hóa -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-kv-navy font-extrabold text-sm sm:text-base mb-2.5">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-kv-blue flex items-center justify-center text-xs"><i class="fa-solid fa-robot"></i></span>
+              <span>Ứng dụng AI tự động hóa các công việc</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-check text-kv-blue mt-1 text-xs shrink-0"></i>
+                <span>Cải tiến liên tục nội dung bài học E-Learning, làm video và viết hướng dẫn sử dụng.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-check text-kv-blue mt-1 text-xs shrink-0"></i>
+                <span><strong>Tạo HDSD từ AI</strong> có bao gồm <strong>chụp màn hình tự động</strong> <span class="inline-block px-1.5 py-0.5 rounded bg-blue-100 text-kv-blue text-[11px] font-bold">12/2026</span>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-check text-kv-blue mt-1 text-xs shrink-0"></i>
+                <span>Tự động hóa quy trình tạo <strong>Video, Infographic, Quiz, Slides, bài học E-Learning</strong> trực tiếp từ tài liệu HDSD.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-check text-kv-blue mt-1 text-xs shrink-0"></i>
+                <span><strong>Cập nhật trang tin Tính năng mới tự động</strong> ngay khi phát sinh bài học E-Learning mới.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2">
+            <a href="https://kiotvietlnd.github.io/elearning/" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-laptop-file"></i><span>Hệ thống E-Learning</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/elearning/tinh-nang-moi/" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-sparkles"></i><span>Trang Tính năng mới</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Box 2: Nền tảng AI đang sử dụng -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-kv-navy font-extrabold text-sm sm:text-base mb-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-kv-green flex items-center justify-center text-xs"><i class="fa-solid fa-microchip"></i></span>
+              <span>Nền tảng AI đang sử dụng</span>
+            </div>
+            <div class="space-y-3.5 text-sm">
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <div class="flex items-center gap-2 font-extrabold text-kv-navy text-xs uppercase tracking-wider mb-2">
+                  <i class="fa-brands fa-google text-kv-blue"></i>
+                  <span>Google AI Ecosystem</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-kv-navy border border-blue-200 text-xs font-bold">Gemini</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-kv-navy border border-blue-200 text-xs font-bold">Antigravity</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-kv-navy border border-blue-200 text-xs font-bold">Gemini Notebook</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-kv-navy border border-blue-200 text-xs font-bold">Google Flow</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-kv-navy border border-blue-200 text-xs font-bold">AI Studio</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <div class="flex items-center gap-2 font-extrabold text-kv-navy text-xs uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-terminal text-kv-green"></i>
+                  <span>Anthropic / Claude Ecosystem</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-kv-navy border border-emerald-200 text-xs font-bold">Claude Code</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-kv-navy border border-emerald-200 text-xs font-bold">Fleet Agent (Ahaslides)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500">
+            <i class="fa-solid fa-bolt text-kv-green mr-1"></i>
+            Kết hợp đa nền tảng phục vụ tự động hóa biên soạn, lập trình công cụ và sản xuất đa phương tiện.
+          </div>
+        </div>
+
+        <!-- Box 3: Tương tác trên lớp -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-kv-navy font-extrabold text-sm sm:text-base mb-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-kv-green flex items-center justify-center text-xs"><i class="fa-solid fa-users-gear"></i></span>
+              <span>Công cụ tương tác trực tiếp trên lớp</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Triển khai hệ thống <strong>nộp bài tập online</strong> trên lớp <strong>Kế toán 01</strong> (học viên nộp và giảng viên chấm trực tiếp) và cổng thực hành / dashboard theo dõi cho lớp <strong>Tái ký</strong>.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2">
+            <a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/ke-toan-01/student.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-user-graduate"></i><span>Kế toán 01 (HV)</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/ke-toan-01/teacher.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-chalkboard-user"></i><span>Kế toán 01 (GV)</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/tai-ky/" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-terminal"></i><span>Thực hành Tái ký</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/tai-ky/view-giang-vien.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-check-double"></i><span>Chấm bài Tái ký (GV)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Box 4: Công cụ phục vụ công việc -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-kv-navy font-extrabold text-sm sm:text-base mb-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-kv-blue flex items-center justify-center text-xs"><i class="fa-solid fa-toolbox"></i></span>
+              <span>Xây dựng công cụ phục vụ công việc</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Tự thiết kế và vận hành bộ công cụ hỗ trợ sản xuất &amp; đánh giá đào tạo: <strong>HTML Preview</strong>, <strong>Spotlight It</strong>, <strong>Tool review Tái ký</strong> và <strong>Dashboard review Tái ký</strong>.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2">
+            <a href="https://kiotvietlnd.github.io/tools/htmlviewer.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-code"></i><span>HTML Preview</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/tools/spotlight-it.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-highlighter"></i><span>Spotlight It</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/quiz/review-tai-ky/trainer.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-pen-to-square"></i><span>Tool review Tái ký</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/quiz/review-tai-ky/manager.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-chart-line"></i><span>Dashboard review Tái ký</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Box 5: Channel Manager & Ticket -->
+        <div class="md:col-span-2 p-4 sm:p-5 rounded-xl bg-blue-50/60 border border-blue-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-kv-navy font-extrabold text-sm sm:text-base mb-2">
+              <span class="w-7 h-7 rounded-lg bg-kv-blue text-white flex items-center justify-center text-xs"><i class="fa-solid fa-hotel"></i></span>
+              <span>Thử nghiệm khóa chuyên sâu KiotViet Channel Manager cho DVKH &amp; Hệ thống Ticket góp ý</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Đang thử nghiệm xây dựng khóa học chuyên sâu <strong>KiotViet Channel Manager</strong> dành cho <strong>DVKH</strong> kèm <strong>hệ thống Ticket nhận góp ý từ Team Leader</strong> nhằm chuẩn hóa mô hình và định hướng xây dựng các khóa học chuyên sâu theo nhu cầu thực tế trong thời gian tới.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-blue-200 flex flex-wrap gap-2">
+            <a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/ke-hoach-khoa-hoc.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-list-check"></i><span>Kế hoạch khóa học</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-1-ban-chat-channel-manager.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-book"></i><span>Bài mẫu 1.1</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/quan-ly-ticket.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-ticket"></i><span>Hệ thống Ticket góp ý</span>
+            </a>
+            <a href="https://kiotvietlnd.github.io/quiz/khoa-hoc/channel-manager.html" target="_blank" rel="noopener noreferrer" class="url-chip">
+              <i class="fa-solid fa-circle-question"></i><span>Quiz ôn tập CM</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TƯƠNG TÁC TRONG TEAM -->
+    <section id="sec-7" class="section-card p-5 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-200">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kv-green border border-emerald-200 flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-people-arrows"></i>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-kv-navy">7. Tương tác và chia sẻ chuyên môn trong team</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Lan tỏa năng lực ứng dụng AI và nâng cao hiệu suất chung của đội ngũ L&amp;D</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-kv-navy mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-share-nodes text-kv-blue"></i>
+            <span>Chia sẻ phương pháp AI</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Chủ động chia sẻ kinh nghiệm, quy trình và cách khai thác hiệu quả các công cụ AI vào công việc đào tạo hàng ngày cho các thành viên trong team.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-kv-navy mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-pen-nib text-kv-green"></i>
+            <span>Hỗ trợ Huyền Trang</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Hướng dẫn và đồng hành giúp <strong>Huyền Trang</strong> vận dụng thành thạo công cụ AI để biên soạn, chuẩn hóa và tăng tốc quy trình viết tài liệu HDSD.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-kv-navy mb-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-folder-open text-kv-blue"></i>
+            <span>Hỗ trợ Vi &amp; đồng nghiệp</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            Hướng dẫn <strong>Vi</strong> ứng dụng AI trong công tác chuẩn bị giáo án, tài liệu giảng dạy cho các lớp đào tạo sản phẩm và sẵn sàng hỗ trợ các thành viên khác khi cần.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PHỤ LỤC URL -->
+    <section id="sec-8" class="section-card p-5 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-kv-blue border border-blue-200 flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-link"></i>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-kv-navy">8. Phụ lục: Tổng hợp các URL liên quan</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Danh sách liên kết hệ thống, kênh truyền thông, học liệu và công cụ đã triển khai</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-300">
+        <table class="kv-table text-xs sm:text-sm">
+          <thead>
+            <tr>
+              <th class="px-3 py-3 text-left w-44">Nhóm công việc</th>
+              <th class="px-4 py-3 text-left w-64">Tên hệ thống / Tài liệu</th>
+              <th class="px-4 py-3 text-left">Đường dẫn (URL)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">HDSD</td>
+              <td class="px-4 py-2.5 font-medium">Google Sheet Tổng hợp Wordpress HDSD</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://docs.google.com/spreadsheets/d/1ngwn5--azBLTz8Io1cqxyBRCkykr6qfqjSw36Il3D70/edit?gid=1450493794#gid=1450493794" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://docs.google.com/spreadsheets/d/1ngwn5--azBLTz8Io1cqxyBRCkykr6qfqjSw36Il3D70/edit?gid=1450493794#gid=1450493794</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">HDSD</td>
+              <td class="px-4 py-2.5 font-medium">Trang Hỗ trợ KiotViet (WordPress)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://www.kiotviet.vn/ho-tro/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://www.kiotviet.vn/ho-tro/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Video</td>
+              <td class="px-4 py-2.5 font-medium">Kênh YouTube Hướng dẫn sử dụng KiotViet</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://www.youtube.com/@HDSDPhanmemKiotViet/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://www.youtube.com/@HDSDPhanmemKiotViet/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Video</td>
+              <td class="px-4 py-2.5 font-medium">Kênh YouTube Đào tạo KiotViet</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://www.youtube.com/@daotaokiotviet" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://www.youtube.com/@daotaokiotviet</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Truyền thông PTSP</td>
+              <td class="px-4 py-2.5 font-medium">Xóm Đào (Google Chat nội bộ)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://mail.google.com/mail/u/0/#chat/space/AAAAEOKr7G8" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://mail.google.com/mail/u/0/#chat/space/AAAAEOKr7G8</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Truyền thông PTSP</td>
+              <td class="px-4 py-2.5 font-medium">Trang tổng hợp Tính năng mới</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/tinh-nang-moi/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/tinh-nang-moi/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">LMS &amp; Học liệu</td>
+              <td class="px-4 py-2.5 font-medium">Hệ thống LMS KiotViet (Noova)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://daotao.kiotviet.com/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://daotao.kiotviet.com/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">LMS &amp; Học liệu</td>
+              <td class="px-4 py-2.5 font-medium">Cổng E-Learning KiotViet L&amp;D</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">LMS &amp; Học liệu</td>
+              <td class="px-4 py-2.5 font-medium">Khóa Kế toán 01 (Web học liệu)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/khoa-hoc/dao-tao-san-pham-ke-toan-01.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/khoa-hoc/dao-tao-san-pham-ke-toan-01.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">LMS &amp; Học liệu</td>
+              <td class="px-4 py-2.5 font-medium">Khóa Kế toán 02 (Web học liệu)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/khoa-hoc/dao-tao-san-pham-ke-toan-02.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/khoa-hoc/dao-tao-san-pham-ke-toan-02.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">LMS &amp; Học liệu</td>
+              <td class="px-4 py-2.5 font-medium">Cổng Đào tạo Tái ký</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/khoa-hoc-tai-ky/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/khoa-hoc-tai-ky/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Tương tác lớp học</td>
+              <td class="px-4 py-2.5 font-medium">Nộp bài tập online Kế toán 01 (Học viên)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/ke-toan-01/student.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/thuc-hanh/ke-toan-01/student.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Tương tác lớp học</td>
+              <td class="px-4 py-2.5 font-medium">Nộp bài tập online Kế toán 01 (Giảng viên)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/ke-toan-01/teacher.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/thuc-hanh/ke-toan-01/teacher.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Tương tác lớp học</td>
+              <td class="px-4 py-2.5 font-medium">Cổng thực hành Tái ký (Học viên)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/tai-ky/" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/thuc-hanh/tai-ky/</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Tương tác lớp học</td>
+              <td class="px-4 py-2.5 font-medium">Chấm bài thực hành Tái ký (Giảng viên)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/thuc-hanh/tai-ky/view-giang-vien.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/thuc-hanh/tai-ky/view-giang-vien.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Công cụ nội bộ</td>
+              <td class="px-4 py-2.5 font-medium">HTML Preview (LND HTML Viewer)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/tools/htmlviewer.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/tools/htmlviewer.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Công cụ nội bộ</td>
+              <td class="px-4 py-2.5 font-medium">Spotlight It (Chú thích &amp; Spotlight ảnh)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/tools/spotlight-it.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/tools/spotlight-it.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Công cụ nội bộ</td>
+              <td class="px-4 py-2.5 font-medium">Kế hoạch Đánh giá Direct Sales</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/tools/testds.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/tools/testds.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Công cụ nội bộ</td>
+              <td class="px-4 py-2.5 font-medium">Tool review Tái ký (Giảng viên)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/review-tai-ky/trainer.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/review-tai-ky/trainer.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Công cụ nội bộ</td>
+              <td class="px-4 py-2.5 font-medium">Dashboard review Tái ký (Quản lý)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/review-tai-ky/manager.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/review-tai-ky/manager.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Khóa chuyên sâu CM</td>
+              <td class="px-4 py-2.5 font-medium">Kế hoạch &amp; tiến độ khóa Channel Manager</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/ke-hoach-khoa-hoc.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/ke-hoach-khoa-hoc.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Khóa chuyên sâu CM</td>
+              <td class="px-4 py-2.5 font-medium">Bài học 1.1 Channel Manager (chuẩn mới)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-1-ban-chat-channel-manager.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/bai-1-1-ban-chat-channel-manager.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Khóa chuyên sâu CM</td>
+              <td class="px-4 py-2.5 font-medium">Portal Ticket góp ý nội dung (Team Leader)</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/quan-ly-ticket.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/elearning/chuyen-de/channel-manager/quan-ly-ticket.html</a></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-kv-navy">Khóa chuyên sâu CM</td>
+              <td class="px-4 py-2.5 font-medium">Quiz ôn tập KiotViet Channel Manager</td>
+              <td class="px-4 py-2.5 break-all"><a href="https://kiotvietlnd.github.io/quiz/khoa-hoc/channel-manager.html" target="_blank" rel="noopener noreferrer" class="text-kv-blue hover:underline font-medium">https://kiotvietlnd.github.io/quiz/khoa-hoc/channel-manager.html</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-kv-navy text-sky-100 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="bg-white px-2.5 py-1 rounded-lg">
+          <img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976"
+               alt="KiotViet Logo" class="h-5 w-auto">
+        </div>
+        <span>© 2026 Team Đào tạo (L&amp;D) KiotViet • Báo cáo Tổng kết Công tác Năm 2026</span>
+      </div>
+      <div class="text-sky-200 font-medium">
+        Người lập báo cáo: <strong class="text-white">Đỗ Hoàng Sơn</strong> — Chuyên viên Đào tạo
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('#course-filters .filter-pill');
+      const rows = document.querySelectorAll('#lms-table tbody tr');
+      const visibleCountEl = document.getElementById('visible-count');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          let count = 0;
+          rows.forEach((row) => {
+            const cat = row.getAttribute('data-cat');
+            if (filter === 'all' || cat === filter) {
+              row.style.display = '';
+              count++;
+            } else {
+              row.style.display = 'none';
+            }
+          });
+          if (visibleCountEl) visibleCountEl.textContent = count;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
